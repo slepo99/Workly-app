@@ -2,14 +2,19 @@ import type { ProjectModel } from "~/composables/api/useProjectsApi/types";
 import type { ProjectMemberModel } from "~/composables/api/useProjectMembersApi/types";
 import type { TaskCreateModel } from "~/composables/api/useTasksApi/types";
 import { z } from "zod";
-import { useProjectStore } from "~/stores/project";
 
+interface CreateTaskCallbacks {
+  onUpdated?: () => void;
+  onError?: (error: unknown) => void;
+  onClose?: () => void;
+}
 export function useProjectCreateTask(
   projectMembers: Ref<ProjectMemberModel[]>,
   project: Ref<ProjectModel>,
   isOpen: Ref<boolean>,
+  callbacks?: CreateTaskCallbacks,
 ) {
-  const projectStore = useProjectStore();
+
   const toast = useToast();
 
   const isSaving = ref(false);
@@ -54,12 +59,12 @@ export function useProjectCreateTask(
       await postTask(form);
       resetForm();
       isOpen.value = false;
-      await projectStore.loadProjectTasks(project.value.id);
       toast.add({
         title: "Task created",
         description: "Task has been created successfully",
         color: "success",
       });
+      callbacks?.onUpdated?.();
     } catch (error) {
       toast.add({
         title: "Error creating task",

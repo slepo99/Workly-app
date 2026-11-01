@@ -7,13 +7,20 @@ import type { ProjectMemberModel } from "~/composables/api/useProjectMembersApi/
 import { useProjectStore } from "~/stores/project";
 import { z } from "zod";
 
+interface ProjectEditTaskCallbacks {
+  onUpdated?: () => void;
+  onError?: (error: unknown) => void;
+  onClose?: () => void;
+}
+
 export function useProjectEditTask(
   projectMembers: Ref<ProjectMemberModel[]>,
   // project: Ref<ProjectModel>,
   task: Ref<TasksModel | null>,
   isOpen: Ref<boolean>,
+  callbacks?: ProjectEditTaskCallbacks
 ) {
-  const projectStore = useProjectStore();
+
   const toast = useToast();
 
   const isSaving = ref(false);
@@ -112,18 +119,7 @@ export function useProjectEditTask(
       description: "Task has been updated successfully",
       color: "success",
     });
-
-    try {
-      await projectStore.loadProjectTasks(selectedTask.projectId);
-    } catch (error) {
-      toast.add({
-        title: "Failed to refresh tasks",
-        description: "Task was saved, but the list could not be refreshed",
-        color: "error",
-      });
-
-      console.error("Failed to refresh tasks:", error);
-    }
+    callbacks?.onUpdated?.();
   }
 
   return {

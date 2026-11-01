@@ -13,6 +13,7 @@ export function useDetails(tasks: Ref<TasksModel[]>) {
     return Math.round((getComplitedTasks.value / tasks.value.length) * 100);
   });
 
+
   return {
     getComplitedTasks,
     getTaskCompletionRate,

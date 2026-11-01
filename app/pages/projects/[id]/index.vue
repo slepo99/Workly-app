@@ -6,6 +6,8 @@
         :project="projectStore.project"
         :members="projectStore.projectMembers"
         :tasks="projectStore.projectTasks"
+        @project-updated="reloadProject()"
+        @tasks-updated="reloadProjectTasks()"
         class="mt-4"
       />
       <ProjectMembersTable
@@ -26,6 +28,7 @@
         v-model:open="isTaskEditModalOpen"
         :project-members="projectStore.projectMembers"
         :task="projectStore.getTaskByTaskId"
+        @updated="reloadProjectTasks()"
       />
       <UModal
         v-model:open="isMmeberRemoveModalOpen"
@@ -101,6 +104,7 @@ const {
   onUpdateTaskStatus,
   onEditTask,
   triggerMemberRemove,
+  reloadProjectTasks,
   isTaskEditModalOpen,
   isMmeberRemoveModalOpen,
   isTaskRemoveModalOpen,
@@ -108,6 +112,7 @@ const {
   onRemoveTask,
   triggerTaskRemove,
   isTaskRemoving,
+  reloadProject
 } = useProject(projectId);
 
 await Promise.all([

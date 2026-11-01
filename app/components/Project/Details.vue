@@ -51,11 +51,12 @@
         <div
           class="grid w-full grid-cols-2 gap-2 sm:flex sm:w-auto sm:flex-wrap xl:shrink-0"
         >
-          <ProjectEdit :project="props.project" />
+          <ProjectEdit :project="props.project" @updated="emits('projectUpdated')"/>
 
           <ProjectCreateTask
             :project-members="props.members"
             :project="props.project"
+            @updated="emits('tasksUpdated')"
           >
             <template #trigger>
               <UButton
@@ -137,11 +138,17 @@ import type { ProjectMemberModel } from "~/composables/api/useProjectMembersApi/
 import { useStatuses } from "~/composables/useStatuses";
 import type { TasksModel } from "~/composables/api/useTasksApi/types";
 import { useDetails } from "~/composables/components/project/useDetails";
+import { emit } from "process";
 
 const props = defineProps<{
   project: ProjectModel;
   members: ProjectMemberModel[];
   tasks: TasksModel[];
+}>();
+
+const emits = defineEmits<{
+  (e: "projectUpdated"): void;
+  (e: "tasksUpdated"): void;
 }>();
 
 const refTasks = toRef(props, "tasks");

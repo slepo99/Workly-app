@@ -40,7 +40,18 @@ export function useProject(projectId: Ref<string>) {
     await callOnce(
       `project-tasks-${projectId.value}`,
       async () => {
-        await projectStore.loadProjectTasks(projectId.value);
+        //  await projectStore.loadProjectTasks(projectId.value);
+        try {
+          await projectStore.loadProjectTasks(projectId.value);
+        } catch (error) {
+          toast.add({
+            title: "Failed to refresh tasks",
+            description: "Task was saved, but the list could not be refreshed",
+            color: "error",
+          });
+
+          console.error("Failed to refresh tasks:", error);
+        }
       },
       { mode: "navigation" },
     );
@@ -164,6 +175,35 @@ export function useProject(projectId: Ref<string>) {
     isTaskEditModalOpen.value = true;
   }
 
+  async function reloadProjectTasks() {
+    try {
+      await projectStore.loadProjectTasks(projectId.value);
+    } catch (error) {
+      toast.add({
+        title: "Failed to refresh tasks",
+        description: "Task was saved, but the list could not be refreshed",
+        color: "error",
+      });
+
+      console.error("Failed to refresh tasks:", error);
+    }
+  }
+
+  async function reloadProject() {
+    try {
+      await projectStore.loadProjectById(projectId.value);
+    } catch (error) {
+      console.error("Failed to refresh project:", error);
+
+      toast.add({
+        title: "Failed to refresh project",
+        description:
+          "Changes were saved, but the project could not be refreshed.",
+        color: "warning",
+      });
+    }
+  }
+
   return {
     onFirstLoadProject,
     getBreadcumbs,
@@ -175,11 +215,13 @@ export function useProject(projectId: Ref<string>) {
     onEditTask,
     triggerMemberRemove,
     triggerTaskRemove,
+    reloadProjectTasks,
     isTaskEditModalOpen,
     isMmeberRemoveModalOpen,
     isMemberRemoving,
     isTaskRemoveModalOpen,
     onRemoveTask,
     isTaskRemoving,
+    reloadProject
   };
 }

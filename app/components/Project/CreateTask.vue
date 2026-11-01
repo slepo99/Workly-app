@@ -29,6 +29,10 @@ const props = defineProps<{
   project: ProjectModel;
 }>();
 
+const emits = defineEmits<{
+  (e: "updated"): void;
+}>();
+
 const isOpen = defineModel<boolean>("open", { default: false });
 const { getTaskStatuses } = useStatuses();
 const refProjectMembers = toRef(props, "projectMembers");
@@ -42,5 +46,7 @@ const {
   createTask,
   taskDates,
   schema,
-} = useProjectCreateTask(refProjectMembers, refProject, isOpen);
+} = useProjectCreateTask(refProjectMembers, refProject, isOpen, {
+    onUpdated: () => emits("updated")
+  });
 </script>

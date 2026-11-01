@@ -113,7 +113,9 @@ import { useProjectEdit } from "~/composables/components/project/useProjectEdit"
 const props = defineProps<{
   project: ProjectModel;
 }>();
-
+const emits = defineEmits<{
+  (e: "updated"): void;
+}>();
 const project = toRef(props, "project");
 const { getProjectStatuses } = useStatuses();
 
@@ -125,5 +127,7 @@ const {
   resetForm,
   saveProject,
   schema,
-} = useProjectEdit(project);
+} = useProjectEdit(project, {
+    onUpdated: () => emits("updated")
+  });
 </script>

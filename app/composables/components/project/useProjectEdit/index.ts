@@ -6,8 +6,13 @@ import {
 import { useProjectStore } from "~/stores/project";
 import { z } from "zod";
 
-export function useProjectEdit(project: Ref<ProjectModel>) {
-  const projectStore = useProjectStore();
+interface ProjectEditCallbacks {
+  onUpdated?: () => void;
+  onError?: (error: unknown) => void;
+  onClose?: () => void;
+}
+
+export function useProjectEdit(project: Ref<ProjectModel>, callbacks?: ProjectEditCallbacks) {
 
   const isOpen = ref(false);
   const isSaving = ref(false);
@@ -90,19 +95,8 @@ export function useProjectEdit(project: Ref<ProjectModel>) {
       description: "Project has been successfully updated.",
       color: "success",
     });
+    callbacks?.onUpdated?.();
 
-    try {
-      await projectStore.loadProjectById(projectId);
-    } catch (error) {
-      console.error("Failed to refresh project:", error);
-
-      toast.add({
-        title: "Failed to refresh project",
-        description:
-          "Changes were saved, but the project could not be refreshed.",
-        color: "warning",
-      });
-    }
   }
 
   const projectStatusSchema = z.enum(

@@ -14,7 +14,6 @@ interface UserEditCallbacks {
 }
 
 export function useUserEdit(user: Ref<UserModel>, callbacks?: UserEditCallbacks,) {
-  const userStore = useUserStore();
   const isOpen = ref(false);
   const isImageRemoved = ref(false);
   const isSaving = ref(false);
@@ -119,7 +118,7 @@ export function useUserEdit(user: Ref<UserModel>, callbacks?: UserEditCallbacks,
       }
 
       isOpen.value = false;
-      // callbacks?.onUpdated?.();
+      callbacks?.onUpdated?.();
 
       toast.add({
         title: "User updated",
@@ -145,11 +144,11 @@ export function useUserEdit(user: Ref<UserModel>, callbacks?: UserEditCallbacks,
     }
   }
   //todo refactor component, do not let useUserEdit affect on store,
-  interface UserEditCallbacks {
-    onUpdated?: () => void;
-    onError?: (error: unknown) => void;
-    onClose?: () => void;
-  }
+  // interface UserEditCallbacks {
+  //   onUpdated?: () => void;
+  //   onError?: (error: unknown) => void;
+  //   onClose?: () => void;
+  // }
 
   // export function useUserEdit(
   //   user: Ref<UserModel>,
