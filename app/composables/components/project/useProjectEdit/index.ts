@@ -25,7 +25,7 @@ export function useProjectEdit(project: Ref<ProjectModel>) {
     status: project.value.status as ProjectStatus,
     image: null,
   });
-
+  
   function resetForm() {
     form.name = project.value.name;
     form.description = project.value.description;

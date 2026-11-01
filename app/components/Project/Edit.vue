@@ -109,7 +109,7 @@
 import type { ProjectModel } from "~/composables/api/useProjectsApi/types";
 import { useStatuses } from "~/composables/useStatuses";
 import { useProjectEdit } from "~/composables/components/project/useProjectEdit";
-
+//todo move form to another
 const props = defineProps<{
   project: ProjectModel;
 }>();

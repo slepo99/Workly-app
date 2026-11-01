@@ -18,6 +18,7 @@
 </template>
 
 <script setup lang="ts">
+//todo: move this component to /Tasks folder
 import { useStatuses } from "~/composables/useStatuses";
 import { useProjectCreateTask } from "~/composables/components/project/useProjectCreateTask";
 import type { ProjectMemberModel } from "~/composables/api/useProjectMembersApi/types";

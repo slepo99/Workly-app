@@ -11,7 +11,8 @@ export function useUser() {
         //todo: implement try catch
         await Promise.all([
           userStore.loadUser(userId),
-          userStore.loadUserGroupedTasks(userId)
+          userStore.loadUserGroupedTasks(userId),
+          userStore.loadUserPersonalStats(userId)
         ]);
       },
       { mode: "navigation" },

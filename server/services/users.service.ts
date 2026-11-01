@@ -107,8 +107,8 @@ export async function updateUserById(
   data: {
     name?: string;
     email?: string;
-    position?: string;
-    avatar?: string;
+    position?: string | null;
+    avatar?: string | null;
   },
 ) {
   const [oldUser] = await db.select().from(users).where(eq(users.id, id));

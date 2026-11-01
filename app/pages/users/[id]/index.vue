@@ -5,23 +5,27 @@
       <h1 class="text-2xl font-semibold">User profile</h1>
       <div v-if="userStore.user" class="flex flex-col gap-4">
         <UserInfo :user="userStore.user" />
-        <UserDetails />
-        <!-- <UserStats :stats="getUserStats" /> -->
-   <div class="mt-6 flex flex-col gap-4">
-        <TasksProjectGroup
-          v-for="tasks in userStore.groupedTasks"
-          :key="tasks.id"
-          :grouped-tasks="tasks"
-        />
-        <div class="flex items-center justify-center mt-4">
-          <UPagination
-            :page="userStore.page"
-            :items-per-page="USER_GROUPED_TASKS_PAGINATION.LIMIT"
-            :total="userStore.total"
-            @update:page="(page) => updateUserTasks(page, userId)"
+        <UserDetails :user="userStore.user"/>
+        <UserStats v-if="userStore.userStats" :stats="userStore.userStats" />
+        <div v-if="userStore.groupedTasks.length" class="mt-6 flex flex-col gap-4">
+          <span class="text-xl font-semibold">User tasks</span>
+          <TasksProjectGroup
+            v-for="tasks in userStore.groupedTasks"
+            :key="tasks.id"
+            :grouped-tasks="tasks"
           />
+          <div class="flex items-center justify-center mt-4">
+            <UPagination
+              :page="userStore.page"
+              :items-per-page="USER_GROUPED_TASKS_PAGINATION.LIMIT"
+              :total="userStore.total"
+              @update:page="(page) => updateUserTasks(page, userId)"
+            />
+          </div>
         </div>
-      </div>
+        <div v-else class="w-full flex justify-center">
+          <span class="text-xl font-semibold">No user tasks</span>
+        </div>
       </div>
     </div>
   </UPage>

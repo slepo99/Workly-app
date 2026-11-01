@@ -1,13 +1,19 @@
 import { defineStore } from "pinia";
-import type { UserModel } from "~/composables/api/useUsersApi/types";
+import type {
+  UserModel,
+  UserPersonalStatsModel,
+  UserUpdateModel,
+} from "~/composables/api/useUsersApi/types";
 import { USER_GROUPED_TASKS_PAGINATION } from "~/constants/api";
 import type { GroupedTasksProjectModel } from "~/composables/api/useTasksApi/types";
+import type { Role } from "~~/server/constants/roles";
 interface UserStateModel {
   user: UserModel | null;
   groupedTasks: GroupedTasksProjectModel[];
   page: number;
   total: number;
   totalPages: number;
+  userStats: UserPersonalStatsModel | null;
 }
 export const useUserStore = defineStore("user", {
   state: (): UserStateModel => {
@@ -17,6 +23,7 @@ export const useUserStore = defineStore("user", {
       page: USER_GROUPED_TASKS_PAGINATION.PAGE,
       total: 0,
       totalPages: 0,
+      userStats: null,
     };
   },
 
@@ -44,5 +51,12 @@ export const useUserStore = defineStore("user", {
       this.total = response.total;
       this.totalPages = response.totalPages;
     },
+
+    async loadUserPersonalStats(userId: string) {
+      const { getUserPersonalStats } = useUsersApi();
+      const response = await getUserPersonalStats(userId);
+      this.userStats = response;
+    },
+
   },
 });

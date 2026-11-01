@@ -11,7 +11,7 @@
         alt="User avatar"
         class="h-12 w-12 shrink-0 rounded-full object-cover sm:h-18 sm:w-18"
       />
-    
+
       <div
         v-else
         class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-dashed border-neutral-300 text-muted dark:border-neutral-600 sm:h-22 sm:w-22"
@@ -23,13 +23,18 @@
       >
     </div>
     <div class="flex items-start gap-4">
-      <UButton
-        label="Edit user"
-        icon="i-lucide-edit-2"
-        color="secondary"
-        class="min-w-0 cursor-pointer justify-center"
-      />
-      <UDropdownMenu :items="dropDownMenuItems"> 
+      <UserEdit :user="user" @updated="updateStore">
+        <template #trigger>
+          <UButton
+            label="Edit user"
+            icon="i-lucide-edit-2"
+            color="secondary"
+            class="min-w-0 cursor-pointer justify-center"
+          />
+        </template>
+      </UserEdit>
+
+      <UDropdownMenu :items="dropDownMenuItems">
         <UButton
           icon="i-lucide-more-horizontal"
           class="rounded-full hover:bg-accented"
@@ -44,12 +49,16 @@
 <script setup lang="ts">
 import type { UserModel } from "~/composables/api/useUsersApi/types";
 import type { DropdownMenuItem } from "@nuxt/ui";
-
+import { useUserStore } from "~/stores/user";
 const props = defineProps<{
   user: UserModel;
 }>();
-
+const userStore = useUserStore()
 const emit = defineEmits(["deleteUser"]);
+
+async function updateStore() {
+ await userStore.loadUser(props.user.id)
+}
 const dropDownMenuItems = computed<DropdownMenuItem[][]>(() => [
   [
     {
