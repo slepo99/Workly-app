@@ -5,6 +5,7 @@ import {
   timestamp,
   unique,
   pgEnum,
+  text
 } from "drizzle-orm/pg-core";
 import { ROLES } from "../constants/roles";
 import { TASK_STATUSES } from "../constants/taskStatuses";
@@ -111,3 +112,38 @@ export const taskAssignees = pgTable(
   },
   (table) => [unique().on(table.taskId, table.userId)],
 ); 
+
+export const taskComments = pgTable("task_comments", {
+  id: uuid("id").defaultRandom().primaryKey(),
+
+  taskId: uuid("task_id")
+    .notNull()
+    .references(() => tasks.id, { onDelete: "cascade" }),
+
+  userId: uuid("user_id")
+    .notNull()
+    .references(() => users.id, { onDelete: "cascade" }),
+
+  content: text("content").notNull(),
+
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+});
+
+export const taskLogs = pgTable("task_logs", {
+  id: uuid("id").defaultRandom().primaryKey(),
+
+  taskId: uuid("task_id")
+    .notNull()
+    .references(() => tasks.id, { onDelete: "cascade" }),
+
+  userId: uuid("user_id")
+    .notNull()
+    .references(() => users.id, { onDelete: "cascade" }),
+
+  action: varchar("action", { length: 100 }).notNull(),
+
+  oldValue: text("old_value"),
+  newValue: text("new_value"),
+
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+});

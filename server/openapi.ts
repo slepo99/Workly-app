@@ -1064,6 +1064,205 @@ export const openapi = {
         },
       },
     },
+    "/tasks/{taskId}/comments": {
+      get: {
+        tags: ["Tasks"],
+        summary: "Get task comments",
+        security: [{ cookieAuth: [] }],
+        parameters: [
+          {
+            name: "taskId",
+            in: "path",
+            required: true,
+            schema: {
+              type: "string",
+              format: "uuid",
+            },
+          },
+        ],
+        responses: {
+          200: {
+            description: "Comments retrieved successfully",
+            content: {
+              "application/json": {
+                schema: {
+                  type: "array",
+                  items: {
+                    $ref: "#/components/schemas/TaskComment",
+                  },
+                },
+              },
+            },
+          },
+          401: {
+            description: "Unauthorized",
+          },
+          404: {
+            description: "Task not found",
+          },
+        },
+      },
+
+      post: {
+        tags: ["Tasks"],
+        summary: "Create task comment",
+        security: [{ cookieAuth: [] }],
+        parameters: [
+          {
+            name: "taskId",
+            in: "path",
+            required: true,
+            schema: {
+              type: "string",
+              format: "uuid",
+            },
+          },
+        ],
+        requestBody: {
+          required: true,
+          content: {
+            "application/json": {
+              schema: {
+                $ref: "#/components/schemas/CreateTaskComment",
+              },
+            },
+          },
+        },
+        responses: {
+          200: {
+            description: "Comment created successfully",
+            content: {
+              "application/json": {
+                schema: {
+                  $ref: "#/components/schemas/TaskComment",
+                },
+              },
+            },
+          },
+          400: {
+            description: "Validation error",
+          },
+          401: {
+            description: "Unauthorized",
+          },
+          404: {
+            description: "Task not found",
+          },
+        },
+      },
+    },
+
+    "/tasks/{taskId}/comments/{commentId}": {
+      patch: {
+        tags: ["Tasks"],
+        summary: "Update task comment",
+        description: "Only the comment author can update their comment.",
+        security: [{ cookieAuth: [] }],
+        parameters: [
+          {
+            name: "taskId",
+            in: "path",
+            required: true,
+            schema: {
+              type: "string",
+              format: "uuid",
+            },
+          },
+          {
+            name: "commentId",
+            in: "path",
+            required: true,
+            schema: {
+              type: "string",
+              format: "uuid",
+            },
+          },
+        ],
+        requestBody: {
+          required: true,
+          content: {
+            "application/json": {
+              schema: {
+                $ref: "#/components/schemas/CreateTaskComment",
+              },
+            },
+          },
+        },
+        responses: {
+          200: {
+            description: "Comment updated successfully",
+            content: {
+              "application/json": {
+                schema: {
+                  $ref: "#/components/schemas/TaskComment",
+                },
+              },
+            },
+          },
+          400: {
+            description: "Validation error",
+          },
+          401: {
+            description: "Unauthorized",
+          },
+          404: {
+            description: "Task or comment not found",
+          },
+        },
+      },
+
+      delete: {
+        tags: ["Tasks"],
+        summary: "Delete task comment",
+        description: "Only the comment author can delete their comment.",
+        security: [{ cookieAuth: [] }],
+        parameters: [
+          {
+            name: "taskId",
+            in: "path",
+            required: true,
+            schema: {
+              type: "string",
+              format: "uuid",
+            },
+          },
+          {
+            name: "commentId",
+            in: "path",
+            required: true,
+            schema: {
+              type: "string",
+              format: "uuid",
+            },
+          },
+        ],
+        responses: {
+          200: {
+            description: "Comment deleted successfully",
+            content: {
+              "application/json": {
+                schema: {
+                  type: "object",
+                  properties: {
+                    success: {
+                      type: "boolean",
+                      example: true,
+                    },
+                  },
+                  required: ["success"],
+                },
+              },
+            },
+          },
+          401: {
+            description: "Unauthorized",
+          },
+          404: {
+            description: "Task or comment not found",
+          },
+        },
+      },
+    },
 
     "/uploads/image": {
       post: {
@@ -1561,6 +1760,54 @@ export const openapi = {
             items: ref("Task"),
           },
         },
+      },
+
+      TaskComment: {
+        type: "object",
+        properties: {
+          id: {
+            type: "string",
+            format: "uuid",
+          },
+          content: {
+            type: "string",
+            example: "We need to update this task.",
+          },
+          createdAt: {
+            type: "string",
+            format: "date-time",
+          },
+          user: {
+            type: "object",
+            properties: {
+              id: {
+                type: "string",
+                format: "uuid",
+              },
+              name: {
+                type: "string",
+              },
+              avatar: {
+                type: ["string", "null"],
+              },
+            },
+            required: ["id", "name", "avatar"],
+          },
+        },
+        required: ["id", "content", "createdAt", "user"],
+      },
+
+      CreateTaskComment: {
+        type: "object",
+        properties: {
+          content: {
+            type: "string",
+            minLength: 1,
+            maxLength: 2000,
+            example: "Test comment",
+          },
+        },
+        required: ["content"],
       },
 
       GroupedTaskProject: {

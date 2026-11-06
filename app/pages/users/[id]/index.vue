@@ -4,10 +4,17 @@
     <div class="flex flex-col gap-4 mt-4">
       <h1 class="text-2xl font-semibold">User profile</h1>
       <div v-if="userStore.user" class="flex flex-col gap-4">
-        <UserInfo :user="userStore.user" />
-        <UserDetails :user="userStore.user"/>
+        <UserInfo
+          :user="userStore.user"
+          @updated="updateUser"
+          @deleted="navigateToUsers"
+        />
+        <UserDetails :user="userStore.user" />
         <UserStats v-if="userStore.userStats" :stats="userStore.userStats" />
-        <div v-if="userStore.groupedTasks.length" class="mt-6 flex flex-col gap-4">
+        <div
+          v-if="userStore.groupedTasks.length"
+          class="mt-6 flex flex-col gap-4"
+        >
           <span class="text-xl font-semibold">User tasks</span>
           <TasksProjectGroup
             v-for="tasks in userStore.groupedTasks"
@@ -28,6 +35,7 @@
         </div>
       </div>
     </div>
+
   </UPage>
 </template>
 
@@ -38,9 +46,15 @@ import { USER_GROUPED_TASKS_PAGINATION } from "~/constants/api";
 const route = useRoute();
 const userStore = useUserStore();
 const userId = computed(() => route.params.id as string);
-const { onFirstLoadUser, getBreadcumbs, updateUserTasks } = useUser();
+const {
+  onFirstLoadUser,
+  getBreadcumbs,
+  updateUserTasks,
+  updateUser,
+navigateToUsers
+} = useUser(userId);
 
-await onFirstLoadUser(userId.value);
+await onFirstLoadUser();
 </script>
 
 <style scoped></style>

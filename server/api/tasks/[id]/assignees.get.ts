@@ -1,18 +1,16 @@
-import { removeTaskAssignee } from "~~/server/services/task-assignees.service";
 import { getTaskById } from "~~/server/services/tasks.service";
 import { ROLE_GROUPS, type Role } from "~~/server/constants/roles";
 import { requireRole } from "~~/server/utils/requireRole";
 
 export default defineEventHandler(async (event) => {
-  const currentUser = await requireRole(event, ROLE_GROUPS.MANAGEMENT);
+  const currentUser = await requireRole(event, ROLE_GROUPS.ALL);
 
-  const taskId = getRouterParam(event, "taskId");
-  const userId = getRouterParam(event, "userId");
+  const taskId = getRouterParam(event, "id");
 
-  if (!taskId || !userId) {
+  if (!taskId) {
     throw createError({
       statusCode: 400,
-      statusMessage: "Task ID and User ID are required",
+      statusMessage: "Task ID is required",
     });
   }
 
@@ -29,5 +27,5 @@ export default defineEventHandler(async (event) => {
     });
   }
 
-  return removeTaskAssignee(taskId, userId);
+  return task.assignees;
 });

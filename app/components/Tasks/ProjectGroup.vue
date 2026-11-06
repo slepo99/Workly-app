@@ -35,7 +35,6 @@
 
         <div class="flex shrink-0 items-center gap-2 sm:gap-4">
           <UProgress
-      
             :model-value="getTasksComletionRate(groupedTasks.tasks).percent"
             :max="100"
             :color="
@@ -61,7 +60,6 @@
       </div>
 
       <UProgress
-        
         :model-value="getTasksComletionRate(groupedTasks.tasks).percent"
         :max="100"
         :color="
@@ -83,6 +81,7 @@
         class="border-t border-default bg-default"
       >
         <div
+          @click="openTask(task.id)"
           class="flex flex-col gap-3 border-b border-default p-3 transition-colors hover:bg-elevated sm:grid sm:grid-cols-12 sm:items-center sm:gap-4"
         >
           <div
@@ -159,9 +158,11 @@ import type { GroupedTasksProjectModel } from "~/composables/api/useTasksApi/typ
 
 const { getTaskStatusLabel, getTaskTermination, getTaskStatusBageColor } =
   useStatuses();
-const { getTasksComletionRate } = useTasksProjectGroup();
+const { getTasksComletionRate } = useTasksProjectGroup(); // todo: move to composable
 
-
+function openTask(taskId: string) {
+  return navigateTo(`/tasks/${taskId}`);
+}
 const props = defineProps<{
   groupedTasks: GroupedTasksProjectModel;
 }>();

@@ -1,11 +1,11 @@
-import { getTaskById } from "~~/server/services/tasks.service";
+import { getTaskComments } from "~~/server/services/taskComments.service";
 import { ROLE_GROUPS, type Role } from "~~/server/constants/roles";
 import { requireRole } from "~~/server/utils/requireRole";
 
 export default defineEventHandler(async (event) => {
   const currentUser = await requireRole(event, ROLE_GROUPS.ALL);
 
-  const taskId = getRouterParam(event, "taskId");
+  const taskId = getRouterParam(event, "id");
 
   if (!taskId) {
     throw createError({
@@ -14,18 +14,18 @@ export default defineEventHandler(async (event) => {
     });
   }
 
-  const task = await getTaskById(
+  const comments = await getTaskComments(
     taskId,
     currentUser.id,
     currentUser.role as Role,
   );
 
-  if (!task) {
+  if (!comments) {
     throw createError({
       statusCode: 404,
       statusMessage: "Task not found",
     });
   }
 
-  return task.assignees;
+  return comments;
 });

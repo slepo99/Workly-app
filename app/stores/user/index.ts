@@ -2,11 +2,10 @@ import { defineStore } from "pinia";
 import type {
   UserModel,
   UserPersonalStatsModel,
-  UserUpdateModel,
 } from "~/composables/api/useUsersApi/types";
 import { USER_GROUPED_TASKS_PAGINATION } from "~/constants/api";
 import type { GroupedTasksProjectModel } from "~/composables/api/useTasksApi/types";
-import type { Role } from "~~/server/constants/roles";
+
 interface UserStateModel {
   user: UserModel | null;
   groupedTasks: GroupedTasksProjectModel[];

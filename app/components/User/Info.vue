@@ -23,7 +23,7 @@
       >
     </div>
     <div class="flex items-start gap-4">
-      <UserEdit :user="user" @updated="updateStore">
+      <UserEdit :user="user" @updated="emits('updated')">
         <template #trigger>
           <UButton
             label="Edit user"
@@ -43,34 +43,57 @@
         />
       </UDropdownMenu>
     </div>
+    <UModal
+      v-model:open="isUserRemoveModalOpen"
+      title="Remove task"
+      description="Are you sure you want to remove user ?"
+      :close="false"
+      :dismissible="!isUserRemoving"
+    >
+      <template #body="{ close }">
+        <div class="flex items-center justify-between">
+          <UButton
+            label="Cancel"
+            color="neutral"
+            variant="outline"
+            :disabled="isUserRemoving"
+            @click="close"
+          />
+          <UButton
+            :loading="isUserRemoving"
+            label="Remove"
+            color="neutral"
+            @click="onRemoveUser"
+          />
+        </div>
+      </template>
+    </UModal>
   </div>
 </template>
 
 <script setup lang="ts">
 import type { UserModel } from "~/composables/api/useUsersApi/types";
-import type { DropdownMenuItem } from "@nuxt/ui";
-import { useUserStore } from "~/stores/user";
+import { useUserInfo } from "~/composables/components/user/useUserInfo";
+
 const props = defineProps<{
   user: UserModel;
 }>();
-const userStore = useUserStore()
-const emit = defineEmits(["deleteUser"]);
 
-async function updateStore() {
- await userStore.loadUser(props.user.id)
-}
-const dropDownMenuItems = computed<DropdownMenuItem[][]>(() => [
-  [
-    {
-      label: "Delete user",
-      icon: "i-lucide-trash-2",
-      color: "error" as const,
-      onSelect: () => {
-        emit("deleteUser", props.user.id);
-      },
-    },
-  ],
-]);
+const emits = defineEmits<{
+  (e: "updated"): void;
+  (e: "deleted"): void;
+}>();
+
+const userRef = computed(() => props.user);
+
+const {
+  isUserRemoveModalOpen,
+  isUserRemoving,
+  dropDownMenuItems,
+  onRemoveUser,
+} = useUserInfo(userRef, {
+  onUpdated: () => emits("deleted"),
+});
 </script>
 
 <style scoped></style>

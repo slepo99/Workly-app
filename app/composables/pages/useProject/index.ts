@@ -62,14 +62,11 @@ export function useProject(projectId: Ref<string>) {
     userId: string;
     role: string;
   }) {
+    const { updateMemberRole } = useProjectMembersApi();
     isMmeberUpdating.value = true;
 
     try {
-      await projectStore.updateProjectMemberRole(
-        data.projectId,
-        data.userId,
-        data.role,
-      );
+      await updateMemberRole(data.projectId, data.userId, data.role);
       await projectStore.loadProjectMembers(projectId.value);
     } catch (error) {
       console.error("Error updating member role:", error);
@@ -222,6 +219,6 @@ export function useProject(projectId: Ref<string>) {
     isTaskRemoveModalOpen,
     onRemoveTask,
     isTaskRemoving,
-    reloadProject
+    reloadProject,
   };
 }

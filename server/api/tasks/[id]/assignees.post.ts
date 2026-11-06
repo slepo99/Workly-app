@@ -14,7 +14,7 @@ const bodySchema = z.object({
 export default defineEventHandler(async (event) => {
   const currentUser = await requireRole(event, ROLE_GROUPS.MANAGEMENT);
 
-  const taskId = getRouterParam(event, "taskId");
+  const taskId = getRouterParam(event, "id");
 
   if (!taskId) {
     throw createError({

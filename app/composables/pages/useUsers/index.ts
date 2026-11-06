@@ -47,6 +47,7 @@ export function useUsers() {
     try {
       await deleteUser(selectedUserId.value);
       await usersStore.loadAllUsers();
+      await usersStore.loadUsersStats()
     } catch(e: any) {
       toast.add({
         title: "Failed to delete user",

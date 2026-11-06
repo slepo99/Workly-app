@@ -106,22 +106,5 @@ export const useProjectStore = defineStore("project", {
         this.isLoading = false;
       }
     },
-
-    async updateProjectMemberRole(
-      projectId: string,
-      userId: string,
-      role: string,
-    ) {
-      const { updateMemberRole } = useProjectMembersApi();
-
-      this.isLoading = true;
-
-      try {
-        await updateMemberRole(projectId, userId, role);
-        //  this.setProjectMemberNewRole(member);
-      } finally {
-        this.isLoading = false;
-      }
-    },
   },
 });
