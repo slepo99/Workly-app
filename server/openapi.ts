@@ -1263,6 +1263,39 @@ export const openapi = {
         },
       },
     },
+    "/tasks/{id}/logs": {
+  get: {
+    tags: ["Tasks"],
+    operationId: "getTaskLogs",
+    summary: "Get task activity logs",
+    description:
+      "Returns the activity history of a task, ordered by creation date in ascending order. All authenticated roles can access logs if they have permission to view the task.",
+    security: cookieSecurity,
+    parameters: [
+      {
+        name: "id",
+        in: "path",
+        required: true,
+        description: "Task ID",
+        schema: {
+          type: "string",
+          format: "uuid",
+        },
+      },
+    ],
+    responses: {
+      200: jsonResponse("Task activity logs", {
+        type: "array",
+        items: ref("TaskLog"),
+      }),
+      400: responseRef("ValidationError"),
+      401: responseRef("Unauthorized"),
+      403: responseRef("Forbidden"),
+      404: responseRef("NotFound"),
+      500: responseRef("ServerError"),
+    },
+  },
+},
 
     "/uploads/image": {
       post: {
@@ -1796,6 +1829,59 @@ export const openapi = {
         },
         required: ["id", "content", "createdAt", "user"],
       },
+      TaskLog: {
+  type: "object",
+  required: [
+    "id",
+    "action",
+    "oldValue",
+    "newValue",
+    "createdAt",
+    "user",
+  ],
+  properties: {
+    id: {
+      type: "string",
+      format: "uuid",
+    },
+    action: {
+      type: "string",
+      example: "status",
+    },
+    oldValue: {
+      type: "string",
+      nullable: true,
+      example: "pending",
+    },
+    newValue: {
+      type: "string",
+      nullable: true,
+      example: "in_progress",
+    },
+    createdAt: {
+      type: "string",
+      format: "date-time",
+    },
+    user: {
+      type: "object",
+      required: ["id", "name", "avatar"],
+      properties: {
+        id: {
+          type: "string",
+          format: "uuid",
+        },
+        name: {
+          type: "string",
+        },
+        avatar: {
+          type: "string",
+          format: "uri",
+          nullable: true,
+        },
+      },
+    },
+  },
+},
 
       CreateTaskComment: {
         type: "object",
