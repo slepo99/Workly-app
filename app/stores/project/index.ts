@@ -68,15 +68,15 @@ export const useProjectStore = defineStore("project", {
     async loadProjectMembers(projectId: string) {
       const { getProjectMembersById } = useProjectMembersApi();
 
-      this.isLoading = true;
+      // this.isLoading = true;
 
-      try {
+      // try {
         const projectMembers = await getProjectMembersById(projectId);
 
         this.projectMembers = projectMembers;
-      } finally {
-        this.isLoading = false;
-      }
+      // } finally {
+      //   this.isLoading = false;
+      // }
     },
 
     async loadProjectTasks(projectId: string) {

@@ -81,6 +81,9 @@ export function useTasksApi() {
     });
   };
 
+  const getTaskById = (taskId: string) => {
+    return $api<TasksModel>(`${API.GET_TASKS}/${taskId}`)
+  }
   return {
     getTasks,
     getProjectTasks,
@@ -88,6 +91,7 @@ export function useTasksApi() {
     postTask,
     deleteTask,
     getGroupedTasks,
-    getGroupedTasksByUserId
+    getGroupedTasksByUserId,
+    getTaskById
   };
 }

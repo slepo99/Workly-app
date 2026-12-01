@@ -1,6 +1,6 @@
 <template>
   <UPage>
-    <div class="flex utems-center justify-between gap-2">
+    <div class="flex items-center justify-between gap-2">
       <div>
         <h1 class="text-2xl font-semibold">Users</h1>
 
