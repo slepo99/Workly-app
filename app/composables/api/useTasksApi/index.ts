@@ -6,6 +6,8 @@ import type {
   GroupedTasksResponseModel,
   GetGroupedTasksParams,
   GetGroupedTasksByUserParams,
+  TaskLogModel,
+  TaskCommentModel,
 } from "./types";
 import { GROUPED_TASKS_PAGINATION } from "~/constants/api";
 
@@ -82,8 +84,37 @@ export function useTasksApi() {
   };
 
   const getTaskById = (taskId: string) => {
-    return $api<TasksModel>(`${API.GET_TASKS}/${taskId}`)
-  }
+    return $api<TasksModel>(`${API.GET_TASKS}/${taskId}`);
+  };
+
+  const getTaskLogs = (taskId: string) => {
+    return $api<TaskLogModel[]>(`${API.GET_TASKS}/${taskId}/logs`);
+  };
+
+  const getTaskComments = (taskId: string) => {
+    return $api<TaskCommentModel[]>(`${API.GET_TASKS}/${taskId}/comments`);
+  };
+
+  const postTaskComment = (taskId: string, content: string) => {
+    return $api<TaskCommentModel>(`${API.GET_TASKS}/${taskId}/comments`, {
+      method: "POST",
+      body: { content },
+    });
+  };
+
+  const updateTaskComment = (
+    taskId: string,
+    commentId: string,
+    content: string,
+  ) => {
+    return $api<TaskCommentModel>(
+      `${API.GET_TASKS}/${taskId}/comments/${commentId}`,
+      {
+        method: "PATCH",
+        body: { content },
+      },
+    );
+  };
   return {
     getTasks,
     getProjectTasks,
@@ -92,6 +123,11 @@ export function useTasksApi() {
     deleteTask,
     getGroupedTasks,
     getGroupedTasksByUserId,
-    getTaskById
+    getTaskById,
+
+    getTaskLogs,
+    getTaskComments,
+    postTaskComment,
+    updateTaskComment
   };
 }

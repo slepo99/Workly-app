@@ -87,3 +87,26 @@ export interface GetGroupedTasksByUserParams {
   page?: number;
   limit?: number;
 }
+
+// app/composables/api/useTasksApi/types.ts
+
+
+
+export interface TaskLogModel {
+  id: string;
+  action: string;
+  oldValue: string | null;
+  newValue: string | null;
+  createdAt: string;
+  user: TaskLogUserModel;
+}
+
+export interface TaskCommentModel {
+  id: string;
+  content: string;
+  createdAt: string;
+  user: TaskCommentUserModel;
+}
+
+export interface TaskLogUserModel extends AssigneesModel {}
+export interface TaskCommentUserModel extends AssigneesModel {}

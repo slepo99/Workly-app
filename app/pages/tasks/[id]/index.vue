@@ -74,6 +74,7 @@
         @navigate-to-user="(id) => navigateTo(`/users/${id}`)"
         class="mt-8"
       />
+      <TaskLogs :task-activity="taskStore.getTaskActivity"/>
     </div>
   </UPage>
 </template>
@@ -111,7 +112,7 @@ const getBreadcumbs = computed((): BreadcrumbItem[] => {
       to: "/tasks",
     },
     {
-      label: "task",
+      label: taskStore.task?.title,
       icon: "i-lucide-file-text",
       to: `/tasks/${taskId.value}`,
     },

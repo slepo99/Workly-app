@@ -59,10 +59,15 @@ export function useTask(taskId: Ref<string>) {
       `task-${taskId.value}`,
       async () => {
         //todo: implement try catch
-        // await Promise.all([taskStore.loadTaskById(taskId.value)]);
+        await Promise.all([
+          taskStore.loadTaskById(taskId.value),
+          taskStore.loadTaskComments(taskId.value),
+          taskStore.loadTaskLogs(taskId.value),
+        ]);
 
-        await taskStore.loadTaskById(taskId.value);
-
+        // await taskStore.loadTaskById(taskId.value);
+        // await taskStore.loadTaskComments(taskId.value)
+        // await taskStore.loadTaskLogs(taskId.value)
         if (taskStore.task) {
           await nuxtApp.runWithContext(() =>
             projectStore.loadProjectById(taskStore.task!.projectId),
