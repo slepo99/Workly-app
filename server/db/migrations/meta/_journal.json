@@ -141,6 +141,13 @@
       "when": 1793570188575,
       "tag": "0019_red_lockjaw",
       "breakpoints": true
+    },
+    {
+      "idx": 20,
+      "version": "7",
+      "when": 1796248602007,
+      "tag": "0020_massive_shriek",
+      "breakpoints": true
     }
   ]
 }

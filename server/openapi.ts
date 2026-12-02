@@ -56,6 +56,7 @@ export const openapi = {
     },
     { name: "Project members", description: "Project membership records" },
     { name: "Tasks", description: "Tasks and task assignees" },
+    { name: "Meetings", description: "Meetings and meeting participants" },
     { name: "Uploads", description: "Image upload and deletion" },
   ],
 
@@ -1297,6 +1298,26 @@ export const openapi = {
       },
     },
 
+    "/meetings": {
+      post: {
+        tags: ["Meetings"],
+        operationId: "createMeeting",
+        summary: "Create meeting",
+        description:
+          "Any authenticated user can create meetings. Manager/worker must belong to the project. Admin/superadmin can create meetings in any project. assigneeIds must contain project members. The creator is automatically added as a participant.",
+        security: cookieSecurity,
+        requestBody: jsonRequest(ref("CreateMeetingRequest")),
+        responses: {
+          200: jsonResponse("Created meeting", ref("Meeting")),
+          400: responseRef("ValidationError"),
+          401: responseRef("Unauthorized"),
+          403: responseRef("Forbidden"),
+          404: responseRef("NotFound"),
+          500: responseRef("ServerError"),
+        },
+      },
+    },
+
     "/uploads/image": {
       post: {
         tags: ["Uploads"],
@@ -2024,6 +2045,65 @@ export const openapi = {
         required: ["userId"],
         properties: {
           userId: { type: "string", format: "uuid" },
+        },
+      },
+
+      MeetingStatus: {
+        type: "string",
+        enum: ["scheduled", "cancelled"],
+      },
+
+      CreateMeetingRequest: {
+        type: "object",
+        required: ["projectId", "title", "startAt", "endAt"],
+        properties: {
+          projectId: { type: "string", format: "uuid" },
+          title: { type: "string", minLength: 1, maxLength: 150 },
+          description: { type: "string", maxLength: 1000 },
+          meetingUrl: {
+            type: "string",
+            format: "uri",
+            maxLength: 1000,
+            nullable: true,
+          },
+          startAt: { type: "string", format: "date-time" },
+          endAt: { type: "string", format: "date-time" },
+          assigneeIds: {
+            type: "array",
+            items: { type: "string", format: "uuid" },
+          },
+        },
+      },
+
+      Meeting: {
+        type: "object",
+        required: [
+          "id",
+          "projectId",
+          "createdBy",
+          "title",
+          "startAt",
+          "endAt",
+          "status",
+          "createdAt",
+          "updatedAt",
+        ],
+        properties: {
+          id: { type: "string", format: "uuid" },
+          projectId: { type: "string", format: "uuid" },
+          createdBy: { type: "string", format: "uuid" },
+          title: { type: "string", maxLength: 150 },
+          description: { type: "string", nullable: true },
+          meetingUrl: {
+            type: "string",
+            format: "uri",
+            nullable: true,
+          },
+          startAt: { type: "string", format: "date-time" },
+          endAt: { type: "string", format: "date-time" },
+          status: ref("MeetingStatus"),
+          createdAt: { type: "string", format: "date-time" },
+          updatedAt: { type: "string", format: "date-time" },
         },
       },
 

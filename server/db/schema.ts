@@ -10,6 +10,7 @@ import {
 import { ROLES } from "../constants/roles";
 import { TASK_STATUSES } from "../constants/taskStatuses";
 import { PROJECT_STATUSES } from "../constants/projectStatuses";
+import { MEETING_STATUSES } from "../constants/meetingStatuses";
 
 export const userRoleEnum = pgEnum(
   "user_role",
@@ -23,6 +24,11 @@ export const taskStatusEnum = pgEnum(
 export const projectStatusEnum = pgEnum(
   "project_status",
   Object.values(PROJECT_STATUSES) as [string, ...string[]],
+);
+
+export const meetingStatusEnum = pgEnum(
+  "meeting_status",
+  Object.values(MEETING_STATUSES) as [string, ...string[]],
 );
 
 export const users = pgTable("users", {
@@ -147,3 +153,55 @@ export const taskLogs = pgTable("task_logs", {
 
   createdAt: timestamp("created_at").defaultNow().notNull(),
 });
+
+export const meetings = pgTable("meetings", {
+  id: uuid("id").defaultRandom().primaryKey(),
+
+  projectId: uuid("project_id")
+    .notNull()
+    .references(() => projects.id, {
+      onDelete: "cascade",
+    }),
+
+  createdBy: uuid("created_by")
+    .notNull()
+    .references(() => users.id, {
+      onDelete: "cascade",
+    }),
+
+  title: varchar("title", { length: 150 }).notNull(),
+  description: text("description"),
+  meetingUrl: varchar("meeting_url", { length: 1000 }),
+
+  startAt: timestamp("start_at").notNull(),
+  endAt: timestamp("end_at").notNull(),
+
+  status: meetingStatusEnum("status")
+    .notNull()
+    .default(MEETING_STATUSES.SCHEDULED),
+
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+  updatedAt: timestamp("updated_at").defaultNow().notNull(),
+});
+
+export const meetingAssignees = pgTable(
+  "meeting_assignees",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+
+    meetingId: uuid("meeting_id")
+      .notNull()
+      .references(() => meetings.id, {
+        onDelete: "cascade",
+      }),
+
+    userId: uuid("user_id")
+      .notNull()
+      .references(() => users.id, {
+        onDelete: "cascade",
+      }),
+
+    createdAt: timestamp("created_at").defaultNow().notNull(),
+  },
+  (table) => [unique().on(table.meetingId, table.userId)],
+);
