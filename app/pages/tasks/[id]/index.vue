@@ -74,7 +74,7 @@
         @navigate-to-user="(id) => navigateTo(`/users/${id}`)"
         class="mt-8"
       />
-      <TaskLogs :task-activity="taskStore.getTaskActivity"/>
+      <TaskLogs :task-activity="taskStore.getTaskActivity" class="mt-8"/>
     </div>
   </UPage>
 </template>

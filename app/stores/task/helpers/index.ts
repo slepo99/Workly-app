@@ -31,7 +31,7 @@ export function getTaskLogsWithComments(
 
     const item = {
       user: comment.user,
-      message: `Added a comment ${comment.content}`,
+      message: `Added a comment: ${comment.content}`,
       createdAt: comment.createdAt,
       id: comment.id,
     };
@@ -39,6 +39,6 @@ export function getTaskLogsWithComments(
   }
 
   return taskLogs.sort(
-    (a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime(),
+    (a, b) => new Date(a.createdAt).getTime() - new Date(b.createdAt).getTime(),
   );
 }

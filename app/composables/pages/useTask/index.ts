@@ -27,6 +27,7 @@ export function useTask(taskId: Ref<string>) {
 
     try {
       await taskStore.loadTaskById(taskId.value);
+      await taskStore.loadTaskLogs(taskId.value)
       if (taskStore.task) {
         await projectStore.loadProjectMembers(taskStore.task.projectId);
       }
@@ -85,6 +86,7 @@ export function useTask(taskId: Ref<string>) {
 
   async function reloadTask() {
     await taskStore.loadTaskById(taskId.value);
+    await taskStore.loadTaskLogs(taskId.value)
     if (taskStore.task) {
       await projectStore.loadProjectMembers(taskStore.task!.projectId);
 
