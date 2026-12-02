@@ -1,5 +1,5 @@
 <template>
-  <div class="relative " >
+  <div class="relative">
     <span class="text-lg font-semibold">Task activity</span>
     <UCard
       ref="activityCard"
@@ -11,7 +11,7 @@
       <UCard
         v-for="value in taskActivity"
         :key="value.id"
-        class="card-shadow"
+        class="card-shadow bg-elevated"
         :ui="{
           header: 'sm:p-2 flex items-center justify-between',
           body: 'sm:p-2',
@@ -22,12 +22,13 @@
             :src="value.user.avatar || undefined"
             :alt="value.user.name"
             size="lg"
-          
             class="transition-transform duration-200 hover:scale-105 cursor-pointer"
           />
 
           <div class="flex min-w-0 flex-1 flex-col gap-1">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between">
+            <div
+              class="flex flex-col sm:flex-row sm:items-center justify-between"
+            >
               <span class="text-sm font-semibold">
                 {{ firstLetterToUpperCase(value.user.name) }}
               </span>
@@ -117,7 +118,7 @@ onMounted(async () => {
 });
 
 onUpdated(() => {
-  scrollToBottom()
+  scrollToBottom();
 });
 </script>
 

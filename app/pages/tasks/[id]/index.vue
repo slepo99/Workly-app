@@ -75,6 +75,7 @@
         class="mt-8"
       />
       <TaskLogs :task-activity="taskStore.getTaskActivity" class="mt-8"/>
+      <UIChatInput class="mt-4" :is-loading="isCommentPosting" @send="sendComment"/>
     </div>
   </UPage>
 </template>
@@ -100,8 +101,10 @@ const {
   updateStatus,
   triggerTaskRemove,
   reloadTask,
+  sendComment,
   taskRomoveModal,
   isTaskRemoving,
+  isCommentPosting
 } = useTask(taskId);
 
 const getBreadcumbs = computed((): BreadcrumbItem[] => {

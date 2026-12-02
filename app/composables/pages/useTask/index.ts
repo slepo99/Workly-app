@@ -11,6 +11,7 @@ export function useTask(taskId: Ref<string>) {
 
   const taskRomoveModal = ref(false);
   const isTaskRemoving = ref(false);
+  const isCommentPosting = ref(false);
 
   async function updateStatus(status: TaskStatus) {
     const { updateTask } = useTasksApi();
@@ -27,7 +28,7 @@ export function useTask(taskId: Ref<string>) {
 
     try {
       await taskStore.loadTaskById(taskId.value);
-      await taskStore.loadTaskLogs(taskId.value)
+      await taskStore.loadTaskLogs(taskId.value);
       if (taskStore.task) {
         await projectStore.loadProjectMembers(taskStore.task.projectId);
       }
@@ -85,12 +86,37 @@ export function useTask(taskId: Ref<string>) {
   }
 
   async function reloadTask() {
+    //todo: implement try catch
     await taskStore.loadTaskById(taskId.value);
-    await taskStore.loadTaskLogs(taskId.value)
+    await taskStore.loadTaskLogs(taskId.value);
     if (taskStore.task) {
       await projectStore.loadProjectMembers(taskStore.task!.projectId);
 
       // await projectStore.loadProjectMembers(taskStore.task.projectId);
+    }
+  }
+
+  async function sendComment(comment: string) {
+    const { postTaskComment } = useTasksApi();
+    isCommentPosting.value = true;
+
+    try {
+      await postTaskComment(taskId.value, comment);
+      try {
+        await taskStore.loadTaskComments(taskId.value);
+      } catch {
+        toast.add({
+          title: "Error refreshing logs",
+          color: "warning",
+        });
+      }
+    } catch (e) {
+      toast.add({
+        title: "Error posting comment",
+        color: "warning",
+      });
+    } finally {
+      isCommentPosting.value = false;
     }
   }
   return {
@@ -98,7 +124,9 @@ export function useTask(taskId: Ref<string>) {
     updateStatus,
     triggerTaskRemove,
     reloadTask,
+    sendComment,
     taskRomoveModal,
     isTaskRemoving,
+    isCommentPosting
   };
 }
