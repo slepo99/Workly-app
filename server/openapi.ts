@@ -1316,6 +1316,42 @@ export const openapi = {
           500: responseRef("ServerError"),
         },
       },
+
+      get: {
+  tags: ["Meetings"],
+  operationId: "getMeetings",
+  summary: "Get meetings",
+  description:
+    "Returns meetings where the current user is the creator or a participant.",
+  security: cookieSecurity,
+  parameters: [
+    {
+      name: "page",
+      in: "query",
+      description: "Page number",
+      schema: {
+        type: "integer",
+        minimum: 1,
+        default: 1,
+      },
+    },
+    {
+      name: "limit",
+      in: "query",
+      description: "Number of meetings per page",
+      schema: {
+        type: "integer",
+        minimum: 1,
+        maximum: 100,
+        default: 12,
+      },
+    },
+  ],
+  responses: {
+    200: jsonResponse("Paginated meetings", ref("MeetingsPage")),
+    401: responseRef("Unauthorized"),
+  },
+},
     },
 
     "/uploads/image": {
@@ -2106,6 +2142,48 @@ export const openapi = {
           updatedAt: { type: "string", format: "date-time" },
         },
       },
+
+      MeetingAssignee: {
+  type: "object",
+  required: ["id", "name"],
+  properties: {
+    id: { type: "string", format: "uuid" },
+    name: { type: "string" },
+    avatar: { type: "string", nullable: true },
+  },
+},
+
+MeetingListItem: {
+  allOf: [
+    ref("Meeting"),
+    {
+      type: "object",
+      required: ["projectName", "assignees"],
+      properties: {
+        projectName: { type: "string" },
+        assignees: {
+          type: "array",
+          items: ref("MeetingAssignee"),
+        },
+      },
+    },
+  ],
+},
+
+MeetingsPage: {
+  type: "object",
+  required: ["page", "limit", "total", "totalPages", "meetings"],
+  properties: {
+    page: { type: "integer" },
+    limit: { type: "integer" },
+    total: { type: "integer" },
+    totalPages: { type: "integer" },
+    meetings: {
+      type: "array",
+      items: ref("MeetingListItem"),
+    },
+  },
+},
 
       UploadImageResponse: {
         type: "object",

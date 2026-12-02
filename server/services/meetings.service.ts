@@ -1,11 +1,13 @@
-import { and, eq, inArray } from "drizzle-orm";
+import { and, count, desc, eq, exists, inArray, or } from "drizzle-orm";
 import { db } from "~~/server/db";
 import {
   meetings,
   meetingAssignees,
   projects,
   projectMembers,
+  users
 } from "~~/server/db/schema";
+
 import { getProjectAccessCondition } from "~~/server/policies/project.policy";
 import type { Role } from "~~/server/constants/roles";
 import type { CreateMeetingData } from "~~/server/validation/meetings.schema";
@@ -82,4 +84,102 @@ export async function createMeeting(
   });
 
   return meeting;
+}
+
+export async function getMeetings(
+  userId: string,
+  page: number,
+  limit: number,
+) {
+  const offset = (page - 1) * limit;
+
+  const accessCondition = or(
+    eq(meetings.createdBy, userId),
+    exists(
+      db
+        .select({ id: meetingAssignees.id })
+        .from(meetingAssignees)
+        .where(
+          and(
+            eq(meetingAssignees.meetingId, meetings.id),
+            eq(meetingAssignees.userId, userId),
+          ),
+        ),
+    ),
+  );
+
+  const [totalResult, meetingList] = await Promise.all([
+    db
+      .select({ count: count() })
+      .from(meetings)
+      .where(accessCondition),
+
+    db
+      .select({
+        id: meetings.id,
+        projectId: meetings.projectId,
+        projectName: projects.name,
+        createdBy: meetings.createdBy,
+        title: meetings.title,
+        description: meetings.description,
+        meetingUrl: meetings.meetingUrl,
+        startAt: meetings.startAt,
+        endAt: meetings.endAt,
+        status: meetings.status,
+        createdAt: meetings.createdAt,
+        updatedAt: meetings.updatedAt,
+      })
+      .from(meetings)
+      .innerJoin(projects, eq(meetings.projectId, projects.id))
+      .where(accessCondition)
+      .orderBy(desc(meetings.createdAt))
+      .limit(limit)
+      .offset(offset),
+  ]);
+
+  const total = totalResult[0]?.count ?? 0;
+
+  if (!meetingList.length) {
+    return {
+      page,
+      limit,
+      total,
+      totalPages: Math.ceil(total / limit),
+      meetings: [],
+    };
+  }
+
+  const meetingIds = meetingList.map((meeting) => meeting.id);
+
+  const assignees = await db
+    .select({
+      meetingId: meetingAssignees.meetingId,
+      id: users.id,
+      name: users.name,
+      avatar: users.avatar,
+    })
+    .from(meetingAssignees)
+    .innerJoin(users, eq(meetingAssignees.userId, users.id))
+    .where(inArray(meetingAssignees.meetingId, meetingIds));
+
+  const assigneesByMeetingId = new Map<string, typeof assignees>();
+
+  for (const assignee of assignees) {
+    const current = assigneesByMeetingId.get(assignee.meetingId) ?? [];
+    current.push(assignee);
+    assigneesByMeetingId.set(assignee.meetingId, current);
+  }
+
+  return {
+    page,
+    limit,
+    total,
+    totalPages: Math.ceil(total / limit),
+    meetings: meetingList.map((meeting) => ({
+      ...meeting,
+      assignees: (assigneesByMeetingId.get(meeting.id) ?? []).map(
+        ({ meetingId, ...assignee }) => assignee,
+      ),
+    })),
+  };
 }
