@@ -1318,40 +1318,67 @@ export const openapi = {
       },
 
       get: {
-  tags: ["Meetings"],
-  operationId: "getMeetings",
-  summary: "Get meetings",
-  description:
-    "Returns meetings where the current user is the creator or a participant.",
-  security: cookieSecurity,
-  parameters: [
-    {
-      name: "page",
-      in: "query",
-      description: "Page number",
-      schema: {
-        type: "integer",
-        minimum: 1,
-        default: 1,
+        tags: ["Meetings"],
+        operationId: "getMeetings",
+        summary: "Get meetings",
+        description:
+          "Returns meetings where the current user is the creator or a participant.",
+        security: cookieSecurity,
+        parameters: [
+          {
+            name: "page",
+            in: "query",
+            description: "Page number",
+            schema: {
+              type: "integer",
+              minimum: 1,
+              default: 1,
+            },
+          },
+          {
+            name: "limit",
+            in: "query",
+            description: "Number of meetings per page",
+            schema: {
+              type: "integer",
+              minimum: 1,
+              maximum: 100,
+              default: 12,
+            },
+          },
+        ],
+        responses: {
+          200: jsonResponse("Paginated meetings", ref("MeetingsPage")),
+          401: responseRef("Unauthorized"),
+        },
       },
     },
-    {
-      name: "limit",
-      in: "query",
-      description: "Number of meetings per page",
-      schema: {
-        type: "integer",
-        minimum: 1,
-        maximum: 100,
-        default: 12,
+    "/meetings/{id}": {
+      patch: {
+        tags: ["Meetings"],
+        operationId: "updateMeeting",
+        summary: "Update meeting",
+        description: "Only the meeting creator can update the meeting.",
+        security: cookieSecurity,
+        parameters: [
+          {
+            name: "id",
+            in: "path",
+            required: true,
+            schema: {
+              type: "string",
+              format: "uuid",
+            },
+          },
+        ],
+        requestBody: jsonRequest(ref("UpdateMeetingRequest")),
+        responses: {
+          200: jsonResponse("Updated meeting", ref("Meeting")),
+          400: responseRef("ValidationError"),
+          401: responseRef("Unauthorized"),
+          404: responseRef("NotFound"),
+        },
       },
-    },
-  ],
-  responses: {
-    200: jsonResponse("Paginated meetings", ref("MeetingsPage")),
-    401: responseRef("Unauthorized"),
-  },
-},
     },
 
     "/uploads/image": {
@@ -2144,43 +2171,65 @@ export const openapi = {
       },
 
       MeetingAssignee: {
-  type: "object",
-  required: ["id", "name"],
-  properties: {
-    id: { type: "string", format: "uuid" },
-    name: { type: "string" },
-    avatar: { type: "string", nullable: true },
-  },
-},
-
-MeetingListItem: {
-  allOf: [
-    ref("Meeting"),
-    {
-      type: "object",
-      required: ["projectName", "assignees"],
-      properties: {
-        projectName: { type: "string" },
-        assignees: {
-          type: "array",
-          items: ref("MeetingAssignee"),
+        type: "object",
+        required: ["id", "name"],
+        properties: {
+          id: { type: "string", format: "uuid" },
+          name: { type: "string" },
+          avatar: { type: "string", nullable: true },
         },
       },
-    },
-  ],
-},
 
-MeetingsPage: {
+      MeetingListItem: {
+        allOf: [
+          ref("Meeting"),
+          {
+            type: "object",
+            required: ["projectName", "assignees"],
+            properties: {
+              projectName: { type: "string" },
+              assignees: {
+                type: "array",
+                items: ref("MeetingAssignee"),
+              },
+            },
+          },
+        ],
+      },
+
+      MeetingsPage: {
+        type: "object",
+        required: ["page", "limit", "total", "totalPages", "meetings"],
+        properties: {
+          page: { type: "integer" },
+          limit: { type: "integer" },
+          total: { type: "integer" },
+          totalPages: { type: "integer" },
+          meetings: {
+            type: "array",
+            items: ref("MeetingListItem"),
+          },
+        },
+      },
+
+      UpdateMeetingRequest: {
   type: "object",
-  required: ["page", "limit", "total", "totalPages", "meetings"],
+  minProperties: 1,
   properties: {
-    page: { type: "integer" },
-    limit: { type: "integer" },
-    total: { type: "integer" },
-    totalPages: { type: "integer" },
-    meetings: {
+    title: { type: "string", minLength: 1, maxLength: 150 },
+    description: { type: "string", maxLength: 1000 },
+    meetingUrl: {
+      type: "string",
+      format: "uri",
+      maxLength: 1000,
+      nullable: true,
+    },
+    startAt: { type: "string", format: "date-time" },
+    endAt: { type: "string", format: "date-time" },
+    assigneeIds: {
       type: "array",
-      items: ref("MeetingListItem"),
+      items: { type: "string", format: "uuid" },
+      description: "Replaces the entire list of meeting participants. The creator is always included.",
     },
   },
 },

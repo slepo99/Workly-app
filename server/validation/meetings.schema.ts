@@ -20,8 +20,14 @@ export const createMeetingSchema = z
   });
 
 export const updateMeetingSchema = z
-  .object(meetingFields)
+  .object({
+    ...meetingFields,
+    assigneeIds: z.array(z.uuid()).optional(),
+  })
   .partial()
+  .refine((data) => Object.keys(data).length > 0, {
+    message: "At least one field must be provided",
+  })
   .refine(
     (data) =>
       !data.startAt ||

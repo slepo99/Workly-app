@@ -10,7 +10,7 @@ import {
 
 import { getProjectAccessCondition } from "~~/server/policies/project.policy";
 import type { Role } from "~~/server/constants/roles";
-import type { CreateMeetingData } from "~~/server/validation/meetings.schema";
+import type { CreateMeetingData, UpdateMeetingData } from "~~/server/validation/meetings.schema";
 
 export async function createMeeting(
   userId: string,
@@ -182,4 +182,78 @@ export async function getMeetings(
       ),
     })),
   };
+}
+
+export async function updateMeetingById(
+  id: string,
+  userId: string,
+  data: UpdateMeetingData,
+) {
+  return await db.transaction(async (tx) => {
+    const [existingMeeting] = await tx
+      .select({
+        id: meetings.id,
+        projectId: meetings.projectId,
+      })
+      .from(meetings)
+      .where(
+        and(
+          eq(meetings.id, id),
+          eq(meetings.createdBy, userId),
+        ),
+      );
+
+    if (!existingMeeting) {
+      return null;
+    }
+
+    const { assigneeIds, ...meetingData } = data;
+
+    if (assigneeIds !== undefined) {
+      const uniqueAssigneeIds = [...new Set(assigneeIds)];
+
+      if (uniqueAssigneeIds.length) {
+        const members = await tx
+          .select({ userId: projectMembers.userId })
+          .from(projectMembers)
+          .where(
+            and(
+              eq(projectMembers.projectId, existingMeeting.projectId),
+              inArray(projectMembers.userId, uniqueAssigneeIds),
+            ),
+          );
+
+        if (members.length !== uniqueAssigneeIds.length) {
+          throw createError({
+            statusCode: 400,
+            statusMessage: "All participants must be project members",
+          });
+        }
+      }
+
+      await tx
+        .delete(meetingAssignees)
+        .where(eq(meetingAssignees.meetingId, id));
+
+      await tx.insert(meetingAssignees).values(
+        [...new Set([userId, ...uniqueAssigneeIds])].map(
+          (assigneeId) => ({
+            meetingId: id,
+            userId: assigneeId,
+          }),
+        ),
+      );
+    }
+
+    const [updatedMeeting] = await tx
+      .update(meetings)
+      .set({
+        ...meetingData,
+        updatedAt: new Date(),
+      })
+      .where(eq(meetings.id, id))
+      .returning();
+
+    return updatedMeeting;
+  });
 }
