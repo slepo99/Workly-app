@@ -32,3 +32,15 @@ export const formatDateShort = (
     year: "numeric",
   }).format(parsedDate);
 };
+
+export function formatTime(date: string): string {
+  return new Date(date).toLocaleTimeString("uk-UA", {
+    hour: "2-digit",
+    minute: "2-digit",
+    hour12: false,
+  });
+}
+
+export function isDateExpired(date: string): boolean {
+  return new Date(date).getTime() < Date.now();
+}

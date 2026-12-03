@@ -119,6 +119,7 @@ export async function getMeetings(
         id: meetings.id,
         projectId: meetings.projectId,
         projectName: projects.name,
+        projectImage: projects.image,
         createdBy: meetings.createdBy,
         title: meetings.title,
         description: meetings.description,
