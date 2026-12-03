@@ -3,7 +3,7 @@ import type {
   UsersStatsModel,
   UserModel,
   UserPersonalStatsModel,
-  UserUpdateModel
+  UserUpdateModel,
 } from "./types";
 import type { ROLE } from "~/constants/roles";
 import { USERS_PAGINATION } from "~/constants/api";
@@ -19,12 +19,15 @@ export function useUsersApi() {
     page = USERS_PAGINATION.PAGE,
     limit = USERS_PAGINATION.LIMIT,
     search = "",
+    signal,
   }: {
     page?: number;
     limit?: number;
     search?: string;
+    signal?: AbortSignal;
   }) => {
     return $api<UsersModelResponse>(API.GET_USERS, {
+      signal,
       query: {
         page,
         limit,
@@ -55,19 +58,19 @@ export function useUsersApi() {
 
   const updateUser = (userId: string, body: UserUpdateModel) => {
     return $api<UserModel>(`${API.GET_USERS}/${userId}`, {
-      method: 'PATCH',
-      body
-    })
-  }
+      method: "PATCH",
+      body,
+    });
+  };
 
   const updateUserRole = (userId: string, role: ROLE) => {
-    return $api<UserModel>(`${API.GET_USERS}/${userId}/role`,{
-      method: 'PATCH',
+    return $api<UserModel>(`${API.GET_USERS}/${userId}/role`, {
+      method: "PATCH",
       body: {
-        role
-      }
-    })
-  }
+        role,
+      },
+    });
+  };
   return {
     getUsers,
     deleteUser,
@@ -75,6 +78,6 @@ export function useUsersApi() {
     getUserById,
     getUserPersonalStats,
     updateUser,
-    updateUserRole
+    updateUserRole,
   };
 }

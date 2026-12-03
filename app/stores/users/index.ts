@@ -56,6 +56,7 @@ export const useUsersStore = defineStore("users", {
           page,
           limit: USERS_PAGINATION.LIMIT,
           search: this.search,
+          signal: controller.signal,
         });
         if (
           controller.signal.aborted ||

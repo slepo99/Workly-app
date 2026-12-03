@@ -47,20 +47,20 @@ const items = computed<NavigationMenuItem[]>(() => [
   //       },
   //     ]
   //   : []),
+    {
+    label: t("navigation.tasks"),
+    to: "/tasks",
+    active: route.path.startsWith("/tasks"),
+  },
   {
     label: t("navigation.users"),
     to: "/users",
     active: route.path.startsWith("/users"),
   },
   {
-    label: t("navigation.tasks"),
-    to: "/tasks",
-    active: route.path.startsWith("/tasks"),
-  },
-  {
-    label: t("navigation.teams"),
-    to: "/teams",
-    active: route.path.startsWith("/teams"),
+    label: t("navigation.meetings"),
+    to: "/meetings",
+    active: route.path.startsWith("/meetings"),
   },
 ]);
 </script>
