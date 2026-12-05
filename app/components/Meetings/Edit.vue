@@ -1,0 +1,41 @@
+<template>
+  <UModal v-model:open="isOpen" title="Edit meeting" @enter="onEnterForm">
+    <slot name="trigger" />
+
+    <template #body>
+      <MeetingsForm
+        v-model:meeting-dates="meetingDates"
+        :form="form"
+        :schema="meetingFormSchema"
+        :select-status-items="getMeetingStatuses"
+        :select-members-items="memberItems"
+        @editMeeting="editMeeting"
+        @close-modal="isOpen = false"
+      />
+    </template>
+  </UModal>
+</template>
+
+<script setup lang="ts">
+import type { MeetingModel } from "~/composables/api/useMeetingsApi/types";
+import { meetingFormSchema } from "~/shared/schemas/meeting.schema";
+import { useMeetingsEdit } from "~/composables/components/meetings/useMeetingsEdit";
+import { useStatuses } from "~/composables/useStatuses";
+
+
+const { getMeetingStatuses } = useStatuses()
+
+const props = defineProps<{
+  meeting: MeetingModel;
+}>();
+
+const refMeeting = toRef(props, 'meeting')
+const isOpen = defineModel<boolean>("open", { default: false });
+const { form, meetingDates, onEnterForm, memberItems, editMeeting } = useMeetingsEdit(refMeeting, isOpen);
+
+
+
+
+</script>
+
+<style scoped></style>

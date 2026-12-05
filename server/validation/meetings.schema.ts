@@ -1,5 +1,5 @@
 import { z } from "zod";
-
+import { MEETING_STATUSES } from "~/constants/meetingStatuses";
 const meetingFields = {
   title: z.string().min(1).max(150),
   description: z.string().max(1000).optional(),
@@ -19,10 +19,13 @@ export const createMeetingSchema = z
     path: ["endAt"],
   });
 
+
+
 export const updateMeetingSchema = z
   .object({
     ...meetingFields,
     assigneeIds: z.array(z.uuid()).optional(),
+    status: z.enum(MEETING_STATUSES).optional(),
   })
   .partial()
   .refine((data) => Object.keys(data).length > 0, {

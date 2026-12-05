@@ -30,3 +30,14 @@ export interface MeetingsResponse {
   totalPages: number;
   meetings: MeetingModel[];
 }
+
+export interface MeetingUpdateModel {
+  title?: string;
+  description?: string;
+  meetingUrl?: string;
+  startAt?: string;
+  endAt?: string;
+  status?: MeetingStatus;
+  assigneeIds?: string[];
+  projectId?: string
+}

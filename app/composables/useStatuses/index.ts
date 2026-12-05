@@ -2,6 +2,7 @@
 import { PROJECT_STATUSES } from "~/constants/projectStatuses";
 import { TASK_STATUSES, type TaskStatus } from "~/constants/taskStatuses";
 import { useI18n } from "#imports";
+import { MEETING_STATUSES } from "~/constants/meetingStatuses";
 
 export function useStatuses() {
   const { t } = useI18n();
@@ -65,6 +66,19 @@ export function useStatuses() {
       },
     ];
   });
+
+  const getMeetingStatuses = computed(() => {
+    return [
+      {
+        label: 'Scheduled',
+        value: MEETING_STATUSES.SCHEDULED
+      },
+      {
+        label: 'Canceled',
+        value: MEETING_STATUSES.CANCELLED
+      }
+    ]
+  })
   const getTaskStatusLabel = (status: TaskStatus) => {
     return (
       getTaskStatuses.value.find((stat) => stat.value === status)?.label ?? ""
@@ -147,6 +161,7 @@ export function useStatuses() {
     getTaskStatusColors,
     getTaskStatusLabel,
     getTaskTermination,
-    getTaskStatusBageColor
+    getTaskStatusBageColor,
+    getMeetingStatuses
   };
 }

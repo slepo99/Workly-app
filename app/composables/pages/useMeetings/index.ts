@@ -5,6 +5,8 @@ export function useMeetings() {
   const meetingsStore = useMeetingsStore();
   const toast = useToast();
 
+
+
   async function firstLoadMeetings() {
     try {
       await callOnce(
@@ -25,5 +27,7 @@ export function useMeetings() {
 
   return {
     firstLoadMeetings,
+
+
   };
 }

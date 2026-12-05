@@ -13,6 +13,7 @@
     </div>
     <div class="flex flex-col gap-4 mt-8">
       <MeetingsCardCollapsible v-for="meeting in meetingsStore.meetings" :key="meeting.id" :meeting="meeting"/>
+
     </div>
   </UPage>
 </template>

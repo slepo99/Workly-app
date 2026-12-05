@@ -752,7 +752,24 @@ export const openapi = {
         },
       },
     },
-
+    "/projects/available": {
+      get: {
+        tags: ["Projects"],
+        operationId: "getAvailableProjects",
+        summary: "Get available projects",
+        description:
+          "Returns all projects accessible to the authenticated user. Admin/superadmin see all projects. Manager/worker see projects where they are members.",
+        security: cookieSecurity,
+        responses: {
+          200: jsonResponse("Available projects", {
+            type: "array",
+            items: ref("AvailableProject"),
+          }),
+          401: responseRef("Unauthorized"),
+          403: responseRef("Forbidden"),
+        },
+      },
+    },
     "/tasks": {
       get: {
         tags: ["Tasks"],
@@ -2213,26 +2230,27 @@ export const openapi = {
       },
 
       UpdateMeetingRequest: {
-  type: "object",
-  minProperties: 1,
-  properties: {
-    title: { type: "string", minLength: 1, maxLength: 150 },
-    description: { type: "string", maxLength: 1000 },
-    meetingUrl: {
-      type: "string",
-      format: "uri",
-      maxLength: 1000,
-      nullable: true,
-    },
-    startAt: { type: "string", format: "date-time" },
-    endAt: { type: "string", format: "date-time" },
-    assigneeIds: {
-      type: "array",
-      items: { type: "string", format: "uuid" },
-      description: "Replaces the entire list of meeting participants. The creator is always included.",
-    },
-  },
-},
+        type: "object",
+        minProperties: 1,
+        properties: {
+          title: { type: "string", minLength: 1, maxLength: 150 },
+          description: { type: "string", maxLength: 1000 },
+          meetingUrl: {
+            type: "string",
+            format: "uri",
+            maxLength: 1000,
+            nullable: true,
+          },
+          startAt: { type: "string", format: "date-time" },
+          endAt: { type: "string", format: "date-time" },
+          assigneeIds: {
+            type: "array",
+            items: { type: "string", format: "uuid" },
+            description:
+              "Replaces the entire list of meeting participants. The creator is always included.",
+          },
+        },
+      },
 
       UploadImageResponse: {
         type: "object",

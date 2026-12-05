@@ -1,5 +1,5 @@
 import { MEETINGS_PAGINATION } from "~/constants/api";
-import type { MeetingsResponse } from "./types";
+import type { MeetingsResponse, MeetingUpdateModel } from "./types";
 export function useMeetingsApi() {
   const { $api } = useNuxtApp();
 
@@ -22,7 +22,21 @@ export function useMeetingsApi() {
     });
   };
 
+  const patchMeeting = ({
+    meetingId,
+    data,
+  }: {
+    meetingId: string;
+    data: Partial<MeetingUpdateModel>;
+  }) => {
+    return $api<MeetingsResponse>(`${API.GET_MEETINGS}/${meetingId}`, {
+      method: "PATCH",
+      body: { ...data },
+    });
+  };
+
   return {
     getMeetings,
+    patchMeeting,
   };
 }

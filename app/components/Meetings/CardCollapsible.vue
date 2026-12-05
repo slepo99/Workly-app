@@ -46,15 +46,20 @@
           </UAvatarGroup>
 
           <div class="flex items-center gap-1">
-            <UButton
-              v-if="authStore.user?.id === meeting.createdBy"
-              icon="i-lucide-edit"
-              variant="ghost"
-              color="neutral"
-              aria-label="Edit meeting"
-              class="rounded-full hover:bg-accented"
-              @click.stop="emits('editMeeting')"
-            />
+            <MeetingsEdit :meeting="meeting" >
+              <template #trigger>
+                <UButton
+                  v-if="authStore.user?.id === meeting.createdBy"
+                  icon="i-lucide-edit"
+                  variant="ghost"
+                  color="neutral"
+                  aria-label="Edit meeting"
+                  class="rounded-full hover:bg-accented"
+                  @click.stop
+                />
+              </template>
+            </MeetingsEdit>
+
             <UTooltip
               v-model:open="tooltipOpen"
               :text="copied ? 'Copied!' : 'Copy link'"
@@ -114,7 +119,7 @@
                 class="transition-transform duration-200 group-hover:scale-105"
               />
               <span
-                class="text-sm transition-colors duration-200 group-hover:text-primary"
+                class="text-sm font-semibold transition-colors duration-200 group-hover:text-primary"
               >
                 {{ firstLetterToUpperCase(getMeetingCreator.name) }}
               </span>
@@ -181,10 +186,9 @@ const props = defineProps<{
   meeting: MeetingModel;
 }>();
 
-const emits = defineEmits<{
-  (e: "editMeeting"): void;
-}>();
-
+// const emit = defineEmits<{
+//   editMeeting: [meetingId: string];
+// }>();
 const authStore = useAuthStore();
 const { copy, copied } = useClipboard();
 const tooltipOpen = ref(false);

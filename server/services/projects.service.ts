@@ -398,5 +398,17 @@ export async function getAvailableUsersByProjectId(projectId: string) {
   return availableUsers;
 }
 
+export async function getAvailableProjects(userId: string, role: Role) {
+  const accessCondition = getProjectAccessCondition(userId, role);
+
+  return await db
+    .select({
+      id: projects.id,
+      name: projects.name,
+    })
+    .from(projects)
+    .where(accessCondition)
+    .orderBy(asc(projects.name));
+}
 
 

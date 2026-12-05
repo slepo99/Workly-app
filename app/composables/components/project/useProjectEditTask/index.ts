@@ -22,7 +22,6 @@ export function useProjectEditTask(
 ) {
 
   const toast = useToast();
-
   const isSaving = ref(false);
 
   const form = reactive<TaskUpdateModel>({
@@ -97,6 +96,7 @@ export function useProjectEditTask(
     isSaving.value = true;
 
     try {
+      // todo: do not send not changed fields
       await updateTask(selectedTask.id, { ...form });
     } catch (error) {
       toast.add({

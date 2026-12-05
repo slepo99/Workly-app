@@ -12,7 +12,7 @@
     >
       Edit Project
     </UButton>
-
+    <!-- todo: 1) add trigget and move trigger button out 2) move for to another component -->
     <template #body>
       <UForm
         :state="form"
