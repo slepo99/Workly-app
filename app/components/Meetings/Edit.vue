@@ -31,7 +31,9 @@ const props = defineProps<{
 const emit = defineEmits(['updated'])
 
 const refMeeting = toRef(props, "meeting");
+
 const isOpen = defineModel<boolean>("open", { default: false });
+
 const { form, meetingDates, onEnterForm, memberItems, editMeeting } =
   useMeetingsEdit(refMeeting, isOpen, {
     onUpdated: () => emit("updated"),

@@ -1,5 +1,10 @@
 <template>
-  <UForm :state="form" :schema="schema" class="flex flex-col gap-4" @submit="emit('editMeeting')">
+  <UForm
+    :state="form"
+    :schema="schema"
+    class="flex flex-col gap-4"
+    @submit="emit('editMeeting')"
+  >
     <UFormField label="Task title" name="title" required>
       <UInput v-model="form.title" placeholder="Task name" class="w-full" />
     </UFormField>
@@ -12,7 +17,7 @@
         class="w-full"
       />
     </UFormField>
-    <UFormField label="Meeting url" name="url" required>
+    <UFormField label="Meeting url" name="meetingUrl" required>
       <UInput
         v-model="form.meetingUrl"
         placeholder="Meeting url"
@@ -34,7 +39,7 @@
       />
     </UFormField>
 
-      <UFormField label="Meeting assignees" name="assigneeIds">
+    <UFormField label="Meeting assignees" name="assigneeIds">
       <USelectMenu
         v-model="form.assigneeIds"
         :items="selectMembersItems"

@@ -1,11 +1,13 @@
 import { defineStore } from "pinia";
 import { MEETINGS_PAGINATION } from "~/constants/api";
 import type { MeetingModel } from "~/composables/api/useMeetingsApi/types";
+import type { AvailableProjectsModel } from "~/composables/api/useProjectsApi/types";
 interface MeetingsStateModel {
   page: number;
   total: number;
   totalPages: number;
   meetings: MeetingModel[];
+  availableProjects: AvailableProjectsModel[]
 }
 export const useMeetingsStore = defineStore("meetings", {
   state: (): MeetingsStateModel => {
@@ -14,6 +16,7 @@ export const useMeetingsStore = defineStore("meetings", {
       total: 0,
       totalPages: 0,
       meetings: [],
+      availableProjects: []
     };
   },
 
@@ -33,5 +36,11 @@ export const useMeetingsStore = defineStore("meetings", {
       this.totalPages = response.page;
       this.total = response.total;
     },
+
+    async loadAvailableProjects() {
+      const { getAvailableProjects } = useProjectsApi()
+      const projects = await getAvailableProjects()
+      this.availableProjects = projects
+    }
   },
 });

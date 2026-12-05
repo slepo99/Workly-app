@@ -26,7 +26,7 @@ export const useTaskStore = defineStore("task", {
       return getTaskLogsWithComments(state.taskLogs, state.taskComments)
     }
   },
-
+  
   actions: {
     async loadTaskById(taskId: string) {
       const { getTaskById } = useTasksApi();

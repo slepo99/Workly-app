@@ -220,7 +220,7 @@ export function useMeetingsEdit(
             src: member.user.avatar,
             alt: member.user.name,
           }
-        : undefined,
+        : undefined, //todo: move this calculation to store
     })),
   );
 

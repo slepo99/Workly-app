@@ -1,8 +1,10 @@
 import { useMeetingsStore } from "~/stores/meetings";
 // import { useToast } from "#imports";
+import { useProjectStore } from "~/stores/project";
 
 export function useMeetings() {
   const meetingsStore = useMeetingsStore();
+  const projectStore = useProjectStore();
   const toast = useToast();
 
   async function firstLoadMeetings() {
@@ -22,7 +24,7 @@ export function useMeetings() {
       });
     }
   }
-  async function loadMeetings(page: number) {
+  async function onLoadMeetings(page: number) {
     try {
       await meetingsStore.loadMeetings(page);
     } catch (error) {
@@ -33,8 +35,9 @@ export function useMeetings() {
       });
     }
   }
+
   return {
     firstLoadMeetings,
-    loadMeetings
+    onLoadMeetings,
   };
 }

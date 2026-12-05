@@ -41,3 +41,14 @@ export interface MeetingUpdateModel {
   assigneeIds?: string[];
   projectId?: string
 }
+
+export interface MeetingCreateeModel {
+  title: string; //
+  description?: string;
+  meetingUrl: string; //
+  startAt: string; //
+  endAt: string; //
+  status?: MeetingStatus; 
+  assigneeIds?: string[];
+  projectId: string //
+}

@@ -24,3 +24,8 @@ export interface ProjectModel {
   image: string;
   updatedAt: string;
 }
+
+export interface AvailableProjectsModel {
+  id: string
+  name: string
+}

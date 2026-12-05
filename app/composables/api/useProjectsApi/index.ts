@@ -3,6 +3,7 @@ import type {
   UpdateProjectModel,
   ProjectsResponseModel,
   ProjectModel,
+  AvailableProjectsModel,
 } from "./types";
 
 import type { UserModel } from "~/composables/api/useUsersApi/types";
@@ -73,6 +74,10 @@ export function useProjectsApi() {
     );
   };
 
+  const getAvailableProjects = () => {
+    return $api<AvailableProjectsModel[]>(`${API.CREATE_PROJECT}/available`)
+  }
+
   return {
     getProjects,
     createProject,
@@ -80,5 +85,6 @@ export function useProjectsApi() {
     deleteProject,
     getProjectById,
     getAvailableUsersForProject,
+    getAvailableProjects
   };
 }

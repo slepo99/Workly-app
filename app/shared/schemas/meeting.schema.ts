@@ -3,10 +3,13 @@ import { MEETING_STATUSES } from "~/constants/meetingStatuses";
 
 export const meetingFormSchema = z
   .object({
-    projectId: z.uuid(),
+    projectId: z.uuid("Please select a project"),
     title: z.string().min(1, "Title is required").max(150),
     description: z.string().max(1000),
-    meetingUrl: z.union([z.url(), z.literal("")]),
+    meetingUrl: z
+      .string()
+      .min(1, "Meeting URL is required")
+      .pipe(z.url("Invalid meeting URL")),
     startAt: z.coerce.date(),
     endAt: z.coerce.date(),
     status: z.enum(MEETING_STATUSES),
