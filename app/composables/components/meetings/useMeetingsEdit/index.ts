@@ -132,9 +132,16 @@ import type {
 import { MEETING_STATUSES } from "~/constants/meetingStatuses";
 import { useProjectStore } from "~/stores/project";
 
+interface MeetingEditCallbacks {
+  onUpdated?: () => void;
+  onError?: (error: unknown) => void;
+  onClose?: () => void;
+}
+
 export function useMeetingsEdit(
   meeting: Ref<MeetingModel>,
   isOpen: Ref<boolean>,
+  callbacks?: MeetingEditCallbacks
 ) {
   const projectStore = useProjectStore();
   const toast = useToast();
@@ -150,7 +157,7 @@ export function useMeetingsEdit(
     projectId: "",
   });
 
-  // Снимок формы сразу после resetForm — с ним сравниваем изменения
+
   let initialForm: MeetingUpdateModel = { ...form, assigneeIds: [] };
 
   const meetingDates = computed({
@@ -180,8 +187,6 @@ export function useMeetingsEdit(
   }
 
   async function onEnterForm() {
-    // Сначала грузим участников, потом заполняем форму,
-    // иначе фильтр assigneeIds сработает по пустому списку
     await loadMeetingMembers();
     resetForm();
   }
@@ -267,6 +272,7 @@ export function useMeetingsEdit(
         color: "success",
       });
       isOpen.value = false;
+      callbacks?.onUpdated?.();
     } catch {
       toast.add({
         title: "Error",
@@ -274,7 +280,7 @@ export function useMeetingsEdit(
         color: "error",
       });
     }
-    // TODO: отправка changedFields на бэк
+    
   }
 
   return {

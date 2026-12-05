@@ -22,20 +22,20 @@ import { meetingFormSchema } from "~/shared/schemas/meeting.schema";
 import { useMeetingsEdit } from "~/composables/components/meetings/useMeetingsEdit";
 import { useStatuses } from "~/composables/useStatuses";
 
-
-const { getMeetingStatuses } = useStatuses()
+const { getMeetingStatuses } = useStatuses();
 
 const props = defineProps<{
   meeting: MeetingModel;
 }>();
 
-const refMeeting = toRef(props, 'meeting')
+const emit = defineEmits(['updated'])
+
+const refMeeting = toRef(props, "meeting");
 const isOpen = defineModel<boolean>("open", { default: false });
-const { form, meetingDates, onEnterForm, memberItems, editMeeting } = useMeetingsEdit(refMeeting, isOpen);
-
-
-
-
+const { form, meetingDates, onEnterForm, memberItems, editMeeting } =
+  useMeetingsEdit(refMeeting, isOpen, {
+    onUpdated: () => emit("updated"),
+  });
 </script>
 
 <style scoped></style>

@@ -5,11 +5,11 @@
   >
     <div class="flex gap-3 items-center bg-elevated p-3 sm:gap-4 sm:p-4">
       <UIIndicator
-        :indicator="isDateExpired(meeting.endAt)"
-        :tooltip="isDateExpired(meeting.endAt) ? 'Upcoming' : 'Overdue'"
+        :indicator="!isDateExpired(meeting.endAt)"
+        :tooltip="!isDateExpired(meeting.endAt) ? 'Upcoming' : 'Overdue'"
       />
 
-      <div class="flex items-center justify-between w-full">
+      <div class="grid grid-cols-[40%_20%_40%] max-sm:flex max-sm:flex-col max-sm:gap-3 w-full">
         <div class="flex flex-col gap-1">
           <span class="truncate leading-6 text-base font-bold sm:text-lg">
             {{ meeting.title }}
@@ -27,14 +27,16 @@
             >
           </div>
         </div>
-        <UBadge
+        <div class="flex items-center">
+          <UBadge
           :color="
             MEETING_STATUSES.SCHEDULED === meeting.status ? 'primary' : 'error'
           "
         >
           {{ firstLetterToUpperCase(meeting.status) }}
         </UBadge>
-        <div class="flex items-center gap-16">
+        </div>
+        <div class="flex items-center gap-16 justify-between">
           <UAvatarGroup max="3">
             <UAvatar
               v-for="assignee in meeting.assignees"
@@ -46,7 +48,7 @@
           </UAvatarGroup>
 
           <div class="flex items-center gap-1">
-            <MeetingsEdit :meeting="meeting" >
+            <MeetingsEdit :meeting="meeting" @updated="emit('meetingUpdated')">
               <template #trigger>
                 <UButton
                   v-if="authStore.user?.id === meeting.createdBy"
@@ -89,7 +91,7 @@
       <div class="border-t border-default bg-default p-3 sm:p-4 bg-elevated">
         <div class="flex flex-col gap-2">
           <span class="text-sm">Description:</span>
-          <span class="text-sm text-neutral-500 line-clamp-2 truncate">{{
+          <span class="text-sm text-neutral-500 ">{{
             meeting.description
           }}</span>
         </div>
@@ -186,9 +188,9 @@ const props = defineProps<{
   meeting: MeetingModel;
 }>();
 
-// const emit = defineEmits<{
-//   editMeeting: [meetingId: string];
-// }>();
+const emit = defineEmits<{
+  meetingUpdated: void;
+}>();
 const authStore = useAuthStore();
 const { copy, copied } = useClipboard();
 const tooltipOpen = ref(false);

@@ -12,8 +12,16 @@
       />
     </div>
     <div class="flex flex-col gap-4 mt-8">
-      <MeetingsCardCollapsible v-for="meeting in meetingsStore.meetings" :key="meeting.id" :meeting="meeting"/>
+      <MeetingsCardCollapsible v-for="meeting in meetingsStore.meetings" :key="meeting.id" :meeting="meeting" @meeting-updated="loadMeetings(meetingsStore.page)"/>
 
+    </div>
+        <div class="w-full flex items-center justify-center mt-8">
+      <UPagination
+        v-model:page="meetingsStore.page"
+        :items-per-page="MEETINGS_PAGINATION.LIMIT"
+        :total="meetingsStore.total"
+        @update:page="loadMeetings"
+      />
     </div>
   </UPage>
 </template>
@@ -21,9 +29,10 @@
 <script setup lang="ts">
 import { useMeetings } from "~/composables/pages/useMeetings";
 import { useMeetingsStore } from "~/stores/meetings";
+import { MEETINGS_PAGINATION } from "~/constants/api";
 
 const meetingsStore = useMeetingsStore()
-const { firstLoadMeetings } = useMeetings();
+const { firstLoadMeetings, loadMeetings } = useMeetings();
 
 await firstLoadMeetings();
 </script>
