@@ -128,6 +128,6 @@ const {
   saveProject,
   schema,
 } = useProjectEdit(project, {
-    onUpdated: () => emits("updated")
-  });
+  onUpdated: () => emits("updated"),
+});
 </script>

@@ -71,9 +71,9 @@ export const useProjectStore = defineStore("project", {
       // this.isLoading = true;
 
       // try {
-        const projectMembers = await getProjectMembersById(projectId);
+      const projectMembers = await getProjectMembersById(projectId);
 
-        this.projectMembers = projectMembers;
+      this.projectMembers = projectMembers;
       // } finally {
       //   this.isLoading = false;
       // }

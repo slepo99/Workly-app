@@ -17,10 +17,10 @@ export function formatTaskLogMessage(log: TaskLogModel) {
       return `Changed title from "${oldValue}" to "${newValue}"`;
 
     case "startDate":
-      return `Changed start date from ${oldValue ? formatDate(oldValue) : ''} to ${newValue ? formatDate(newValue) : ''}`;
+      return `Changed start date from ${oldValue ? formatDate(oldValue) : ""} to ${newValue ? formatDate(newValue) : ""}`;
 
     case "endDate":
-      return `Changed end date from ${oldValue ? formatDate(oldValue) : ''} to ${newValue ? formatDate(newValue) : ''}`;
+      return `Changed end date from ${oldValue ? formatDate(oldValue) : ""} to ${newValue ? formatDate(newValue) : ""}`;
 
     default:
       return `Changed ${action} from ${oldValue} to ${newValue}`;

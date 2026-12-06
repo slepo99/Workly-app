@@ -30,7 +30,6 @@ const props = defineProps<{
 }>();
 const emits = defineEmits<{
   (e: "updated"): void;
-  
 }>();
 const isOpen = defineModel<boolean>("open", { default: false });
 const { getTaskStatuses } = useStatuses();
@@ -39,6 +38,6 @@ const refProjectMembers = toRef(props, "projectMembers");
 
 const { memberItems, form, isSaving, resetForm, editTask, taskDates, schema } =
   useProjectEditTask(refProjectMembers, refTask, isOpen, {
-    onUpdated: () => emits("updated")
+    onUpdated: () => emits("updated"),
   });
 </script>

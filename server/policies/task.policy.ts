@@ -1,16 +1,9 @@
 import { eq, inArray } from "drizzle-orm";
 import { db } from "~~/server/db";
-import {
-  tasks,
-  projectMembers,
-  taskAssignees,
-} from "~~/server/db/schema";
+import { tasks, projectMembers, taskAssignees } from "~~/server/db/schema";
 import { ROLES, type Role } from "~~/server/constants/roles";
 
-export function getTaskAccessCondition(
-  userId: string,
-  role: Role,
-) {
+export function getTaskAccessCondition(userId: string, role: Role) {
   if (role === ROLES.SUPERADMIN || role === ROLES.ADMIN) {
     return undefined;
   }

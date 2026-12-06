@@ -11,7 +11,7 @@ export function useDashboard() {
           await Promise.all([
             dashboardStore.loadStats(),
             dashboardStore.loadDashboardTasks(),
-            dashboardStore.loadTasks()
+            dashboardStore.loadTasks(),
           ]);
         },
         { mode: "navigation" },

@@ -12,8 +12,7 @@ export const TASK_SORT_ORDERS = {
   DESC: "desc",
 } as const;
 
-export type TaskSort =
-  (typeof TASK_SORT_FIELDS)[keyof typeof TASK_SORT_FIELDS];
+export type TaskSort = (typeof TASK_SORT_FIELDS)[keyof typeof TASK_SORT_FIELDS];
 
 export type TaskSortOrder =
   (typeof TASK_SORT_ORDERS)[keyof typeof TASK_SORT_ORDERS];

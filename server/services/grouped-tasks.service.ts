@@ -1,13 +1,4 @@
-import {
-  and,
-  asc,
-  desc,
-  ilike,
-  inArray,
-  or,
-  sql,
-  eq
-} from "drizzle-orm";
+import { and, asc, desc, ilike, inArray, or, sql, eq } from "drizzle-orm";
 import { db } from "~~/server/db";
 import { projects, tasks, taskAssignees } from "~~/server/db/schema";
 import type { Role } from "~~/server/constants/roles";
@@ -28,10 +19,7 @@ export async function getGroupedTasks(
 ) {
   const offset = (page - 1) * limit;
 
-  const accessCondition = getTaskAccessCondition(
-    userId,
-    role,
-  );
+  const accessCondition = getTaskAccessCondition(userId, role);
 
   const searchCondition = search
     ? or(
@@ -74,10 +62,7 @@ export async function getGroupedTasks(
       .select()
       .from(projects)
       .where(inArray(projects.id, matchingProjectIds))
-      .orderBy(
-        desc(projects.updatedAt),
-        asc(projects.id),
-      )
+      .orderBy(desc(projects.updatedAt), asc(projects.id))
       .limit(limit)
       .offset(offset),
   ]);
@@ -94,9 +79,7 @@ export async function getGroupedTasks(
     };
   }
 
-  const projectIds = projectList.map(
-    (project) => project.id,
-  );
+  const projectIds = projectList.map((project) => project.id);
 
   const sortColumn = {
     updatedAt: tasks.updatedAt,
@@ -115,32 +98,22 @@ export async function getGroupedTasks(
   const taskList = await db
     .select()
     .from(tasks)
-    .where(
-      and(
-        inArray(tasks.projectId, projectIds),
-        taskWhereCondition,
-      ),
-    )
+    .where(and(inArray(tasks.projectId, projectIds), taskWhereCondition))
     .orderBy(orderCondition, asc(tasks.id));
 
   const taskIds = taskList.map((task) => task.id);
 
-  const assigneesByTaskId =
-    await getTaskAssigneesByTaskIds(taskIds);
+  const assigneesByTaskId = await getTaskAssigneesByTaskIds(taskIds);
 
   const tasksWithAssignees = taskList.map((task) => ({
     ...task,
     assignees: assigneesByTaskId.get(task.id) ?? [],
   }));
 
-  const tasksByProjectId = new Map<
-    string,
-    typeof tasksWithAssignees
-  >();
+  const tasksByProjectId = new Map<string, typeof tasksWithAssignees>();
 
   for (const task of tasksWithAssignees) {
-    const projectTasks =
-      tasksByProjectId.get(task.projectId) ?? [];
+    const projectTasks = tasksByProjectId.get(task.projectId) ?? [];
 
     projectTasks.push(task);
     tasksByProjectId.set(task.projectId, projectTasks);
@@ -168,10 +141,7 @@ export async function getGroupedTasksByUserId(
 ) {
   const offset = (page - 1) * limit;
 
-  const accessCondition = getTaskAccessCondition(
-    viewerUserId,
-    viewerRole,
-  );
+  const accessCondition = getTaskAccessCondition(viewerUserId, viewerRole);
 
   const targetUserTasks = db
     .select({
@@ -209,10 +179,7 @@ export async function getGroupedTasksByUserId(
       .select()
       .from(projects)
       .where(inArray(projects.id, matchingProjectIds))
-      .orderBy(
-        desc(projects.updatedAt),
-        asc(projects.id),
-      )
+      .orderBy(desc(projects.updatedAt), asc(projects.id))
       .limit(limit)
       .offset(offset),
   ]);
@@ -229,42 +196,27 @@ export async function getGroupedTasksByUserId(
     };
   }
 
-  const projectIds = projectList.map(
-    (project) => project.id,
-  );
+  const projectIds = projectList.map((project) => project.id);
 
   const taskList = await db
     .select()
     .from(tasks)
-    .where(
-      and(
-        inArray(tasks.projectId, projectIds),
-        taskWhereCondition,
-      ),
-    )
-    .orderBy(
-      desc(tasks.updatedAt),
-      asc(tasks.id),
-    );
+    .where(and(inArray(tasks.projectId, projectIds), taskWhereCondition))
+    .orderBy(desc(tasks.updatedAt), asc(tasks.id));
 
   const taskIds = taskList.map((task) => task.id);
 
-  const assigneesByTaskId =
-    await getTaskAssigneesByTaskIds(taskIds);
+  const assigneesByTaskId = await getTaskAssigneesByTaskIds(taskIds);
 
   const tasksWithAssignees = taskList.map((task) => ({
     ...task,
     assignees: assigneesByTaskId.get(task.id) ?? [],
   }));
 
-  const tasksByProjectId = new Map<
-    string,
-    typeof tasksWithAssignees
-  >();
+  const tasksByProjectId = new Map<string, typeof tasksWithAssignees>();
 
   for (const task of tasksWithAssignees) {
-    const projectTasks =
-      tasksByProjectId.get(task.projectId) ?? [];
+    const projectTasks = tasksByProjectId.get(task.projectId) ?? [];
 
     projectTasks.push(task);
     tasksByProjectId.set(task.projectId, projectTasks);

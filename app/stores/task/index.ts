@@ -23,10 +23,10 @@ export const useTaskStore = defineStore("task", {
 
   getters: {
     getTaskActivity(state) {
-      return getTaskLogsWithComments(state.taskLogs, state.taskComments)
-    }
+      return getTaskLogsWithComments(state.taskLogs, state.taskComments);
+    },
   },
-  
+
   actions: {
     async loadTaskById(taskId: string) {
       const { getTaskById } = useTasksApi();

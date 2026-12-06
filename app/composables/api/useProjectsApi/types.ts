@@ -26,6 +26,6 @@ export interface ProjectModel {
 }
 
 export interface AvailableProjectsModel {
-  id: string
-  name: string
+  id: string;
+  name: string;
 }

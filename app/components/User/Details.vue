@@ -22,9 +22,9 @@
             <UIcon class="shrink-0 text-xl lg:text-2xl" name="i-lucide-mail" />
             <span class="text-sm sm:text-base">Email</span>
           </div>
-          <span class="break-all text-right text-sm sm:text-base"
-            >{{ user.email }}</span
-          >
+          <span class="break-all text-right text-sm sm:text-base">{{
+            user.email
+          }}</span>
         </div>
       </div>
 
@@ -45,7 +45,9 @@
             />
             <span class="text-sm sm:text-base">Position</span>
           </div>
-          <span class="text-sm sm:text-base">{{ user.position ? user.position : '-' }}</span>
+          <span class="text-sm sm:text-base">{{
+            user.position ? user.position : "-"
+          }}</span>
         </div>
 
         <USeparator />
@@ -58,7 +60,9 @@
             />
             <span class="text-sm sm:text-base">Joined at</span>
           </div>
-          <span class="text-right text-sm sm:text-base">{{ formatDate(user.createdAt) }}</span>
+          <span class="text-right text-sm sm:text-base">{{
+            formatDate(user.createdAt)
+          }}</span>
         </div>
       </div>
     </div>
@@ -66,11 +70,11 @@
 </template>
 
 <script setup lang="ts">
-import type { UserModel } from '~/composables/api/useUsersApi/types';
+import type { UserModel } from "~/composables/api/useUsersApi/types";
 
 defineProps<{
-  user: UserModel
-}>()
+  user: UserModel;
+}>();
 </script>
 
 <style scoped></style>

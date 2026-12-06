@@ -5,8 +5,5 @@ import { requireRole } from "~~/server/utils/requireRole";
 export default defineEventHandler(async (event) => {
   const currentUser = await requireRole(event, ROLE_GROUPS.ALL);
 
-  return await getAvailableProjects(
-    currentUser.id,
-    currentUser.role as Role,
-  );
+  return await getAvailableProjects(currentUser.id, currentUser.role as Role);
 });

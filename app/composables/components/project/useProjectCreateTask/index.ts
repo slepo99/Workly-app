@@ -14,7 +14,6 @@ export function useProjectCreateTask(
   isOpen: Ref<boolean>,
   callbacks?: CreateTaskCallbacks,
 ) {
-
   const toast = useToast();
 
   const isSaving = ref(false);

@@ -75,8 +75,8 @@ export function useProjectsApi() {
   };
 
   const getAvailableProjects = () => {
-    return $api<AvailableProjectsModel[]>(`${API.CREATE_PROJECT}/available`)
-  }
+    return $api<AvailableProjectsModel[]>(`${API.CREATE_PROJECT}/available`);
+  };
 
   return {
     getProjects,
@@ -85,6 +85,6 @@ export function useProjectsApi() {
     deleteProject,
     getProjectById,
     getAvailableUsersForProject,
-    getAvailableProjects
+    getAvailableProjects,
   };
 }

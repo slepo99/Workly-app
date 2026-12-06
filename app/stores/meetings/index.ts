@@ -7,7 +7,7 @@ interface MeetingsStateModel {
   total: number;
   totalPages: number;
   meetings: MeetingModel[];
-  availableProjects: AvailableProjectsModel[]
+  availableProjects: AvailableProjectsModel[];
 }
 export const useMeetingsStore = defineStore("meetings", {
   state: (): MeetingsStateModel => {
@@ -16,7 +16,7 @@ export const useMeetingsStore = defineStore("meetings", {
       total: 0,
       totalPages: 0,
       meetings: [],
-      availableProjects: []
+      availableProjects: [],
     };
   },
 
@@ -25,7 +25,7 @@ export const useMeetingsStore = defineStore("meetings", {
   actions: {
     async loadMeetings(page = MEETINGS_PAGINATION.PAGE) {
       const { getMeetings } = useMeetingsApi();
-      
+
       const response = await getMeetings({
         page,
         limit: MEETINGS_PAGINATION.LIMIT,
@@ -38,9 +38,9 @@ export const useMeetingsStore = defineStore("meetings", {
     },
 
     async loadAvailableProjects() {
-      const { getAvailableProjects } = useProjectsApi()
-      const projects = await getAvailableProjects()
-      this.availableProjects = projects
-    }
+      const { getAvailableProjects } = useProjectsApi();
+      const projects = await getAvailableProjects();
+      this.availableProjects = projects;
+    },
   },
 });

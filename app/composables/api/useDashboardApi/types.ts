@@ -7,6 +7,6 @@ export interface DashboardStatsModel {
   totalUsers: number;
 }
 export interface DashboardTasksModel {
-  recentTasks: TasksModel[]
-  upcomingDeadlines: TasksModel[]
+  recentTasks: TasksModel[];
+  upcomingDeadlines: TasksModel[];
 }

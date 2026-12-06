@@ -6,7 +6,7 @@
     @enter="onEnterForm"
   >
     <slot name="trigger" />
-    
+
     <template #body>
       <MeetingsEditForm
         v-model:meeting-dates="meetingDates"

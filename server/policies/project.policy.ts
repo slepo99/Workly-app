@@ -48,7 +48,7 @@ export async function hasProjectAccess(
         eq(projectMembers.projectId, projectId),
         eq(projectMembers.userId, userId),
       ),
-    )
+    );
 
   return Boolean(membership);
 }

@@ -5,7 +5,7 @@ import {
   timestamp,
   unique,
   pgEnum,
-  text
+  text,
 } from "drizzle-orm/pg-core";
 import { ROLES } from "../constants/roles";
 import { TASK_STATUSES } from "../constants/taskStatuses";
@@ -117,7 +117,7 @@ export const taskAssignees = pgTable(
     createdAt: timestamp("created_at").defaultNow().notNull(),
   },
   (table) => [unique().on(table.taskId, table.userId)],
-); 
+);
 
 export const taskComments = pgTable("task_comments", {
   id: uuid("id").defaultRandom().primaryKey(),

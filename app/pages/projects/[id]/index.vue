@@ -112,7 +112,7 @@ const {
   onRemoveTask,
   triggerTaskRemove,
   isTaskRemoving,
-  reloadProject
+  reloadProject,
 } = useProject(projectId);
 
 await Promise.all([

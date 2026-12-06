@@ -70,15 +70,15 @@ export function useStatuses() {
   const getMeetingStatuses = computed(() => {
     return [
       {
-        label: 'Scheduled',
-        value: MEETING_STATUSES.SCHEDULED
+        label: "Scheduled",
+        value: MEETING_STATUSES.SCHEDULED,
       },
       {
-        label: 'Canceled',
-        value: MEETING_STATUSES.CANCELLED
-      }
-    ]
-  })
+        label: "Canceled",
+        value: MEETING_STATUSES.CANCELLED,
+      },
+    ];
+  });
   const getTaskStatusLabel = (status: TaskStatus) => {
     return (
       getTaskStatuses.value.find((stat) => stat.value === status)?.label ?? ""
@@ -101,7 +101,9 @@ export function useStatuses() {
     color: "success" | "warning" | "error";
   };
 
-  const getTaskTermination = (endDate: string | Date | null,): TaskTermination => {
+  const getTaskTermination = (
+    endDate: string | Date | null,
+  ): TaskTermination => {
     if (!endDate) {
       return {
         label: "low",
@@ -143,16 +145,16 @@ export function useStatuses() {
   };
 
   const getTaskStatusBageColor = (status: TaskStatus) => {
-    if(TASK_STATUSES.COMPLETED === status) {
-      return "success"
-    } else if(TASK_STATUSES.CANCELLED === status) {
-      return "error"
-    } else if(TASK_STATUSES.IN_PROGRESS === status) {
-      return "secondary"
-    } else if(TASK_STATUSES.PENDING === status) {
-      return "warning"
-    } 
-  }
+    if (TASK_STATUSES.COMPLETED === status) {
+      return "success";
+    } else if (TASK_STATUSES.CANCELLED === status) {
+      return "error";
+    } else if (TASK_STATUSES.IN_PROGRESS === status) {
+      return "secondary";
+    } else if (TASK_STATUSES.PENDING === status) {
+      return "warning";
+    }
+  };
   return {
     getProjectStatuses,
     getProjectStatusColor,
@@ -162,6 +164,6 @@ export function useStatuses() {
     getTaskStatusLabel,
     getTaskTermination,
     getTaskStatusBageColor,
-    getMeetingStatuses
+    getMeetingStatuses,
   };
 }

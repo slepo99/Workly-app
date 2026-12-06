@@ -9,9 +9,11 @@
   >
     <template #header>
       <span class="text-sm"> {{ task.title }} </span>
-      <UBadge :class="getTaskStatusColors(task.status)" class="whitespace-nowrap">{{
-        getTaskStatusLabel(task.status)
-      }}</UBadge>
+      <UBadge
+        :class="getTaskStatusColors(task.status)"
+        class="whitespace-nowrap"
+        >{{ getTaskStatusLabel(task.status) }}</UBadge
+      >
     </template>
     <template #default>
       <div class="mt-2 text-sm text-neutral-500 line-clamp-6">
@@ -78,19 +80,12 @@ const dropDownMenuItems = computed<DropdownMenuItem[][]>(() => [
       label: t("dashboard.taskActivity.actions.viewDetails"),
       icon: "i-lucide-eye",
       onSelect: () => {
-        console.log("View Details clicked");
+        navigateTo(`/tasks/${props.task.id}`)
       },
     },
 
     ...(isManagement.value
       ? [
-          {
-            label: t("dashboard.taskActivity.actions.editTask"),
-            icon: "i-lucide-edit",
-            onSelect: () => {
-              console.log("Edit Task clicked");
-            },
-          },
           {
             label: t("dashboard.taskActivity.actions.deleteTask"),
             icon: "i-lucide-trash-2",

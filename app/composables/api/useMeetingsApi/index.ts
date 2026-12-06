@@ -1,5 +1,9 @@
 import { MEETINGS_PAGINATION } from "~/constants/api";
-import type { MeetingCreateeModel, MeetingsResponse, MeetingUpdateModel } from "./types";
+import type {
+  MeetingCreateeModel,
+  MeetingsResponse,
+  MeetingUpdateModel,
+} from "./types";
 export function useMeetingsApi() {
   const { $api } = useNuxtApp();
 
@@ -36,14 +40,14 @@ export function useMeetingsApi() {
   };
 
   const postMeeting = (data: MeetingCreateeModel) => {
-     return $api<MeetingsResponse>(API.GET_MEETINGS, {
+    return $api<MeetingsResponse>(API.GET_MEETINGS, {
       method: "POST",
       body: { ...data },
     });
-  }
+  };
   return {
     getMeetings,
     patchMeeting,
-    postMeeting
+    postMeeting,
   };
 }

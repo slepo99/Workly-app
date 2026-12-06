@@ -47,7 +47,7 @@ const items = computed<NavigationMenuItem[]>(() => [
   //       },
   //     ]
   //   : []),
-    {
+  {
     label: t("navigation.tasks"),
     to: "/tasks",
     active: route.path.startsWith("/tasks"),

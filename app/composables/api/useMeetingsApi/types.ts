@@ -39,7 +39,7 @@ export interface MeetingUpdateModel {
   endAt?: string;
   status?: MeetingStatus;
   assigneeIds?: string[];
-  projectId?: string
+  projectId?: string;
 }
 
 export interface MeetingCreateeModel {
@@ -48,7 +48,7 @@ export interface MeetingCreateeModel {
   meetingUrl: string; //
   startAt: string; //
   endAt: string; //
-  status?: MeetingStatus; 
+  status?: MeetingStatus;
   assigneeIds?: string[];
-  projectId: string //
+  projectId: string; //
 }

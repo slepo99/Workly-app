@@ -35,7 +35,6 @@
         </div>
       </div>
     </div>
-
   </UPage>
 </template>
 
@@ -51,7 +50,7 @@ const {
   getBreadcumbs,
   updateUserTasks,
   updateUser,
-navigateToUsers
+  navigateToUsers,
 } = useUser(userId);
 
 await onFirstLoadUser();

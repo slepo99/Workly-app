@@ -7,7 +7,10 @@ interface UserInfoCallbacks {
   onError?: (error: unknown) => void;
   onClose?: () => void;
 }
-export function useUserInfo(user: Ref<UserModel>, callbacks?: UserInfoCallbacks) {
+export function useUserInfo(
+  user: Ref<UserModel>,
+  callbacks?: UserInfoCallbacks,
+) {
   const isUserRemoveModalOpen = ref(false);
   const isUserRemoving = ref(false);
   const toast = useToast();
@@ -17,7 +20,7 @@ export function useUserInfo(user: Ref<UserModel>, callbacks?: UserInfoCallbacks)
     isUserRemoving.value = true;
     try {
       await deleteUser(user.value.id);
-      callbacks?.onUpdated?.()
+      callbacks?.onUpdated?.();
     } catch (e: any) {
       toast.add({
         title: "Failed to delete user",
@@ -37,7 +40,7 @@ export function useUserInfo(user: Ref<UserModel>, callbacks?: UserInfoCallbacks)
         icon: "i-lucide-trash-2",
         color: "error" as const,
         onSelect: () => {
-          isUserRemoveModalOpen.value = true
+          isUserRemoveModalOpen.value = true;
         },
       },
     ],

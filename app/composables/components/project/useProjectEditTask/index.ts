@@ -18,9 +18,8 @@ export function useProjectEditTask(
   // project: Ref<ProjectModel>,
   task: Ref<TasksModel | null>,
   isOpen: Ref<boolean>,
-  callbacks?: ProjectEditTaskCallbacks
+  callbacks?: ProjectEditTaskCallbacks,
 ) {
-
   const toast = useToast();
   const isSaving = ref(false);
 

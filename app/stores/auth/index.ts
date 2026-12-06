@@ -62,7 +62,7 @@ export const useAuthStore = defineStore("auth", {
       const { logout } = useAuthApi();
 
       await logout();
-      
+
       const { resetAllStores } = useResetStores();
       resetAllStores();
       if (import.meta.client) {

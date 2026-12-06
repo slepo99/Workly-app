@@ -1,4 +1,3 @@
-
 import type { TasksModel } from "~/composables/api/useTasksApi/types";
 import { TASK_STATUSES } from "~/constants/taskStatuses";
 
@@ -12,12 +11,12 @@ export function useTasksProjectGroup() {
         ? 0
         : Math.round((completedTasks / tasks.length) * 100);
 
-        return {
-            completedTasks,
-            percent
-        }
+    return {
+      completedTasks,
+      percent,
+    };
   };
   return {
-    getTasksComletionRate
-  }
+    getTasksComletionRate,
+  };
 }

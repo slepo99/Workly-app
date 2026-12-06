@@ -1,5 +1,10 @@
 <template>
-  <UModal v-model:open="isOpen" :dismissible="!isSaving" title="Create meeting" @enter="onEnterForm">
+  <UModal
+    v-model:open="isOpen"
+    :dismissible="!isSaving"
+    title="Create meeting"
+    @enter="onEnterForm"
+  >
     <slot name="trigger" />
 
     <template #body>
@@ -20,14 +25,13 @@
 </template>
 
 <script setup lang="ts">
-
 import { meetingFormSchema } from "~/shared/schemas/meeting.schema";
 import { useMeetingsCreate } from "~/composables/components/meetings/useMeetingsCreate";
 import { useStatuses } from "~/composables/useStatuses";
 import { useMeetingsStore } from "~/stores/meetings";
 
 const { getMeetingStatuses } = useStatuses();
-const meetingsStore = useMeetingsStore()
+const meetingsStore = useMeetingsStore();
 const props = defineProps<{}>();
 
 const emit = defineEmits<{
@@ -37,18 +41,18 @@ const emit = defineEmits<{
 const isOpen = defineModel<boolean>("open", { default: false });
 const {
   form,
-    meetingDates,
-    memberItems,
-    isSaving,
-    onEnterForm,
-    loadMeetingMembers,
-    onLoadAvailableProjects,
-    createMeeting,
+  meetingDates,
+  memberItems,
+  isSaving,
+  onEnterForm,
+  loadMeetingMembers,
+  onLoadAvailableProjects,
+  createMeeting,
 } = useMeetingsCreate(isOpen, {
   onUpdated: () => emit("updated"),
 });
 
-await onLoadAvailableProjects()
+await onLoadAvailableProjects();
 </script>
 
 <style scoped></style>

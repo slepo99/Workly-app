@@ -47,9 +47,9 @@
 </template>
 
 <script setup lang="ts">
-import type { UserPersonalStatsModel } from '~/composables/api/useUsersApi/types';
+import type { UserPersonalStatsModel } from "~/composables/api/useUsersApi/types";
 const props = defineProps<{
-  stats: UserPersonalStatsModel
+  stats: UserPersonalStatsModel;
 }>();
 </script>
 

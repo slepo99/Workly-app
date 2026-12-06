@@ -74,8 +74,12 @@
         @navigate-to-user="(id) => navigateTo(`/users/${id}`)"
         class="mt-8"
       />
-      <TaskLogs :task-activity="taskStore.getTaskActivity" class="mt-8"/>
-      <UIChatInput class="mt-4" :is-loading="isCommentPosting" @send="sendComment"/>
+      <TaskLogs :task-activity="taskStore.getTaskActivity" class="mt-8" />
+      <UIChatInput
+        class="mt-4"
+        :is-loading="isCommentPosting"
+        @send="sendComment"
+      />
     </div>
   </UPage>
 </template>
@@ -104,7 +108,7 @@ const {
   sendComment,
   taskRomoveModal,
   isTaskRemoving,
-  isCommentPosting
+  isCommentPosting,
 } = useTask(taskId);
 
 const getBreadcumbs = computed((): BreadcrumbItem[] => {

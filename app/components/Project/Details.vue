@@ -51,7 +51,10 @@
         <div
           class="grid w-full grid-cols-2 gap-2 sm:flex sm:w-auto sm:flex-wrap xl:shrink-0"
         >
-          <ProjectEdit :project="props.project" @updated="emits('projectUpdated')"/>
+          <ProjectEdit
+            :project="props.project"
+            @updated="emits('projectUpdated')"
+          />
 
           <ProjectCreateTask
             :project-members="props.members"
@@ -81,7 +84,6 @@
         <template #title>Created at</template>
         <template #value>
           {{ formatDateShort(project.createdAt) }}
-
         </template>
       </UISmallStat>
 

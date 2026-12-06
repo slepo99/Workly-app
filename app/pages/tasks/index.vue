@@ -110,7 +110,7 @@ const {
   onStatusSelectOpenChange,
   tasksSortOptions,
   onSortSelectChange,
-  updateTasksPage
+  updateTasksPage,
 } = useTasks();
 const { getTaskStatuses } = useStatuses();
 await firstLoadGroupedTasks();

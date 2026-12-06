@@ -1,5 +1,9 @@
 <template>
-  <UTooltip :text="tooltip ? tooltip : ''" :delay-duration="0" class="cursor-pointer">
+  <UTooltip
+    :text="tooltip ? tooltip : ''"
+    :delay-duration="0"
+    class="cursor-pointer"
+  >
     <span
       class="h-3 w-3 rounded-full"
       :class="indicator ? 'bg-green-300' : 'bg-red-500'"

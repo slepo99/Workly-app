@@ -98,11 +98,9 @@ withDefaults(
     user: UserModel;
     isImageRemoved: boolean;
     isSaving: boolean;
-
   }>(),
   {
     isImageRemoved: false,
-
   },
 );
 const emit = defineEmits<{

@@ -186,13 +186,13 @@ export async function getUsersStats() {
 }
 export async function getUserPersonalStats(userId: string) {
   const result = await db
-  .select({
-    projectId: projectMembers.projectId,
-  })
-  .from(projectMembers)
-  .where(eq(projectMembers.userId, userId));
+    .select({
+      projectId: projectMembers.projectId,
+    })
+    .from(projectMembers)
+    .where(eq(projectMembers.userId, userId));
 
-console.log(result);
+  console.log(result);
   const [projectsCount, activeTasks, completedTasks, pendingTasks, tasksCount] =
     await Promise.all([
       db
@@ -266,6 +266,6 @@ console.log(result);
     completedTasks: completedTasksCount,
     pendingTasks: pendingTasksCount,
     totalTasks: totalTasksCount,
-    tasksCompletitionRate
-  }
+    tasksCompletitionRate,
+  };
 }

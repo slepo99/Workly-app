@@ -6,9 +6,9 @@ import { useToast } from "#imports";
 export function useUsers() {
   const usersStore = useUsersStore();
   const toast = useToast();
-  const selectedUserId = ref('')
-  const isUserRemoveModalOpen = ref(false)
-  const isUserRemoving = ref(false)
+  const selectedUserId = ref("");
+  const isUserRemoveModalOpen = ref(false);
+  const isUserRemoving = ref(false);
 
   async function onFirstLoadUsers() {
     await callOnce(
@@ -17,8 +17,8 @@ export function useUsers() {
         // await usersStore.loadAllUsers();
         await Promise.all([
           usersStore.loadAllUsers(),
-          usersStore.loadUsersStats()
-        ])
+          usersStore.loadUsersStats(),
+        ]);
       },
       { mode: "navigation" },
     );
@@ -26,8 +26,8 @@ export function useUsers() {
   async function updateUsersPage(page: number) {
     try {
       await usersStore.loadAllUsers(page);
-    } catch(e: any) {
-       toast.add({
+    } catch (e: any) {
+      toast.add({
         title: "Failed to load users",
         description: e.statusMessage,
         color: "error",
@@ -43,26 +43,26 @@ export function useUsers() {
 
   async function onRemoveUser() {
     const { deleteUser } = useUsersApi();
-    isUserRemoving.value = true
+    isUserRemoving.value = true;
     try {
       await deleteUser(selectedUserId.value);
       await usersStore.loadAllUsers();
-      await usersStore.loadUsersStats()
-    } catch(e: any) {
+      await usersStore.loadUsersStats();
+    } catch (e: any) {
       toast.add({
         title: "Failed to delete user",
         description: e.statusMessage,
         color: "error",
       });
     } finally {
-      isUserRemoving.value = false
-      isUserRemoveModalOpen.value = false
+      isUserRemoving.value = false;
+      isUserRemoveModalOpen.value = false;
     }
   }
 
   function triggerUserRemove(userId: string) {
-    selectedUserId.value = userId
-    isUserRemoveModalOpen.value = true
+    selectedUserId.value = userId;
+    isUserRemoveModalOpen.value = true;
   }
   return {
     onFirstLoadUsers,
@@ -72,6 +72,6 @@ export function useUsers() {
     onRemoveUser,
     triggerUserRemove,
     isUserRemoveModalOpen,
-    isUserRemoving
+    isUserRemoving,
   };
 }

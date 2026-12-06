@@ -410,5 +410,3 @@ export async function getAvailableProjects(userId: string, role: Role) {
     .where(accessCondition)
     .orderBy(asc(projects.name));
 }
-
-

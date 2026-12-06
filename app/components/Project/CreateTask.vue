@@ -47,6 +47,6 @@ const {
   taskDates,
   schema,
 } = useProjectCreateTask(refProjectMembers, refProject, isOpen, {
-    onUpdated: () => emits("updated")
-  });
+  onUpdated: () => emits("updated"),
+});
 </script>

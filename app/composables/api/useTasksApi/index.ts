@@ -128,6 +128,6 @@ export function useTasksApi() {
     getTaskLogs,
     getTaskComments,
     postTaskComment,
-    updateTaskComment
+    updateTaskComment,
   };
 }

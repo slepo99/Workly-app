@@ -56,6 +56,5 @@ export const useUserStore = defineStore("user", {
       const response = await getUserPersonalStats(userId);
       this.userStats = response;
     },
-
   },
 });

@@ -38,20 +38,12 @@ export interface TaskCreateModel {
   assigneeIds: string[];
 }
 
-export interface TaskUpdateModel
-  extends Partial<TaskCreateModel> {}
+export interface TaskUpdateModel extends Partial<TaskCreateModel> {}
 
-export interface GroupedTasksProjectModel
-  extends Pick<
-    ProjectModel,
-    | "id"
-    | "name"
-    | "description"
-    | "status"
-    | "image"
-    | "createdAt"
-    | "updatedAt"
-  > {
+export interface GroupedTasksProjectModel extends Pick<
+  ProjectModel,
+  "id" | "name" | "description" | "status" | "image" | "createdAt" | "updatedAt"
+> {
   tasks: TasksModel[];
 }
 
@@ -63,14 +55,8 @@ export interface GroupedTasksResponseModel {
   projects: GroupedTasksProjectModel[];
 }
 
-
 export type TaskSort =
-  | "updatedAt"
-  | "createdAt"
-  | "startDate"
-  | "endDate"
-  | "title"
-  | "status";
+  "updatedAt" | "createdAt" | "startDate" | "endDate" | "title" | "status";
 
 export type TaskSortOrder = "asc" | "desc";
 
@@ -89,8 +75,6 @@ export interface GetGroupedTasksByUserParams {
 }
 
 // app/composables/api/useTasksApi/types.ts
-
-
 
 export interface TaskLogModel {
   id: string;

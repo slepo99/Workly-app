@@ -1,8 +1,12 @@
 import { defineStore } from "pinia";
-import type { TasksModel, TaskSort, GroupedTasksProjectModel } from "~/composables/api/useTasksApi/types";
+import type {
+  TasksModel,
+  TaskSort,
+  GroupedTasksProjectModel,
+} from "~/composables/api/useTasksApi/types";
 import { TASK_STATUSES, type TaskStatus } from "~/constants/taskStatuses";
 import { GROUPED_TASKS_PAGINATION } from "~/constants/api";
-import { TASK_SORT_FIELDS , TASK_SORT_ORDERS} from "~/constants/taskSort";
+import { TASK_SORT_FIELDS, TASK_SORT_ORDERS } from "~/constants/taskSort";
 interface TasksStateModel {
   tasks: TasksModel[];
   isLoading: boolean;
@@ -10,9 +14,9 @@ interface TasksStateModel {
   total: number;
   totalPages: number;
   search: string;
-  statuses: TaskStatus[],
-  sortBy: TaskSort
-  groupedTasks: GroupedTasksProjectModel[]
+  statuses: TaskStatus[];
+  sortBy: TaskSort;
+  groupedTasks: GroupedTasksProjectModel[];
 }
 
 export const useTasksStore = defineStore("tasks", {
@@ -26,17 +30,15 @@ export const useTasksStore = defineStore("tasks", {
       search: "",
       statuses: [],
       sortBy: TASK_SORT_FIELDS.END_DATE,
-      groupedTasks: []
+      groupedTasks: [],
     };
   },
 
-  getters: {
-    
-  },
+  getters: {},
 
   actions: {
     resetSearch() {
-      this.search = ''
+      this.search = "";
     },
     async loadAllTasks() {
       const { getTasks } = useTasksApi();
@@ -61,13 +63,13 @@ export const useTasksStore = defineStore("tasks", {
           search: this.search,
           statuses: this.statuses,
           sort: this.sortBy,
-          order: TASK_SORT_ORDERS.ASC
+          order: TASK_SORT_ORDERS.ASC,
         });
 
-        this.groupedTasks = response.projects
-        this.page = response.page
-        this.total = response.total
-        this.totalPages = response.totalPages
+        this.groupedTasks = response.projects;
+        this.page = response.page;
+        this.total = response.total;
+        this.totalPages = response.totalPages;
       } finally {
       }
     },

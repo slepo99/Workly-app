@@ -13,7 +13,10 @@ interface UserEditCallbacks {
   onClose?: () => void;
 }
 
-export function useUserEdit(user: Ref<UserModel>, callbacks?: UserEditCallbacks,) {
+export function useUserEdit(
+  user: Ref<UserModel>,
+  callbacks?: UserEditCallbacks,
+) {
   const isOpen = ref(false);
   const isImageRemoved = ref(false);
   const isSaving = ref(false);

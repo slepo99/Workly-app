@@ -12,8 +12,10 @@ interface ProjectEditCallbacks {
   onClose?: () => void;
 }
 
-export function useProjectEdit(project: Ref<ProjectModel>, callbacks?: ProjectEditCallbacks) {
-
+export function useProjectEdit(
+  project: Ref<ProjectModel>,
+  callbacks?: ProjectEditCallbacks,
+) {
   const isOpen = ref(false);
   const isSaving = ref(false);
   const isImageRemoved = ref(false);
@@ -30,7 +32,7 @@ export function useProjectEdit(project: Ref<ProjectModel>, callbacks?: ProjectEd
     status: project.value.status as ProjectStatus,
     image: null,
   });
-  
+
   function resetForm() {
     form.name = project.value.name;
     form.description = project.value.description;
@@ -96,7 +98,6 @@ export function useProjectEdit(project: Ref<ProjectModel>, callbacks?: ProjectEd
       color: "success",
     });
     callbacks?.onUpdated?.();
-
   }
 
   const projectStatusSchema = z.enum(

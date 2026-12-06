@@ -43,13 +43,14 @@ export interface UserPersonalStatsModel {
 //   avatar: File | null;
 // }
 
-export interface UserUpdateModel
-  extends Omit<UserModel, "id" | "role" | "createdAt"> {
+export interface UserUpdateModel extends Omit<
+  UserModel,
+  "id" | "role" | "createdAt"
+> {
   position: string;
 }
 
-export interface UserUpdateFormModel
-  extends Omit<UserUpdateModel, "avatar"> {
+export interface UserUpdateFormModel extends Omit<UserUpdateModel, "avatar"> {
   role: ROLE;
   avatar: File | null;
 }

@@ -1,4 +1,3 @@
-
 <template>
   <div class="overflow-hidden rounded-lg border border-default">
     <div class="border-b border-default px-4 py-3">
@@ -128,11 +127,7 @@ const columns = computed<TableColumn<TasksModel>[]>(() => {
           },
 
           "onUpdate:modelValue": (value: string) => {
-            emit(
-              "update-status",
-              row.original.id,
-              value as TaskStatus,
-            );
+            emit("update-status", row.original.id, value as TaskStatus);
           },
         });
       },
@@ -163,9 +158,7 @@ const columns = computed<TableColumn<TasksModel>[]>(() => {
     },
   ];
 
-  const hasAssignees = props.tasks.some(
-    (task) => "assignees" in task,
-  );
+  const hasAssignees = props.tasks.some((task) => "assignees" in task);
 
   if (hasAssignees) {
     result.push({
@@ -188,11 +181,7 @@ const columns = computed<TableColumn<TasksModel>[]>(() => {
 
         const groupKey = JSON.stringify([
           row.original.id,
-          assignees.map((user) => [
-            user.id,
-            user.name,
-            user.avatar,
-          ]),
+          assignees.map((user) => [user.id, user.name, user.avatar]),
         ]);
 
         return h(
@@ -290,10 +279,7 @@ const columns = computed<TableColumn<TasksModel>[]>(() => {
   return result;
 });
 
-function getHeader(
-  column: Column<TasksModel>,
-  label: string,
-) {
+function getHeader(column: Column<TasksModel>, label: string) {
   return h(UButton, {
     color: "neutral",
     variant: "ghost",

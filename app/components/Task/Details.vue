@@ -123,7 +123,7 @@ import { useStatuses } from "~/composables/useStatuses";
 const { getTaskTermination } = useStatuses();
 const props = defineProps<{
   task: TasksModel;
-  project: ProjectModel | null
+  project: ProjectModel | null;
 }>();
 
 const emit = defineEmits<{

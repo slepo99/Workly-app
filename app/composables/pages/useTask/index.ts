@@ -127,6 +127,6 @@ export function useTask(taskId: Ref<string>) {
     sendComment,
     taskRomoveModal,
     isTaskRemoving,
-    isCommentPosting
+    isCommentPosting,
   };
 }

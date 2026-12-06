@@ -25,14 +25,21 @@
       />
     </div>
     <div class="mt-6 grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-4">
-      <DashboardRecentActivityCard :tasks="dashboardStore.recentTasks" class="sm:col-span-2" />
-      <DashboardDeadlinesCard :tasks="dashboardStore.upcomingDeadlines"/>
+      <DashboardRecentActivityCard
+        :tasks="dashboardStore.recentTasks"
+        class="sm:col-span-2"
+      />
+      <DashboardDeadlinesCard :tasks="dashboardStore.upcomingDeadlines" />
       <DashboardUpcomingMeetingCard />
       <!-- <DashboardSkeletonsDeadlinesCardSkeleton/>
     <DashboardSkeletonsUpcomingMeetingsCardSkeleton/>
     <DashboardSkeletonsRecentActivityCardSkeleton/> -->
     </div>
-    <TasksTasklistTable :tasks="dashboardStore.tasksList" class="my-6" view-mode/>
+    <TasksTasklistTable
+      :tasks="dashboardStore.tasksList"
+      class="my-6"
+      view-mode
+    />
   </UPage>
 </template>
 

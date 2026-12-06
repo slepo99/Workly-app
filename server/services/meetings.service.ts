@@ -5,12 +5,15 @@ import {
   meetingAssignees,
   projects,
   projectMembers,
-  users
+  users,
 } from "~~/server/db/schema";
 
 import { getProjectAccessCondition } from "~~/server/policies/project.policy";
 import type { Role } from "~~/server/constants/roles";
-import type { CreateMeetingData, UpdateMeetingData } from "~~/server/validation/meetings.schema";
+import type {
+  CreateMeetingData,
+  UpdateMeetingData,
+} from "~~/server/validation/meetings.schema";
 
 export async function createMeeting(
   userId: string,
@@ -86,11 +89,7 @@ export async function createMeeting(
   return meeting;
 }
 
-export async function getMeetings(
-  userId: string,
-  page: number,
-  limit: number,
-) {
+export async function getMeetings(userId: string, page: number, limit: number) {
   const offset = (page - 1) * limit;
 
   const accessCondition = or(
@@ -109,10 +108,7 @@ export async function getMeetings(
   );
 
   const [totalResult, meetingList] = await Promise.all([
-    db
-      .select({ count: count() })
-      .from(meetings)
-      .where(accessCondition),
+    db.select({ count: count() }).from(meetings).where(accessCondition),
 
     db
       .select({
@@ -197,12 +193,7 @@ export async function updateMeetingById(
         projectId: meetings.projectId,
       })
       .from(meetings)
-      .where(
-        and(
-          eq(meetings.id, id),
-          eq(meetings.createdBy, userId),
-        ),
-      );
+      .where(and(eq(meetings.id, id), eq(meetings.createdBy, userId)));
 
     if (!existingMeeting) {
       return null;
@@ -237,12 +228,10 @@ export async function updateMeetingById(
         .where(eq(meetingAssignees.meetingId, id));
 
       await tx.insert(meetingAssignees).values(
-        [...new Set([userId, ...uniqueAssigneeIds])].map(
-          (assigneeId) => ({
-            meetingId: id,
-            userId: assigneeId,
-          }),
-        ),
+        [...new Set([userId, ...uniqueAssigneeIds])].map((assigneeId) => ({
+          meetingId: id,
+          userId: assigneeId,
+        })),
       );
     }
 

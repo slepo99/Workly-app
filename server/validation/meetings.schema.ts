@@ -19,8 +19,6 @@ export const createMeetingSchema = z
     path: ["endAt"],
   });
 
-
-
 export const updateMeetingSchema = z
   .object({
     ...meetingFields,
@@ -31,16 +29,10 @@ export const updateMeetingSchema = z
   .refine((data) => Object.keys(data).length > 0, {
     message: "At least one field must be provided",
   })
-  .refine(
-    (data) =>
-      !data.startAt ||
-      !data.endAt ||
-      data.endAt > data.startAt,
-    {
-      message: "End date must be later than start date",
-      path: ["endAt"],
-    },
-  );
+  .refine((data) => !data.startAt || !data.endAt || data.endAt > data.startAt, {
+    message: "End date must be later than start date",
+    path: ["endAt"],
+  });
 
 export type CreateMeetingData = z.infer<typeof createMeetingSchema>;
 export type UpdateMeetingData = z.infer<typeof updateMeetingSchema>;
