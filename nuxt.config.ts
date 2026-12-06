@@ -13,8 +13,12 @@ export default defineNuxtConfig({
     },
   },
   imports: {
-    dirs: ["~/composables", "~/composables/api/*/index.{ts,js,mjs,mts}"],
-  },
+  dirs: [
+    "~/composables",
+    "~/composables/*/index.{ts,js,mjs,mts}",
+    "~/composables/api/*/index.{ts,js,mjs,mts}",
+  ],
+},
   modules: ["@nuxt/ui", "@nuxtjs/i18n", "@pinia/nuxt", "@nuxt/eslint"],
   css: ["~/assets/css/main.css"],
   colorMode: {

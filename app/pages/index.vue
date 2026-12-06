@@ -2,13 +2,12 @@
   <UPage>
     <div class="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-4">
       <DashboardStatCard
-        v-if="!dashboardStore.isLoading"
         :icon="'i-lucide-clipboard-list'"
         :title="t('dashboard.statCard.totalTasks')"
         :value="dashboardStore.stats.totalTasks"
         @view-details="navigateTo('/tasks')"
       />
-      <DashboardSkeletonsStatCardSkeleton v-else />
+      <!-- <DashboardSkeletonsStatCardSkeleton v-else /> -->
       <DashboardStatCard
         :icon="'i-lucide-clipboard-list'"
         :title="t('dashboard.statCard.totalProjects')"
@@ -64,7 +63,7 @@ const { loadDashboard } = useDashboard();
 const tasksRef = useTemplateRef<HTMLElement>("tasks");
 
 function scrollToTasks() {
-  console.log(123)
+
   tasksRef.value?.scrollIntoView({
     behavior: "smooth",
     block: "start",

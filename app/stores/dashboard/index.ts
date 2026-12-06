@@ -1,11 +1,9 @@
 import { defineStore } from "pinia";
-import { ta } from "zod/v4/locales";
 import type { DashboardStatsModel } from "~/composables/api/useDashboardApi/types";
 import type { MeetingModel } from "~/composables/api/useMeetingsApi/types";
 import type { TasksModel } from "~/composables/api/useTasksApi/types";
 interface DashboardStateModel {
   stats: DashboardStatsModel;
-  isLoading: boolean;
   recentTasks: TasksModel[];
   upcomingDeadlines: TasksModel[];
   tasksList: TasksModel[];
@@ -21,7 +19,6 @@ export const useDashboardStore = defineStore("dashboard", {
         totalProjects: 0,
         totalUsers: 0,
       },
-      isLoading: false,
       recentTasks: [],
       upcomingDeadlines: [],
       tasksList: [],

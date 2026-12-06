@@ -7,7 +7,6 @@ const projectsControllers = new WeakMap<object, AbortController>();
 
 interface ProjectsStateModel {
   projects: ProjectModel[];
-  isLoading: boolean;
   page: number;
   total: number;
   totalPages: number;
@@ -19,7 +18,6 @@ export const useProjectsStore = defineStore("projects", {
   state: (): ProjectsStateModel => {
     return {
       projects: [],
-      isLoading: false,
       page: PROJECTS_PAGINATION.PAGE,
       total: 0,
       totalPages: 0,
@@ -54,7 +52,6 @@ export const useProjectsStore = defineStore("projects", {
       const controller = new AbortController();
 
       projectsControllers.set(this.$state, controller);
-      this.isLoading = true;
 
       try {
         const projects = await getProjects({
@@ -85,7 +82,6 @@ export const useProjectsStore = defineStore("projects", {
       } finally {
         if (projectsControllers.get(this.$state) === controller) {
           projectsControllers.delete(this.$state);
-          this.isLoading = false;
         }
       }
     },

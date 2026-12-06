@@ -11,7 +11,6 @@
 
           <div class="mt-3 flex gap-4 text-sm text-muted">
             <span>Total: {{ projectsStore.total }}</span>
-            <span>Active: 2</span>
           </div>
         </div>
 
@@ -62,6 +61,7 @@
     </div>
 
     <div
+      v-if="projectsStore.projects.length"
       class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 mt-8"
     >
       <ProjectsCardNew
@@ -78,7 +78,12 @@
         :project
       />
     </div>
-
+    <div v-else-if="isProjectsLoading" class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 mt-8"
+    ><ProjectsSkeletonsCardSkeleton v-for="value in 12" :key="value"/>
+  </div>
+  <div v-else class="flex items-center justify-center mt-8">
+    <span class="text-3xl">No projects found</span>
+  </div>
     <div class="w-full flex items-center justify-center mt-8">
       <UPagination
         v-model:page="projectsStore.page"
@@ -108,6 +113,7 @@ const {
   clearSearchInput,
   triggerCreateProject,
   isCreateProjectPopup,
+  isProjectsLoading
 } = useProjects();
 
 const { getProjectStatuses } = useStatuses();

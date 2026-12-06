@@ -1,41 +1,45 @@
 import { useProjectsStore } from "~/stores/projects";
 import { useDebouncedFn } from "~/composables/useDebounce";
 
+
 export function useProjects() {
-  const isCreateProjectPopup = ref(false);
   const projectsStore = useProjectsStore();
+  const toast = useToast();
 
-  const searchProjects = useDebouncedFn(() => projectsStore.loadProjects());
+  const isCreateProjectPopup = ref(false);
+  const { isLoading: isProjectsLoading, run } = useLatestLoading();
 
-  async function updateProjectsPage(value: number) {
-    await projectsStore.loadProjects(value);
-  }
-
-  async function firstLoadProjects() {
+  async function load(page?: number) {
     try {
-      await callOnce(
-        "projects",
-        async () => {
-          await projectsStore.loadProjects();
-        },
-        { mode: "navigation" },
-      );
-    } catch (error) {
-      console.error("Failed to load projects:", error);
+      await run(() => projectsStore.loadProjects(page));
+    } catch {
+      toast.add({
+        title: "Error",
+        description: "Error loading projects",
+        color: "error",
+      });
     }
   }
 
-  async function filterProjectsStatus() {
-    await projectsStore.loadProjects();
-  }
+  const updateProjectsPage = (page: number) => load(page);
+
+  const filterProjectsStatus = () => load();
+
+  const searchProjects = useDebouncedFn(() => load());
 
   async function clearSearchInput() {
     projectsStore.resetSearch();
-    await projectsStore.loadProjects();
+    await load();
   }
+
+  async function firstLoadProjects() {
+    await callOnce("projects", () => load(), { mode: "navigation" });
+  }
+
   function triggerCreateProject() {
     isCreateProjectPopup.value = true;
   }
+
   return {
     searchProjects,
     updateProjectsPage,
@@ -44,5 +48,6 @@ export function useProjects() {
     clearSearchInput,
     triggerCreateProject,
     isCreateProjectPopup,
+    isProjectsLoading,
   };
 }
