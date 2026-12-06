@@ -1,6 +1,6 @@
 <template>
   <UPage>
-    <div class="flex items-center justify-between">
+    <div class="flex items-center justify-between max-sm:flex-col max-sm:items-start max-sm:gap-2">
       <div>
         <h1 class="text-2xl font-semibold">Meetings</h1>
 

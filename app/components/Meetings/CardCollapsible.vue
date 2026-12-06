@@ -145,7 +145,7 @@
                 />
                 <div
                   v-else
-                  class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-dashed border-neutral-300 text-muted transition-colors duration-200 group-hover:border-primary dark:border-neutral-600 sm:h-12 sm:w-12"
+                  class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-dashed border-neutral-300 text-muted transition-colors duration-200 group-hover:border-primary dark:border-neutral-600"
                 >
                   <UIcon name="i-lucide-image" />
                 </div>
