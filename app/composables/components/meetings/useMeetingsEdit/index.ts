@@ -14,10 +14,11 @@ interface MeetingEditCallbacks {
 export function useMeetingsEdit(
   meeting: Ref<MeetingModel>,
   isOpen: Ref<boolean>,
-  callbacks?: MeetingEditCallbacks
+  callbacks?: MeetingEditCallbacks,
 ) {
   const projectStore = useProjectStore();
   const toast = useToast();
+  const isSaving = ref(false);
 
   const form = reactive<MeetingUpdateModel>({
     title: "",
@@ -29,7 +30,6 @@ export function useMeetingsEdit(
     assigneeIds: [],
     projectId: "",
   });
-
 
   let initialForm: MeetingUpdateModel = { ...form, assigneeIds: [] };
 
@@ -126,7 +126,7 @@ export function useMeetingsEdit(
 
   async function editMeeting() {
     const changedFields = getChangedFields();
-
+    isSaving.value = true;
     if (Object.keys(changedFields).length === 0) {
       toast.add({
         title: "No changes",
@@ -152,15 +152,17 @@ export function useMeetingsEdit(
         description: "Error meeting change",
         color: "error",
       });
+    } finally {
+      isSaving.value = false;
     }
-    
   }
 
   return {
     form,
     meetingDates,
-    onEnterForm,
+    isSaving,
     memberItems,
+    onEnterForm,
     editMeeting,
   };
 }

@@ -1,5 +1,5 @@
 <template>
-  <UModal v-model:open="isOpen" title="Create meeting" @enter="onEnterForm">
+  <UModal v-model:open="isOpen" :dismissible="!isSaving" title="Create meeting" @enter="onEnterForm">
     <slot name="trigger" />
 
     <template #body>
@@ -10,8 +10,9 @@
         :select-status-items="getMeetingStatuses"
         :select-members-items="memberItems"
         :select-available-projects="meetingsStore.availableProjects"
+        :is-saving="isSaving"
         @project-change="loadMeetingMembers"
-  
+        @close-modal="isOpen = false"
         @create-meeting="createMeeting"
       />
     </template>
@@ -33,16 +34,16 @@ const emit = defineEmits<{
   updated: [];
 }>();
 
-
 const isOpen = defineModel<boolean>("open", { default: false });
 const {
   form,
-  meetingDates,
-  onEnterForm,
-  memberItems,
-  loadMeetingMembers,
-  onLoadAvailableProjects,
-  createMeeting
+    meetingDates,
+    memberItems,
+    isSaving,
+    onEnterForm,
+    loadMeetingMembers,
+    onLoadAvailableProjects,
+    createMeeting,
 } = useMeetingsCreate(isOpen, {
   onUpdated: () => emit("updated"),
 });

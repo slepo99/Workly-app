@@ -6,7 +6,7 @@
 
         <p class="mt-1 text-sm text-muted">Manage project meetings</p>
       </div>
-      <MeetingsCreateModal @updated="onLoadMeetings">
+      <MeetingsCreateModal @updated="onLoadMeetings()">
         <template #trigger>
           <UButton
             label="Create meeting"

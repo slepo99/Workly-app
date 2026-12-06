@@ -1,7 +1,12 @@
 <template>
-  <UModal v-model:open="isOpen" title="Edit meeting" @enter="onEnterForm">
+  <UModal
+    v-model:open="isOpen"
+    :dismissible="!isSaving"
+    title="Edit meeting"
+    @enter="onEnterForm"
+  >
     <slot name="trigger" />
-
+    
     <template #body>
       <MeetingsEditForm
         v-model:meeting-dates="meetingDates"
@@ -9,6 +14,7 @@
         :schema="meetingFormSchema"
         :select-status-items="getMeetingStatuses"
         :select-members-items="memberItems"
+        :is-saving="isSaving"
         @editMeeting="editMeeting"
         @close-modal="isOpen = false"
       />
@@ -28,13 +34,13 @@ const props = defineProps<{
   meeting: MeetingModel;
 }>();
 
-const emit = defineEmits(['updated'])
+const emit = defineEmits(["updated"]);
 
 const refMeeting = toRef(props, "meeting");
 
 const isOpen = defineModel<boolean>("open", { default: false });
 
-const { form, meetingDates, onEnterForm, memberItems, editMeeting } =
+const { form, meetingDates, isSaving, memberItems, onEnterForm, editMeeting } =
   useMeetingsEdit(refMeeting, isOpen, {
     onUpdated: () => emit("updated"),
   });

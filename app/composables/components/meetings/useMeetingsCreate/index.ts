@@ -20,6 +20,7 @@ export function useMeetingsCreate(
   const meetingsStore = useMeetingsStore();
   const projectStore = useProjectStore();
   const toast = useToast();
+  const isSaving = ref(false);
 
   const form = reactive<MeetingCreateeModel>({
     title: "",
@@ -59,7 +60,7 @@ export function useMeetingsCreate(
     form.endAt = "";
     form.status = MEETING_STATUSES.SCHEDULED;
     form.assigneeIds = [];
-    form.projectId = ""
+    form.projectId = "";
   }
 
   const memberItems = computed(() =>
@@ -102,29 +103,32 @@ export function useMeetingsCreate(
 
   async function createMeeting() {
     const { postMeeting } = useMeetingsApi();
-
+    isSaving.value = true;
     try {
       await postMeeting(form);
-      isOpen.value = false
-       toast.add({
+      isOpen.value = false;
+      toast.add({
         title: "Success",
         description: "Meeting crated succesfuly",
         color: "success",
       });
-      callbacks?.onUpdated?.()
+      callbacks?.onUpdated?.();
     } catch {
       toast.add({
         title: "Error",
         description: "Error posting meeting",
         color: "error",
       });
+    } finally {
+      isSaving.value = false;
     }
   }
   return {
     form,
     meetingDates,
-    onEnterForm,
     memberItems,
+    isSaving,
+    onEnterForm,
     loadMeetingMembers,
     onLoadAvailableProjects,
     createMeeting,
