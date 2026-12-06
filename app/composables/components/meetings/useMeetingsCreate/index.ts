@@ -14,7 +14,6 @@ interface MeetingCreateCallbacks {
 }
 
 export function useMeetingsCreate(
-  //   meeting: Ref<MeetingModel>,
   isOpen: Ref<boolean>,
   callbacks?: MeetingCreateCallbacks,
 ) {
@@ -47,18 +46,6 @@ export function useMeetingsCreate(
     },
   });
 
-  //   async function loadMeetingMembers() {
-  //     try {
-  //       await projectStore.loadProjectMembers(meeting.value.projectId);
-  //     } catch {
-  //       toast.add({
-  //         title: "Error",
-  //         description: "Error loading meeting members",
-  //         color: "error",
-  //       });
-  //     }
-  //   }
-
   async function onEnterForm() {
     // await loadMeetingMembers();
     resetForm();
@@ -72,6 +59,7 @@ export function useMeetingsCreate(
     form.endAt = "";
     form.status = MEETING_STATUSES.SCHEDULED;
     form.assigneeIds = [];
+    form.projectId = ""
   }
 
   const memberItems = computed(() =>
@@ -117,6 +105,13 @@ export function useMeetingsCreate(
 
     try {
       await postMeeting(form);
+      isOpen.value = false
+       toast.add({
+        title: "Success",
+        description: "Meeting crated succesfuly",
+        color: "success",
+      });
+      callbacks?.onUpdated?.()
     } catch {
       toast.add({
         title: "Error",

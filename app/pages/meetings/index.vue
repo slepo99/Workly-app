@@ -6,14 +6,14 @@
 
         <p class="mt-1 text-sm text-muted">Manage project meetings</p>
       </div>
-      <MeetingsCreate >
+      <MeetingsCreateModal @updated="onLoadMeetings">
         <template #trigger>
           <UButton
             label="Create meeting"
             class="w-full justify-center sm:w-auto cursor-pointer"
           />
         </template>
-      </MeetingsCreate>
+      </MeetingsCreateModal>
     </div>
     <div class="flex flex-col gap-4 mt-8">
       <MeetingsCardCollapsible

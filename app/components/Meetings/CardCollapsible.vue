@@ -48,7 +48,7 @@
           </UAvatarGroup>
 
           <div class="flex items-center gap-1">
-            <MeetingsEdit :meeting="meeting" @updated="emit('meetingUpdated')">
+            <MeetingsEditModal :meeting="meeting" @updated="emit('meetingUpdated')">
               <template #trigger>
                 <UButton
                   v-if="authStore.user?.id === meeting.createdBy"
@@ -60,7 +60,7 @@
                   @click.stop
                 />
               </template>
-            </MeetingsEdit>
+            </MeetingsEditModal>
 
             <UTooltip
               v-model:open="tooltipOpen"

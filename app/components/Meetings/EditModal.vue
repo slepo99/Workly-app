@@ -3,7 +3,7 @@
     <slot name="trigger" />
 
     <template #body>
-      <MeetingsForm
+      <MeetingsEditForm
         v-model:meeting-dates="meetingDates"
         :form="form"
         :schema="meetingFormSchema"

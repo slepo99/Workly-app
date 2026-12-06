@@ -1,5 +1,10 @@
 <template>
-  <UForm :state="form" :schema="schema" class="flex flex-col gap-4" @submit="emit('createMeeting')">
+  <UForm
+    :state="form"
+    :schema="schema"
+    class="flex flex-col gap-4"
+    @submit="emit('editMeeting')"
+  >
     <UFormField label="Task title" name="title" required>
       <UInput v-model="form.title" placeholder="Task name" class="w-full" />
     </UFormField>
@@ -20,45 +25,10 @@
       />
     </UFormField>
 
-    <UFormField label="Date range"  required>
+    <UFormField label="Date range" name="dateRange">
       <UIRangeDatePicker v-model="meetingDates" />
     </UFormField>
 
-    <UFormField label="Status" name="status" >
-      <USelect
-        v-model="form.status"
-        :items="selectStatusItems"
-        value-key="value"
-        label-key="label"
-        class="w-full"
-      />
-    </UFormField>
-
-          <UFormField label="Available projects" name="projectId" required>
-      <USelectMenu
-        v-model="form.projectId"
-        :items="selectAvailableProjects"
-        value-key="id"
-        label-key="name"
-        placeholder="Select project"
-        class="w-full"
-        @update:model-value="(value) => emit('projectChange', value)"
-      />
-    </UFormField>
-      <UFormField label="Meeting assignees" name="assigneeIds">
-      <USelectMenu
-        v-model="form.assigneeIds"
-        :items="selectMembersItems"
-        :disabled="!form.projectId?.length"
-        multiple
-        value-key="value"
-        label-key="label"
-        placeholder="Select assignees"
-        class="w-full"
-        
-      />
-    </UFormField>
-    <!-- 
     <UFormField label="Status" name="status" required>
       <USelect
         v-model="form.status"
@@ -67,9 +37,9 @@
         label-key="label"
         class="w-full"
       />
-    </UFormField> -->
+    </UFormField>
 
-    <!-- <UFormField label="Task assignees" name="assigneeIds">
+    <UFormField label="Meeting assignees" name="assigneeIds">
       <USelectMenu
         v-model="form.assigneeIds"
         :items="selectMembersItems"
@@ -79,11 +49,7 @@
         placeholder="Select assignees"
         class="w-full"
       />
-    </UFormField> -->
-    <!-- 
-    <UFormField label="Date range" name="dateRange">
-      <UIRangeDatePicker v-model="taskDates" />
-    </UFormField> -->
+    </UFormField>
 
     <div class="flex flex-col gap-2 pt-2 sm:flex-row sm:justify-end">
       <UButton
@@ -112,19 +78,17 @@
 
 <script setup lang="ts">
 import type { ZodType } from "zod";
-import type { MeetingCreateeModel } from "~/composables/api/useMeetingsApi/types";
-import type { AvailableProjectsModel } from "~/composables/api/useProjectsApi/types";
+import type { MeetingUpdateModel } from "~/composables/api/useMeetingsApi/types";
 
 withDefaults(
   defineProps<{
-    form: MeetingCreateeModel;
+    form: MeetingUpdateModel;
     schema: ZodType;
     isSaving?: boolean;
     selectStatusItems: {
       label: string;
-      value: MeetingCreateeModel["status"];
+      value: MeetingUpdateModel["status"];
     }[];
-    selectAvailableProjects: AvailableProjectsModel[]
     selectMembersItems: {
       label: string;
       value: string;
@@ -144,11 +108,7 @@ const meetingDates = defineModel<{
   end: string;
 }>("meetingDates", { required: true });
 
-const emit = defineEmits<{
-  closeModal: [];
-  createMeeting: [];
-  projectChange: [projectId: string];
-}>();
+const emit = defineEmits(["closeModal", "editMeeting"]);
 </script>
 
 <style scoped></style>

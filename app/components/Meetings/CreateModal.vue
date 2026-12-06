@@ -3,7 +3,7 @@
     <slot name="trigger" />
 
     <template #body>
-      <MeetingsFormCreate
+      <MeetingsCreateForm
         v-model:meeting-dates="meetingDates"
         :form="form"
         :schema="meetingFormSchema"
@@ -19,7 +19,7 @@
 </template>
 
 <script setup lang="ts">
-// import type { MeetingModel } from "~/composables/api/useMeetingsApi/types";
+
 import { meetingFormSchema } from "~/shared/schemas/meeting.schema";
 import { useMeetingsCreate } from "~/composables/components/meetings/useMeetingsCreate";
 import { useStatuses } from "~/composables/useStatuses";
@@ -33,7 +33,6 @@ const emit = defineEmits<{
   updated: [];
 }>();
 
-// const refMeeting = toRef(props, "meeting");
 
 const isOpen = defineModel<boolean>("open", { default: false });
 const {
