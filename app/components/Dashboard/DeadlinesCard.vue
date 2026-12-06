@@ -18,10 +18,14 @@
         color="neutral"
         variant="ghost"
         size="sm"
+        @click="emit('scrollToTasks')"
       />
     </template>
     <template #default>
-      <div class="flex h-full flex-col justify-between gap-4">
+      <div
+        v-if="tasks.length"
+        class="flex h-full flex-col justify-between gap-4"
+      >
         <div
           v-for="task in tasks"
           :key="task.id"
@@ -41,8 +45,12 @@
             class="rounded-full hover:bg-accented"
             color="neutral"
             variant="ghost"
+            @click="navigateTo(`/tasks/${task.id}`)"
           />
         </div>
+      </div>
+      <div v-else class="flex justify-center" >
+        <span class="text-sm">No upcoming deadlines</span>
       </div>
     </template>
   </UCard>
@@ -55,6 +63,10 @@ import type { TasksModel } from "~/composables/api/useTasksApi/types";
 const props = defineProps<{
   tasks: TasksModel[];
 }>();
+
+const emit = defineEmits<{
+  scrollToTasks: []
+}>()
 
 const { t } = useI18n();
 </script>

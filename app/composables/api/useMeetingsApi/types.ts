@@ -13,7 +13,7 @@ export interface MeetingModel {
   createdBy: string;
   title: string;
   description: string;
-  meetingUrl: string | null;
+  meetingUrl: string;
   startAt: string;
   endAt: string;
   status: MeetingStatus;

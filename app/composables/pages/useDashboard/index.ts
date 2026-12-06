@@ -12,6 +12,7 @@ export function useDashboard() {
             dashboardStore.loadStats(),
             dashboardStore.loadDashboardTasks(),
             dashboardStore.loadTasks(),
+            dashboardStore.loadUpcomingMeeting()
           ]);
         },
         { mode: "navigation" },

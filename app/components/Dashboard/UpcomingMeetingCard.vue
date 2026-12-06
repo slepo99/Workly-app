@@ -19,24 +19,31 @@
         color="neutral"
         variant="ghost"
         size="sm"
+        @click="navigateTo('/meetings')"
       />
     </template>
     <template #default>
-      <div class="rounded-lg bg-elevated p-3">
+      <div v-if="meeting" class="rounded-lg bg-elevated p-3">
         <div class="flex gap-2 items-center">
           <span class="size-2 rounded-full bg-success" />
-          <span class="text-md">Team Weekly Sync</span>
+          <span class="text-md">{{ meeting.title }}</span>
         </div>
         <div class="flex gap-2 items-center mt-2">
           <UIcon name="i-lucide-calendar" class="mr-1" />
-          <span class="text-sm text-neutral-500"
-            >Thu, Sep 5, 10:00 - 11:00 AM</span
-          >
+          <span class="text-sm text-neutral-500">{{
+            formatDateRange(meeting.startAt, meeting.endAt)
+          }}</span>
+        </div>
+        <div class="flex mt-2">
+          <span class="text-sm text-neutral-500 line-clamp-2">{{
+            meeting.description
+          }}</span>
         </div>
         <UButton
           variant="ghost"
           color="neutral"
           class="bg-pink-400/70 hover:bg-pink-500/70 cursor-pointer justify-center w-full mt-4 mb-4"
+          @click="navigateTo('/meetings')"
         >
           {{ t("dashboard.upcomingMeeting.title") }}
         </UButton>
@@ -48,22 +55,20 @@
           />
         </UAvatarGroup>
       </div>
+      <div class="flex justify-center" v-else>
+        <span class="text-sm">No upcoming meeting</span>
+      </div>
     </template>
-    <template #footer>
+    <template v-if="meeting" #footer>
       <div class="rounded-lg bg-elevated p-3 flex flex-col gap-2">
         <UButton
           class="w-full bg-blue-500 hover:bg-blue-600 cursor-pointer justify-center"
           variant="ghost"
           color="neutral"
+          :to="String(meeting.meetingUrl)"
+          target="_blank"
         >
           {{ t("dashboard.upcomingMeeting.joinCall") }}
-        </UButton>
-        <UButton
-          class="w-full bg-gray-500 hover:bg-gray-600 cursor-pointer justify-center"
-          variant="ghost"
-          color="neutral"
-        >
-          {{ t("dashboard.upcomingMeeting.reschedule") }}
         </UButton>
       </div>
     </template>
@@ -72,6 +77,11 @@
 
 <script setup lang="ts">
 import { useI18n } from "#imports";
+import type { MeetingModel } from "~/composables/api/useMeetingsApi/types";
+
+const props = defineProps<{
+  meeting: MeetingModel | null;
+}>();
 
 const { t } = useI18n();
 </script>

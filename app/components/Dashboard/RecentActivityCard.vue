@@ -18,10 +18,11 @@
         color="neutral"
         variant="ghost"
         size="sm"
+        @click="navigateTo('/tasks')"
       />
     </template>
     <template #default>
-      <div class="flex flex-row gap-4 max-sm:flex-col">
+      <div v-if="tasks.length" class="flex flex-row gap-4 max-sm:flex-col">
         <DashboardTaskCard
           v-for="task in tasks"
           :key="task.id"
@@ -54,6 +55,9 @@
             </div>
           </template>
         </UModal>
+      </div>
+      <div class="flex justify-center" v-else>
+        <span class="text-sm">No task updates</span>
       </div>
     </template>
   </UCard>

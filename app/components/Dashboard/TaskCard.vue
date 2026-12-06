@@ -8,15 +8,18 @@
     }"
   >
     <template #header>
-      <span class="text-sm"> {{ task.title }} </span>
-      <UBadge
-        :class="getTaskStatusColors(task.status)"
-        class="whitespace-nowrap"
-        >{{ getTaskStatusLabel(task.status) }}</UBadge
-      >
+      <div class="flex items-start justify-between w-full gap-2 ">
+        <span class="text-sm whitespace-nowrap truncate"> {{ task.title }} </span>
+        <UBadge
+          :class="getTaskStatusColors(task.status)"
+          class="whitespace-nowrap"
+          >{{ getTaskStatusLabel(task.status) }}</UBadge
+        >
+      </div>
     </template>
     <template #default>
-      <div class="mt-2 text-sm text-neutral-500 line-clamp-6">
+      <div class="flex flex-col justify-between h-[stretch]">
+        <div class="mt-2 text-sm text-neutral-500 line-clamp-6">
         {{ task.description }}
       </div>
       <div class="flex items-center justify-between mt-4">
@@ -29,6 +32,7 @@
           :color="getTaskTermination(task.endDate).color"
           >{{ getTaskTermination(task.endDate).label }}</UBadge
         >
+      </div>
       </div>
     </template>
     <template #footer>
@@ -80,7 +84,7 @@ const dropDownMenuItems = computed<DropdownMenuItem[][]>(() => [
       label: t("dashboard.taskActivity.actions.viewDetails"),
       icon: "i-lucide-eye",
       onSelect: () => {
-        navigateTo(`/tasks/${props.task.id}`)
+        navigateTo(`/tasks/${props.task.id}`);
       },
     },
 
