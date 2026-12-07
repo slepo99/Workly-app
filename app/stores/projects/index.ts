@@ -46,6 +46,8 @@ export const useProjectsStore = defineStore("projects", {
 
     async loadProjects(page = PROJECTS_PAGINATION.PAGE) {
       const { getProjects } = useProjectsApi();
+      const { isManagement } = usePermissions();
+      const { offset, limit } = getProjectsRange(page, isManagement.value);
 
       this.cancelProjectsLoad();
 
@@ -56,7 +58,8 @@ export const useProjectsStore = defineStore("projects", {
       try {
         const projects = await getProjects({
           page,
-          limit: PROJECTS_PAGINATION.LIMIT,
+          limit,
+          offset,
           search: this.search,
           statuses: this.selectedStatus,
           signal: controller.signal,

@@ -60,10 +60,11 @@ export async function getProjects(
   role: Role,
   page: number,
   limit: number,
+  offset: number,
   search: string,
   statuses: ProjectStatus[],
 ) {
-  const offset = (page - 1) * limit;
+ // const offset = (page - 1) * limit;
 
   const accessCondition = getProjectAccessCondition(userId, role);
 
@@ -97,7 +98,7 @@ export async function getProjects(
       })
       .from(projects)
       .where(whereCondition)
-      .orderBy(desc(projects.updatedAt))
+      .orderBy(desc(projects.updatedAt), desc(projects.id))
       .limit(limit)
       .offset(offset),
   ]);

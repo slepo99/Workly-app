@@ -23,12 +23,14 @@ export function useProjectsApi() {
   const getProjects = ({
     page = PROJECTS_PAGINATION.PAGE,
     limit = PROJECTS_PAGINATION.LIMIT,
+    offset,
     search = "",
     statuses = [],
     signal,
   }: {
     page?: number;
     limit?: number;
+    offset?: number;
     search?: string;
     statuses?: ProjectStatus[];
     signal?: AbortSignal;
@@ -38,6 +40,7 @@ export function useProjectsApi() {
       query: {
         page,
         limit,
+        offset,
         search,
         status: statuses,
       },

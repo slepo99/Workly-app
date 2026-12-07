@@ -13,7 +13,10 @@ export default defineEventHandler(async (event) => {
 
   const page = Number(query.page) || 1;
   const limit = Number(query.limit) || 12;
-
+  const offset =
+    query.offset !== undefined
+      ? Math.max(Number(query.offset) || 0, 0)
+      : (page - 1) * limit;
   const search = typeof query.search === "string" ? query.search.trim() : "";
 
   const rawStatus = query.status;
@@ -29,6 +32,7 @@ export default defineEventHandler(async (event) => {
     currentUser.role as Role,
     page,
     limit,
+    offset,
     search,
     statuses,
   );

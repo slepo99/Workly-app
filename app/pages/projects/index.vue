@@ -41,9 +41,10 @@
             </template>
           </UInput>
 
-          <USeparator orientation="vertical" class="hidden h-10 sm:block" />
+          <USeparator v-if="canCreateProject" orientation="vertical" class="hidden h-10 sm:block" />
 
           <UButton
+          v-if="canCreateProject"
             label="New project"
             icon="i-lucide-plus"
             color="secondary"
@@ -64,12 +65,12 @@
       class="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"
     >
       <ProjectsCardNew
-        v-if="projectsStore.page === 1"
+        v-if="canCreateProject && projectsStore.page === 1"
         @click="triggerCreateProject"
       />
 
       <template v-if="isProjectsLoading">
-        <ProjectsSkeletonsCardSkeleton v-for="n in 12" :key="n" />
+        <ProjectsSkeletonsCardSkeleton v-for="n in skeletonCount" :key="n" />
       </template>
 
       <template v-else>
@@ -126,6 +127,18 @@ const {
 } = useProjects();
 
 const { getProjectStatuses } = useStatuses();
+
+const { isManagement: canCreateProject } = usePermissions();
+
+const skeletonCount = computed(() =>
+  projectsStore.page === 1 && canCreateProject.value
+    ? PROJECTS_PAGINATION.LIMIT - 1
+    : PROJECTS_PAGINATION.LIMIT,
+);
+
+const paginationTotal = computed(
+  () => projectsStore.total + (canCreateProject.value ? 1 : 0),
+);
 
 await firstLoadProjects();
 </script>
