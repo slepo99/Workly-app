@@ -17,30 +17,45 @@ export function useProject(projectId: Ref<string>) {
   const currentTaskId = ref("");
 
   async function onFirstLoadProject() {
-    await callOnce(
-      `project-${projectId.value}`,
-      async () => {
-        await projectStore.loadProjectById(projectId.value);
-      },
-      { mode: "navigation" },
-    );
+    try {
+      await callOnce(
+        `project-${projectId.value}`,
+        async () => {
+          await projectStore.loadProjectById(projectId.value);
+        },
+        { mode: "navigation" },
+      );
+    } catch {
+      toast.add({
+        title: "Error",
+        description: "Failed to load project",
+        color: "error",
+      });
+    }
   }
 
   async function onLoadProjectMembers() {
-    await callOnce(
-      `project-members-${projectId.value}`,
-      async () => {
-        await projectStore.loadProjectMembers(projectId.value);
-      },
-      { mode: "navigation" },
-    );
+    try {
+      await callOnce(
+        `project-members-${projectId.value}`,
+        async () => {
+          await projectStore.loadProjectMembers(projectId.value);
+        },
+        { mode: "navigation" },
+      );
+    } catch {
+      toast.add({
+        title: "Error",
+        description: "Failed to load project members",
+        color: "error",
+      });
+    }
   }
 
   async function onLoadProjectTasks() {
     await callOnce(
       `project-tasks-${projectId.value}`,
       async () => {
-        //  await projectStore.loadProjectTasks(projectId.value);
         try {
           await projectStore.loadProjectTasks(projectId.value);
         } catch (error) {
@@ -63,19 +78,33 @@ export function useProject(projectId: Ref<string>) {
     role: string;
   }) {
     const { updateMemberRole } = useProjectMembersApi();
+
     isMmeberUpdating.value = true;
 
     try {
       await updateMemberRole(data.projectId, data.userId, data.role);
-      await projectStore.loadProjectMembers(projectId.value);
     } catch (error) {
       console.error("Error updating member role:", error);
+
       toast.add({
         title: "Error updating member role",
-        color: "warning",
+        color: "error",
       });
+
+      return;
     } finally {
       isMmeberUpdating.value = false;
+    }
+
+    try {
+      await projectStore.loadProjectMembers(projectId.value);
+    } catch (error) {
+      console.error("Error loading project members:", error);
+
+      toast.add({
+        title: "Failed to refresh project members",
+        color: "warning",
+      });
     }
   }
 
@@ -84,21 +113,34 @@ export function useProject(projectId: Ref<string>) {
 
     isMemberRemoving.value = true;
 
-    // todo: fix try/catch structure
     try {
       await deleteProjectMember(currentMemberId.value);
-      await projectStore.loadProjectMembers(projectId.value);
-    } catch (e: any) {
-      console.error("Error romoving member", e);
+    } catch (error: any) {
+      console.error("Error removing member:", error);
+
       toast.add({
-        title: "Error romoving member",
-        description: e.statusMessage,
-        color: "warning",
+        title: "Error removing member",
+        description: error.statusMessage,
+        color: "error",
       });
+
+      return;
     } finally {
       isMemberRemoving.value = false;
-      currentMemberId.value = "";
-      isMmeberRemoveModalOpen.value = false;
+    }
+
+    currentMemberId.value = "";
+    isMmeberRemoveModalOpen.value = false;
+
+    try {
+      await projectStore.loadProjectMembers(projectId.value);
+    } catch (error) {
+      console.error("Error loading project members:", error);
+
+      toast.add({
+        title: "Failed to refresh project members",
+        color: "warning",
+      });
     }
   }
 

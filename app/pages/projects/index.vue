@@ -41,10 +41,14 @@
             </template>
           </UInput>
 
-          <USeparator v-if="canCreateProject" orientation="vertical" class="hidden h-10 sm:block" />
+          <USeparator
+            v-if="canCreateProject"
+            orientation="vertical"
+            class="hidden h-10 sm:block"
+          />
 
           <UButton
-          v-if="canCreateProject"
+            v-if="canCreateProject"
             label="New project"
             icon="i-lucide-plus"
             color="secondary"
@@ -96,6 +100,7 @@
 
     <div class="mt-8 flex w-full items-center justify-center">
       <UPagination
+        v-if="projectsStore.projects.length"
         v-model:page="projectsStore.page"
         :items-per-page="PROJECTS_PAGINATION.LIMIT"
         :total="projectsStore.total"
