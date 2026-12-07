@@ -49,6 +49,7 @@
         </div>
 
         <div
+        v-if="isManagement"
           class="grid w-full grid-cols-2 gap-2 sm:flex sm:w-auto sm:flex-wrap xl:shrink-0"
         >
           <ProjectEdit
@@ -154,6 +155,8 @@ const emits = defineEmits<{
 }>();
 
 const refTasks = toRef(props, "tasks");
+
+const { isManagement } = usePermissions()
 const { getProjectStatusLabel, getProjectStatusColor } = useStatuses();
 const { getComplitedTasks, getTaskCompletionRate } = useDetails(refTasks);
 </script>

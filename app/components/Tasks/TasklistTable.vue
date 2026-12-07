@@ -44,6 +44,7 @@ const emit = defineEmits<{
 const router = useRouter();
 
 const { getTaskStatuses, getTaskStatusColors } = useStatuses();
+const { isManagement } = usePermissions();
 
 const USelect = resolveComponent("USelect");
 const UAvatarGroup = resolveComponent("UAvatarGroup");
@@ -247,29 +248,37 @@ const columns = computed<TableColumn<TasksModel>[]>(() => {
             class: "flex items-center gap-1",
           },
           [
-            h(UButton, {
-              icon: "i-lucide-edit",
-              color: "neutral",
-              variant: "ghost",
-              size: "sm",
+            ...(isManagement.value
+              ? [
+                  h(UButton, {
+                    icon: "i-lucide-edit",
+                    color: "neutral",
+                    variant: "ghost",
+                    size: "sm",
 
-              onClick: () => {
-                emit("edit-task", row.original.id);
-              },
-            }),
+                    onClick: () => {
+                      emit("edit-task", row.original.id);
+                    },
+                  }),
+                ]
+              : []),
 
             viewButton,
 
-            h(UButton, {
-              icon: "i-lucide-trash-2",
-              color: "error",
-              variant: "ghost",
-              size: "sm",
+            ...(isManagement.value
+              ? [
+                  h(UButton, {
+                    icon: "i-lucide-trash-2",
+                    color: "error",
+                    variant: "ghost",
+                    size: "sm",
 
-              onClick: () => {
-                emit("delete", row.original.id);
-              },
-            }),
+                    onClick: () => {
+                      emit("delete", row.original.id);
+                    },
+                  }),
+                ]
+              : []),
           ],
         );
       },

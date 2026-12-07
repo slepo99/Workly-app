@@ -4,7 +4,7 @@
       class="border-b border-default px-4 py-3 flex items-center justify-between"
     >
       <span class="text-lg font-semibold">Project members</span>
-      <ProjectAddMembers :project-id="projectId" />
+      <ProjectAddMembers v-if="isManagement" :project-id="projectId" />
     </div>
 
     <UTable
@@ -35,6 +35,8 @@ defineProps<{
   members: ProjectMemberModel[];
   projectId: string;
 }>();
+
+const { isManagement } = usePermissions();
 
 const UAvatar = resolveComponent("UAvatar");
 const UButton = resolveComponent("UButton");
@@ -163,6 +165,18 @@ const columns: TableColumn<ProjectMemberModel>[] = [
     cell: ({ row }) => {
       const status = row.original.role;
 
+      if (!isManagement.value) {
+        return h(
+          "span",
+          {
+            class: [
+              "inline-flex rounded-full px-3 py-1 text-xs font-medium whitespace-nowrap",
+            ],
+          },
+          status,
+        );
+      }
+
       return h(USelect, {
         modelValue: status,
         items: roleItems,
@@ -226,23 +240,25 @@ const columns: TableColumn<ProjectMemberModel>[] = [
           variant: "ghost",
           size: "sm",
           "aria-label": "View member",
-
           onClick: () => {
             window.open(`/users/${row.original.user.id}`, "_blank");
           },
         }),
 
-        h(UButton, {
-          icon: "i-lucide-trash-2",
-          color: "error",
-          variant: "ghost",
-          size: "sm",
-          "aria-label": "Remove member",
-
-          onClick: () => {
-            emit("remove", row.original.id);
-          },
-        }),
+        ...(isManagement.value
+          ? [
+              h(UButton, {
+                icon: "i-lucide-trash-2",
+                color: "error",
+                variant: "ghost",
+                size: "sm",
+                "aria-label": "Remove member",
+                onClick: () => {
+                  emit("remove", row.original.id);
+                },
+              }),
+            ]
+          : []),
       ]),
   },
 ];

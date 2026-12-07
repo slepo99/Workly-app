@@ -82,6 +82,12 @@
         </template>
       </UModal>
     </div>
+     <div
+      v-else
+      class="mt-8 flex items-center justify-center"
+    >
+      <span class="text-3xl">No project found</span>
+    </div>
   </UPage>
 </template>
 
