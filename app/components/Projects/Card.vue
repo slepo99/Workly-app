@@ -1,9 +1,9 @@
 <template>
   <UCard
-    class="card-shadow group cursor-pointer bg-elevated transition-all duration-200 ease-out hover:-translate-y-1 hover:shadow-lg hover:ring-1 hover:ring-primary/20 dark:hover:shadow-black/30 active:translate-y-0"
+    class="card-shadow group cursor-pointer bg-elevated transition-all duration-200 ease-out hover:-translate-y-1 hover:shadow-lg hover:ring-1 hover:ring-primary/20 dark:hover:shadow-black/30 active:translate-y-0 flex flex-col"
     :ui="{
       header: 'flex items-center justify-between lg:p-4 lg:pb-2',
-      body: 'lg:p-4 lg:pt-2',
+      body: 'lg:p-4 lg:pt-2 flex-1',
       footer: 'flex items-center justify-between lg:p-4 lg:pt-0',
     }"
     @click="openProject"
@@ -24,8 +24,9 @@
         </div>
       </div>
     </template>
-    <template #default>
-      <div class="flex items-center justify-between">
+    <template #default >
+      <div class="flex flex-col justify-between h-[stretch]">
+        <div class="flex items-center justify-between">
         <span class="text-lg font-semibold truncate">{{ project.name }}</span>
         <UBadge :color="getProjectStatusColor(project.status)">{{
           getProjectStatusLabel(project.status)
@@ -51,6 +52,7 @@
         :color="getProgressColor(project.completionPercent)"
         class="mt-4"
       />
+      </div>
     </template>
   </UCard>
 </template>

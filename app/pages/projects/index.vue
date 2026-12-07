@@ -61,30 +61,39 @@
     </div>
 
     <div
-      v-if="projectsStore.projects.length"
-      class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 mt-8"
+      class="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"
     >
       <ProjectsCardNew
         v-if="projectsStore.page === 1"
         @click="triggerCreateProject"
       />
-      <ProjectsNewProjectModal
-        v-if="isCreateProjectPopup"
-        v-model:open="isCreateProjectPopup"
-      />
-      <ProjectsCard
-        v-for="project in projectsStore.projects"
-        :key="project.id"
-        :project
-      />
+
+      <template v-if="isProjectsLoading">
+        <ProjectsSkeletonsCardSkeleton v-for="n in 12" :key="n" />
+      </template>
+
+      <template v-else>
+        <ProjectsCard
+          v-for="project in projectsStore.projects"
+          :key="project.id"
+          :project
+        />
+      </template>
     </div>
-    <div v-else-if="isProjectsLoading" class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 mt-8"
-    ><ProjectsSkeletonsCardSkeleton v-for="value in 12" :key="value"/>
-  </div>
-  <div v-else class="flex items-center justify-center mt-8">
-    <span class="text-3xl">No projects found</span>
-  </div>
-    <div class="w-full flex items-center justify-center mt-8">
+
+    <div
+      v-if="!isProjectsLoading && !projectsStore.projects.length"
+      class="mt-8 flex items-center justify-center"
+    >
+      <span class="text-3xl">No projects found</span>
+    </div>
+
+    <ProjectsNewProjectModal
+      v-if="isCreateProjectPopup"
+      v-model:open="isCreateProjectPopup"
+    />
+
+    <div class="mt-8 flex w-full items-center justify-center">
       <UPagination
         v-model:page="projectsStore.page"
         :items-per-page="PROJECTS_PAGINATION.LIMIT"
@@ -113,7 +122,7 @@ const {
   clearSearchInput,
   triggerCreateProject,
   isCreateProjectPopup,
-  isProjectsLoading
+  isProjectsLoading,
 } = useProjects();
 
 const { getProjectStatuses } = useStatuses();
