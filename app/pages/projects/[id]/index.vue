@@ -1,6 +1,6 @@
 <template>
   <UPage>
-    <UBreadcrumb :items="getBreadcumbs(projectId)" />
+    <UBreadcrumb :items="getBreadcumbs()" />
     <div v-if="projectStore.project">
       <ProjectDetails
         :project="projectStore.project"
@@ -82,10 +82,7 @@
         </template>
       </UModal>
     </div>
-     <div
-      v-else
-      class="mt-8 flex items-center justify-center"
-    >
+    <div v-else class="mt-8 flex items-center justify-center">
       <span class="text-3xl">No project found</span>
     </div>
   </UPage>
@@ -94,38 +91,61 @@
 <script setup lang="ts">
 import { useProjectStore } from "~/stores/project";
 import { useProject } from "~/composables/pages/useProject";
+import { useProjectMembers } from "~/composables/pages/useProject/useProjectMembers";
+import { useProjectTasks } from "~/composables/pages/useProject/useProjectTasks";
+import type { BreadcrumbItem } from "@nuxt/ui";
 
 const route = useRoute();
 const projectStore = useProjectStore();
 
 const projectId = computed(() => route.params.id as string);
 
+const { onFirstLoadProject, reloadProject } = useProject(projectId);
+
 const {
-  onFirstLoadProject,
   onLoadProjectMembers,
-  onLoadProjectTasks,
-  getBreadcumbs,
+  reloadProjectMembers,
   onUpdateMemberRole,
   onRemoveProjectMember,
-  onUpdateTaskStatus,
-  onEditTask,
   triggerMemberRemove,
-  reloadProjectTasks,
-  isTaskEditModalOpen,
-  isMmeberRemoveModalOpen,
-  isTaskRemoveModalOpen,
+  isMmeberUpdating,
   isMemberRemoving,
+  isMmeberRemoveModalOpen,
+} = useProjectMembers(projectId);
+
+const {
+  onLoadProjectTasks,
+  reloadProjectTasks,
+  onUpdateTaskStatus,
   onRemoveTask,
   triggerTaskRemove,
+  onEditTask,
+  isTaskUpdating,
   isTaskRemoving,
-  reloadProject,
-} = useProject(projectId);
+  isTaskEditModalOpen,
+  isTaskRemoveModalOpen,
+} = useProjectTasks(projectId);
 
 await Promise.all([
   onFirstLoadProject(),
   onLoadProjectMembers(),
   onLoadProjectTasks(),
 ]);
+
+const getBreadcumbs = (): BreadcrumbItem[] => {
+  return [
+    {
+      label: "Projects",
+      icon: "i-lucide-folder",
+      to: "/projects",
+    },
+    {
+      label: projectStore.project?.name,
+      icon: "i-lucide-file-text",
+      to: `/projects/${projectId.value}`,
+    },
+  ];
+};
 </script>
 
 <style scoped></style>
