@@ -6,7 +6,6 @@
     @after:leave="resetForm"
   >
     <slot name="trigger" />
-    <!-- todo: 1) add trigget and move trigger button out 2) move for to another component -->
     <template #body>
       <ProjectEditForm
         :form="form"
@@ -28,7 +27,7 @@
 import type { ProjectModel } from "~/composables/api/useProjectsApi/types";
 import { useStatuses } from "~/composables/useStatuses";
 import { useProjectEdit } from "~/composables/components/project/useProjectEdit";
-//todo move form to another
+
 const props = defineProps<{
   project: ProjectModel;
 }>();

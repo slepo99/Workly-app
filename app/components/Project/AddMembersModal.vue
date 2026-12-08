@@ -54,14 +54,12 @@
 
 <script setup lang="ts">
 import { useProjectAddMembers } from "~/composables/components/project/useProjectAddMembers";
-import { useProjectStore } from "~/stores/project";
 
 const props = defineProps<{
   projectId: string;
 }>();
 
 const projectId = toRef(props, "projectId");
-const projectStore = useProjectStore();
 
 const {
   getUsersList,
