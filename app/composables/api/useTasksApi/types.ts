@@ -67,6 +67,7 @@ export interface GetGroupedTasksParams {
   statuses?: TaskStatus[];
   sort?: TaskSort;
   order?: TaskSortOrder;
+  signal?: AbortSignal
 }
 export interface GetGroupedTasksByUserParams {
   userId: string;

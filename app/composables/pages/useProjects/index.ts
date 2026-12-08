@@ -10,7 +10,6 @@ export function useProjects() {
   const { isLoading: isProjectsLoading, run } = useLatestLoading();
 
   async function load(page?: number) {
-    isProjectsLoading.value = true
     try {
       await run(() => projectsStore.loadProjects(page));
     } catch {
@@ -19,9 +18,7 @@ export function useProjects() {
         description: "Error loading projects",
         color: "error",
       });
-    } finally {
-      isProjectsLoading.value = false
-    }
+    } 
   }
 
   const updateProjectsPage = (page: number) => load(page);

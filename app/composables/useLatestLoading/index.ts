@@ -9,7 +9,7 @@ export function useLatestLoading() {
     try {
       return await fn();
     } finally {
-      // флаг сбрасывает только последний запущенный вызов
+  
       if (id === currentId) isLoading.value = false;
     }
   }

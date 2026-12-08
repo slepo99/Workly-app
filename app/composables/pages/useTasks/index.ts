@@ -10,38 +10,42 @@ interface TaskSortOption {
 
 export function useTasks() {
   const tasksStore = useTasksStore();
-
+  const toast = useToast();
   const isStatusSelectOpen = ref(false);
+  const { isLoading: isTasksLoading, run } = useLatestLoading();
 
-  const searchTasks = useDebouncedFn(() => tasksStore.loadGroupedTasks());
+  async function load(page?: number) {
+    try {
+      await run(() => tasksStore.loadGroupedTasks(page));
+    } catch {
+      toast.add({
+        title: "Error",
+        description: "Error loading tasks",
+        color: "error",
+      });
+    }
+  }
+  const searchTasks = useDebouncedFn(() => load());
 
-  async function clearSearchInput() {
+  function clearSearchInput() {
     tasksStore.resetSearch();
-    await tasksStore.loadGroupedTasks();
+    load();
   }
 
   async function firstLoadGroupedTasks() {
-    try {
-      await callOnce(
-        "projects",
-        async () => {
-          await tasksStore.loadGroupedTasks();
-        },
-        { mode: "navigation" },
-      );
-    } catch (error) {
-      console.error("Failed to load tasks:", error);
-    }
+    await callOnce("tasks", () => load(), { mode: "navigation" });
   }
 
-  async function onStatusSelectOpenChange(isOpen: boolean) {
+  function onStatusSelectOpenChange(isOpen: boolean) {
     if (isOpen) return;
+    load();
+  }
+  function onSortSelectChange() {
+    load();
+  }
 
-    await tasksStore.loadGroupedTasks();
-  }
-  async function onSortSelectChange() {
-    await tasksStore.loadGroupedTasks();
-  }
+  const updateTasksPage = (page: number) => load(page);
+
   const tasksSortOptions: TaskSortOption[] = [
     {
       label: "End date",
@@ -56,9 +60,6 @@ export function useTasks() {
       value: TASK_SORT_FIELDS.TITLE,
     },
   ];
-  async function updateTasksPage(page: number) {
-    await tasksStore.loadGroupedTasks(page);
-  }
   return {
     firstLoadGroupedTasks,
     searchTasks,
@@ -68,5 +69,6 @@ export function useTasks() {
     tasksSortOptions,
     onSortSelectChange,
     updateTasksPage,
+    isTasksLoading,
   };
 }

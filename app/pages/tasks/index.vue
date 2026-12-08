@@ -76,20 +76,38 @@
           </USelect>
         </div>
       </div>
-      <div class="mt-6 flex flex-col gap-4">
+      <div v-if="isTasksLoading" class="mt-6 flex flex-col gap-4">
+        <TasksSkeletonsProjectGroup
+          v-for="value in GROUPED_TASKS_PAGINATION.LIMIT"
+          :key="value"
+        />
+      </div>
+      <div v-else class="mt-6 flex flex-col gap-4">
         <TasksProjectGroup
           v-for="tasks in tasksStore.groupedTasks"
           :key="tasks.id"
           :grouped-tasks="tasks"
         />
-        <div class="flex items-center justify-center mt-4">
-          <UPagination
-            :page="tasksStore.page"
-            :items-per-page="GROUPED_TASKS_PAGINATION.LIMIT"
-            :total="tasksStore.total"
-            @update:page="updateTasksPage"
-          />
-        </div>
+      </div>
+      <div
+        v-if="!isTasksLoading && !tasksStore.groupedTasks.length"
+        class="mt-8 flex items-center justify-center"
+      >
+        <span class="text-3xl">No tasks found</span>
+      </div>
+      <div
+        v-if="
+          tasksStore.groupedTasks.length &&
+          tasksStore.total > GROUPED_TASKS_PAGINATION.LIMIT
+        "
+        class="flex items-center justify-center mt-4"
+      >
+        <UPagination
+          :page="tasksStore.page"
+          :items-per-page="GROUPED_TASKS_PAGINATION.LIMIT"
+          :total="tasksStore.total"
+          @update:page="updateTasksPage"
+        />
       </div>
     </UPage>
   </div>
@@ -101,7 +119,9 @@ import { useTasks } from "~/composables/pages/useTasks";
 import { useTasksStore } from "~/stores/tasks";
 import { useStatuses } from "~/composables/useStatuses";
 import { GROUPED_TASKS_PAGINATION } from "~/constants/api";
+
 const tasksStore = useTasksStore();
+
 const {
   firstLoadGroupedTasks,
   searchTasks,
@@ -111,8 +131,10 @@ const {
   tasksSortOptions,
   onSortSelectChange,
   updateTasksPage,
+  isTasksLoading,
 } = useTasks();
 const { getTaskStatuses } = useStatuses();
+
 await firstLoadGroupedTasks();
 </script>
 
