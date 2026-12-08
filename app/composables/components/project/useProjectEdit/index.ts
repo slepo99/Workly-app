@@ -3,7 +3,6 @@ import {
   type ProjectStatus,
   PROJECT_STATUSES,
 } from "~/constants/projectStatuses";
-import { useProjectStore } from "~/stores/project";
 import { z } from "zod";
 
 interface ProjectEditCallbacks {

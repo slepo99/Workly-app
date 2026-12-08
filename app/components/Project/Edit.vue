@@ -5,13 +5,7 @@
     description="Update project information"
     @after:leave="resetForm"
   >
-    <UButton
-      class="min-w-0 justify-center !bg-transparent !text-primary hover:!bg-primary/10"
-      variant="outline"
-      icon="i-lucide-edit-2"
-    >
-      Edit Project
-    </UButton>
+  <slot name="trigger"/>
     <!-- todo: 1) add trigget and move trigger button out 2) move for to another component -->
     <template #body>
       <UForm

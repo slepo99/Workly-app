@@ -49,13 +49,23 @@
         </div>
 
         <div
-        v-if="isManagement"
+          v-if="isManagement"
           class="grid w-full grid-cols-2 gap-2 sm:flex sm:w-auto sm:flex-wrap xl:shrink-0"
         >
           <ProjectEdit
             :project="props.project"
             @updated="emits('projectUpdated')"
-          />
+          >
+            <template #trigger>
+              <UButton
+                class="min-w-0 justify-center !bg-transparent !text-primary hover:!bg-primary/10"
+                variant="outline"
+                icon="i-lucide-edit-2"
+              >
+                Edit Project
+              </UButton>
+            </template>
+          </ProjectEdit>
 
           <ProjectCreateTask
             :project-members="props.members"
@@ -141,7 +151,6 @@ import type { ProjectMemberModel } from "~/composables/api/useProjectMembersApi/
 import { useStatuses } from "~/composables/useStatuses";
 import type { TasksModel } from "~/composables/api/useTasksApi/types";
 import { useDetails } from "~/composables/components/project/useDetails";
-import { emit } from "process";
 
 const props = defineProps<{
   project: ProjectModel;
@@ -156,7 +165,7 @@ const emits = defineEmits<{
 
 const refTasks = toRef(props, "tasks");
 
-const { isManagement } = usePermissions()
+const { isManagement } = usePermissions();
 const { getProjectStatusLabel, getProjectStatusColor } = useStatuses();
 const { getComplitedTasks, getTaskCompletionRate } = useDetails(refTasks);
 </script>
