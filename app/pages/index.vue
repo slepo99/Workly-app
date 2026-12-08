@@ -42,7 +42,7 @@
     <DashboardSkeletonsRecentActivityCardSkeleton/> -->
     </div>
    <div ref="tasks" id="tasks" class="my-6">
-  <TasksTasklistTable
+  <TasksTable
     :tasks="dashboardStore.tasksList"
     view-mode
   />

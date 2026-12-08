@@ -4,7 +4,7 @@
       class="border-b border-default px-4 py-3 flex items-center justify-between"
     >
       <span class="text-lg font-semibold">Project members</span>
-      <ProjectAddMembers v-if="isManagement" :project-id="projectId" />
+      <ProjectAddMembersModal v-if="isManagement" :project-id="projectId" />
     </div>
 
     <UTable

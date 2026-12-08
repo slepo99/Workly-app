@@ -16,7 +16,7 @@
           />
 
           <div v-if="isManagement" class="flex items-center gap-4">
-            <ProjectEditTask
+            <TaskEditModal
               :project-members="projectStore.projectMembers"
               :task="taskStore.task"
               @updated="reloadTask"
@@ -29,7 +29,7 @@
                   class="min-w-0 cursor-pointer justify-center"
                 />
               </template>
-            </ProjectEditTask>
+            </TaskEditModal>
 
             <UButton
               label="Delete task"
@@ -70,8 +70,8 @@
       <TaskDetails
         :task="taskStore.task"
         :project="projectStore.project"
-        @navigate-to-project="(id) => navigateTo(`/projects/${id}`)"
-        @navigate-to-user="(id) => navigateTo(`/users/${id}`)"
+        @navigate-to-project="(id: string) => navigateTo(`/projects/${id}`)"
+        @navigate-to-user="(id: string) => navigateTo(`/users/${id}`)"
         class="mt-8"
       />
       <TaskLogs :task-activity="taskStore.getTaskActivity" class="mt-8" />

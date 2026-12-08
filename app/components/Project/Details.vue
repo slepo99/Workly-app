@@ -67,7 +67,7 @@
             </template>
           </ProjectEditModal>
 
-          <ProjectCreateTask
+          <TaskCreateModal
             :project-members="props.members"
             :project="props.project"
             @updated="emits('tasksUpdated')"
@@ -80,7 +80,7 @@
                 class="min-w-0 cursor-pointer justify-center"
               />
             </template>
-          </ProjectCreateTask>
+          </TaskCreateModal>
         </div>
       </div>
     </div>

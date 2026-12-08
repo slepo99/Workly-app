@@ -1,16 +1,17 @@
 <template>
-  <UModal v-model:open="isOpen" title="Create task" @after:leave="resetForm">
+  <UModal v-model:open="isOpen" title="Edit task" @enter="resetForm">
     <slot name="trigger" />
 
     <template #body>
-      <TasksForm
+      <TaskCreateForm
         v-model:task-dates="taskDates"
         :form="form"
         :schema="schema"
         :select-status-items="getTaskStatuses"
         :select-members-items="memberItems"
         :is-saving="isSaving"
-        @create-task="createTask"
+        submit-label="Edit task"
+        @create-task="editTask"
         @close-modal="isOpen = false"
       />
     </template>
@@ -18,35 +19,25 @@
 </template>
 
 <script setup lang="ts">
-//todo: move this component to /Tasks folder
 import { useStatuses } from "~/composables/useStatuses";
-import { useProjectCreateTask } from "~/composables/components/project/useProjectCreateTask";
+import { useProjectEditTask } from "~/composables/components/project/useProjectEditTask";
 import type { ProjectMemberModel } from "~/composables/api/useProjectMembersApi/types";
-import type { ProjectModel } from "~/composables/api/useProjectsApi/types";
+import type { TasksModel } from "~/composables/api/useTasksApi/types";
 
 const props = defineProps<{
   projectMembers: ProjectMemberModel[];
-  project: ProjectModel;
+  task: TasksModel | null;
 }>();
-
 const emits = defineEmits<{
   (e: "updated"): void;
 }>();
-
 const isOpen = defineModel<boolean>("open", { default: false });
 const { getTaskStatuses } = useStatuses();
+const refTask = toRef(props, "task");
 const refProjectMembers = toRef(props, "projectMembers");
-const refProject = toRef(props, "project");
 
-const {
-  memberItems,
-  form,
-  isSaving,
-  resetForm,
-  createTask,
-  taskDates,
-  schema,
-} = useProjectCreateTask(refProjectMembers, refProject, isOpen, {
-  onUpdated: () => emits("updated"),
-});
+const { memberItems, form, isSaving, resetForm, editTask, taskDates, schema } =
+  useProjectEditTask(refProjectMembers, refTask, isOpen, {
+    onUpdated: () => emits("updated"),
+  });
 </script>

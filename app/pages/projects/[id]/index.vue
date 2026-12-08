@@ -17,14 +17,14 @@
         @update-role="onUpdateMemberRole"
         @remove="triggerMemberRemove"
       />
-      <TasksTasklistTable
+      <TasksTable
         :tasks="projectStore.projectTasks"
         class="mt-4"
         @update-status="onUpdateTaskStatus"
         @edit-task="onEditTask"
         @delete="triggerTaskRemove"
       />
-      <ProjectEditTask
+      <TaskEditModal
         v-model:open="isTaskEditModalOpen"
         :project-members="projectStore.projectMembers"
         :task="projectStore.getTaskByTaskId"
