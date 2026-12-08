@@ -10,7 +10,12 @@ interface ProjectEditCallbacks {
   onError?: (error: unknown) => void;
   onClose?: () => void;
 }
-
+export interface EditProjectFormModel {
+  name: string;
+  description: string;
+  status: ProjectStatus;
+  image: File | null;
+}
 export function useProjectEdit(
   project: Ref<ProjectModel>,
   callbacks?: ProjectEditCallbacks,
@@ -20,12 +25,7 @@ export function useProjectEdit(
   const isImageRemoved = ref(false);
   const toast = useToast();
 
-  const form = reactive<{
-    name: string;
-    description: string;
-    status: ProjectStatus;
-    image: File | null;
-  }>({
+  const form = reactive<EditProjectFormModel>({
     name: project.value.name,
     description: project.value.description,
     status: project.value.status as ProjectStatus,

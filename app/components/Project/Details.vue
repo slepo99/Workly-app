@@ -52,7 +52,7 @@
           v-if="isManagement"
           class="grid w-full grid-cols-2 gap-2 sm:flex sm:w-auto sm:flex-wrap xl:shrink-0"
         >
-          <ProjectEdit
+          <ProjectEditModal
             :project="props.project"
             @updated="emits('projectUpdated')"
           >
@@ -65,7 +65,7 @@
                 Edit Project
               </UButton>
             </template>
-          </ProjectEdit>
+          </ProjectEditModal>
 
           <ProjectCreateTask
             :project-members="props.members"
