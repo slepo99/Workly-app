@@ -8,7 +8,7 @@ interface CreateTaskCallbacks {
   onError?: (error: unknown) => void;
   onClose?: () => void;
 }
-export function useProjectCreateTask(
+export function useTaskCreate(
   projectMembers: Ref<ProjectMemberModel[]>,
   project: Ref<ProjectModel>,
   isOpen: Ref<boolean>,

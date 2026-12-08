@@ -1,6 +1,6 @@
 import { useProjectStore } from "~/stores/project";
 
-export function useProjectNewMember(projectId: Ref<string>) {
+export function useProjectAddMembers(projectId: Ref<string>) {
   const projectStore = useProjectStore();
   const toast = useToast();
 

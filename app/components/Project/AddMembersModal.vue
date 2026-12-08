@@ -53,7 +53,7 @@
 </template>
 
 <script setup lang="ts">
-import { useProjectNewMember } from "~/composables/components/project/useProjectNewMember";
+import { useProjectAddMembers } from "~/composables/components/project/useProjectAddMembers";
 import { useProjectStore } from "~/stores/project";
 
 const props = defineProps<{
@@ -71,5 +71,5 @@ const {
   isSaving,
   selectedUsers,
   addMembersToProject,
-} = useProjectNewMember(projectId);
+} = useProjectAddMembers(projectId);
 </script>

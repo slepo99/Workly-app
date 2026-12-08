@@ -10,6 +10,7 @@ interface ProjectEditCallbacks {
   onError?: (error: unknown) => void;
   onClose?: () => void;
 }
+// move interface to separeted file
 export interface EditProjectFormModel {
   name: string;
   description: string;

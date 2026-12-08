@@ -13,7 +13,7 @@ interface ProjectEditTaskCallbacks {
   onClose?: () => void;
 }
 
-export function useProjectEditTask(
+export function useTaskEdit(
   projectMembers: Ref<ProjectMemberModel[]>,
   // project: Ref<ProjectModel>,
   task: Ref<TasksModel | null>,

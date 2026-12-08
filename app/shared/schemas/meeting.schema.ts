@@ -21,3 +21,4 @@ export const meetingFormSchema = z
   });
 
 export type MeetingFormData = z.infer<typeof meetingFormSchema>;
+// todo: move all schemas to /schemas

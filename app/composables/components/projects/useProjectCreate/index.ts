@@ -5,8 +5,9 @@ import { z } from "zod";
 import { useProjectsApi } from "#imports";
 import { useToast } from "#imports";
 import { useProjectsStore } from "~/stores/projects";
+import type { EditProjectFormModel } from "../../project/useProjectEdit";
 
-export function useNewProjectModal(isOpen: Ref<boolean>) {
+export function useProjectCreate(isOpen: Ref<boolean>) {
   const projectsStore = useProjectsStore();
 
   const isSaving = ref(false);
@@ -19,12 +20,7 @@ export function useNewProjectModal(isOpen: Ref<boolean>) {
     form.image = null;
   }
 
-  const form = reactive<{
-    name: string;
-    description: string;
-    status: ProjectStatus;
-    image: File | null;
-  }>({
+  const form = reactive<EditProjectFormModel>({
     name: "",
     description: "",
     status: PROJECT_STATUSES.ACTIVE as ProjectStatus,

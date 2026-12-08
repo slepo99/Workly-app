@@ -20,7 +20,7 @@
 
 <script setup lang="ts">
 import { useStatuses } from "~/composables/useStatuses";
-import { useProjectEditTask } from "~/composables/components/project/useProjectEditTask";
+import { useTaskEdit } from "~/composables/components/task/useTaskEdit";
 import type { ProjectMemberModel } from "~/composables/api/useProjectMembersApi/types";
 import type { TasksModel } from "~/composables/api/useTasksApi/types";
 
@@ -37,7 +37,7 @@ const refTask = toRef(props, "task");
 const refProjectMembers = toRef(props, "projectMembers");
 
 const { memberItems, form, isSaving, resetForm, editTask, taskDates, schema } =
-  useProjectEditTask(refProjectMembers, refTask, isOpen, {
+  useTaskEdit(refProjectMembers, refTask, isOpen, {
     onUpdated: () => emits("updated"),
   });
 </script>

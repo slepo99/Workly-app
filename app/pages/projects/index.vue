@@ -93,8 +93,7 @@
       <span class="text-3xl">No projects found</span>
     </div>
 
-    <ProjectsNewProjectModal
-      v-if="isCreateProjectPopup"
+    <ProjectsCreateModal
       v-model:open="isCreateProjectPopup"
     />
 
