@@ -1,11 +1,10 @@
 import { useTaskStore } from "~/stores/task";
-import { useProjectStore } from "~/stores/project";
 import type { TaskStatus } from "~/constants/taskStatuses";
 import { useToast } from "#imports";
 
 export function useTask(taskId: Ref<string>) {
   const taskStore = useTaskStore();
-  const projectStore = useProjectStore();
+
   const nuxtApp = useNuxtApp();
   const toast = useToast();
 
@@ -15,7 +14,6 @@ export function useTask(taskId: Ref<string>) {
 
   async function updateStatus(status: TaskStatus) {
     const { updateTask } = useTasksApi();
-
     try {
       await updateTask(taskId.value, { status });
     } catch {
@@ -28,13 +26,17 @@ export function useTask(taskId: Ref<string>) {
 
     try {
       await taskStore.loadTaskById(taskId.value);
-      await taskStore.loadTaskLogs(taskId.value);
-      if (taskStore.task) {
-        await projectStore.loadProjectMembers(taskStore.task.projectId);
-      }
+
+      await Promise.all([
+        taskStore.loadTaskLogs(taskId.value),
+        ...(taskStore.task
+          ? [taskStore.loadProjectMembers(taskStore.task.projectId)]
+          : []),
+      ]);
     } catch {
       toast.add({
-        title: "Error updating task status",
+        title: "Task status updated",
+        description: "Failed to refresh task data",
         color: "warning",
       });
     }
@@ -72,11 +74,11 @@ export function useTask(taskId: Ref<string>) {
         // await taskStore.loadTaskLogs(taskId.value)
         if (taskStore.task) {
           await nuxtApp.runWithContext(() =>
-            projectStore.loadProjectById(taskStore.task!.projectId),
+            taskStore.loadProjectById(taskStore.task!.projectId),
           );
 
           await nuxtApp.runWithContext(() =>
-            projectStore.loadProjectMembers(taskStore.task!.projectId),
+            taskStore.loadProjectMembers(taskStore.task!.projectId),
           );
           // await projectStore.loadProjectMembers(taskStore.task.projectId);
         }
@@ -90,7 +92,7 @@ export function useTask(taskId: Ref<string>) {
     await taskStore.loadTaskById(taskId.value);
     await taskStore.loadTaskLogs(taskId.value);
     if (taskStore.task) {
-      await projectStore.loadProjectMembers(taskStore.task!.projectId);
+      await taskStore.loadProjectMembers(taskStore.task!.projectId);
 
       // await projectStore.loadProjectMembers(taskStore.task.projectId);
     }

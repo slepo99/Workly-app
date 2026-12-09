@@ -2,9 +2,9 @@ import type {
   TaskUpdateModel,
   TasksModel,
 } from "~/composables/api/useTasksApi/types";
-import type { ProjectModel } from "~/composables/api/useProjectsApi/types";
+
 import type { ProjectMemberModel } from "~/composables/api/useProjectMembersApi/types";
-import { useProjectStore } from "~/stores/project";
+
 import { z } from "zod";
 
 interface ProjectEditTaskCallbacks {

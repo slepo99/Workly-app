@@ -17,7 +17,7 @@
 
           <div v-if="isManagement" class="flex items-center gap-4">
             <TaskEditModal
-              :project-members="projectStore.projectMembers"
+              :project-members="taskStore.projectMembers"
               :task="taskStore.task"
               @updated="reloadTask"
             >
@@ -69,7 +69,7 @@
       </div>
       <TaskDetails
         :task="taskStore.task"
-        :project="projectStore.project"
+        :project="taskStore.project"
         @navigate-to-project="(id: string) => navigateTo(`/projects/${id}`)"
         @navigate-to-user="(id: string) => navigateTo(`/users/${id}`)"
         class="mt-8"
@@ -86,7 +86,6 @@
 
 <script setup lang="ts">
 import { useTaskStore } from "~/stores/task";
-import { useProjectStore } from "~/stores/project";
 import { useTask } from "~/composables/pages/useTask";
 import { useStatuses } from "~/composables/useStatuses";
 import { usePermissions } from "~/composables/usePermissions";
@@ -94,7 +93,7 @@ import type { BreadcrumbItem } from "@nuxt/ui";
 
 const route = useRoute();
 const taskStore = useTaskStore();
-const projectStore = useProjectStore();
+
 const taskId = computed(() => route.params.id as string);
 
 const { isManagement } = usePermissions();

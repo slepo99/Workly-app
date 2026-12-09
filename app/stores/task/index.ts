@@ -5,11 +5,15 @@ import type {
   TaskCommentModel,
 } from "~/composables/api/useTasksApi/types";
 import { getTaskLogsWithComments } from "./helpers";
+import type { ProjectMemberModel } from "~/composables/api/useProjectMembersApi/types";
+import type { ProjectModel } from "~/composables/api/useProjectsApi/types";
 
 interface TaskStateModel {
   task: TasksModel | null;
   taskLogs: TaskLogModel[];
   taskComments: TaskCommentModel[];
+  projectMembers: ProjectMemberModel[];
+  project: ProjectModel | null;
 }
 
 export const useTaskStore = defineStore("task", {
@@ -18,6 +22,8 @@ export const useTaskStore = defineStore("task", {
       task: null,
       taskLogs: [],
       taskComments: [],
+      projectMembers: [],
+      project: null,
     };
   },
 
@@ -44,6 +50,22 @@ export const useTaskStore = defineStore("task", {
       const { getTaskComments } = useTasksApi();
       const comments = await getTaskComments(taskId);
       this.taskComments = comments;
+    },
+
+    async loadProjectMembers(projectId: string) {
+      const { getProjectMembersById } = useProjectMembersApi();
+
+      const projectMembers = await getProjectMembersById(projectId);
+
+      this.projectMembers = projectMembers;
+    },
+
+    async loadProjectById(id: string) {
+      const { getProjectById } = useProjectsApi();
+
+      const project = await getProjectById(id);
+
+      this.project = project;
     },
   },
 });
