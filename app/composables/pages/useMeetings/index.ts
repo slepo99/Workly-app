@@ -5,7 +5,7 @@ export function useMeetings() {
   const meetingsStore = useMeetingsStore();
   const projectStore = useProjectStore();
   const toast = useToast();
-
+  const { isLoading: isMeetingsLoading, run } = useLatestLoading();
   async function firstLoadMeetings() {
     try {
       await callOnce(
@@ -23,9 +23,10 @@ export function useMeetings() {
       });
     }
   }
+
   async function onLoadMeetings(page: number) {
     try {
-      await meetingsStore.loadMeetings(page);
+      await run(() => meetingsStore.loadMeetings(page));
     } catch (error) {
       toast.add({
         title: "Error",
@@ -38,5 +39,6 @@ export function useMeetings() {
   return {
     firstLoadMeetings,
     onLoadMeetings,
+    isMeetingsLoading
   };
 }

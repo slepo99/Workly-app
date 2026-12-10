@@ -17,7 +17,18 @@
         </template>
       </MeetingsCreateModal>
     </div>
-    <div class="flex flex-col gap-4 mt-8">
+
+    <div v-if="isMeetingsLoading" class="flex flex-col gap-4 mt-8">
+      <MeetingsSkeletonsCardCollapsible
+        v-for="value in MEETINGS_PAGINATION.LIMIT"
+        :key="value"
+      />
+    </div>
+
+    <div
+      v-else-if="meetingsStore.meetings.length"
+      class="flex flex-col gap-4 mt-8"
+    >
       <MeetingsCardCollapsible
         v-for="meeting in meetingsStore.meetings"
         :key="meeting.id"
@@ -25,7 +36,10 @@
         @meeting-updated="onLoadMeetings(meetingsStore.page)"
       />
     </div>
-    <div class="w-full flex items-center justify-center mt-8">
+    <div v-else class="mt-8 flex items-center justify-center">
+      <span class="text-3xl">No upcoming meetings</span>
+    </div>
+    <div v-if="meetingsStore.meetings.length && meetingsStore.total > MEETINGS_PAGINATION.LIMIT " class="w-full flex items-center justify-center mt-8">
       <UPagination
         v-model:page="meetingsStore.page"
         :items-per-page="MEETINGS_PAGINATION.LIMIT"
@@ -42,7 +56,7 @@ import { useMeetingsStore } from "~/stores/meetings";
 import { MEETINGS_PAGINATION } from "~/constants/api";
 
 const meetingsStore = useMeetingsStore();
-const { firstLoadMeetings, onLoadMeetings } = useMeetings();
+const { firstLoadMeetings, onLoadMeetings, isMeetingsLoading } = useMeetings();
 
 await firstLoadMeetings();
 </script>

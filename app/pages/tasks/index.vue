@@ -103,7 +103,7 @@
         class="flex items-center justify-center mt-4"
       >
         <UPagination
-          :page="tasksStore.page"
+          v-model:page="tasksStore.page"
           :items-per-page="GROUPED_TASKS_PAGINATION.LIMIT"
           :total="tasksStore.total"
           @update:page="updateTasksPage"

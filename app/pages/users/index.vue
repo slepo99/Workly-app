@@ -89,7 +89,8 @@
     </UModal>
     <div class="flex items-center justify-center mt-4">
       <UPagination
-        :page="usersStore.page"
+        v-if="usersStore.users.length && usersStore.total > USERS_PAGINATION.LIMIT"
+        v-model:page="usersStore.page"
         :items-per-page="USERS_PAGINATION.LIMIT"
         :total="usersStore.total"
         @update:page="updateUsersPage"
