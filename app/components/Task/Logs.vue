@@ -59,66 +59,36 @@
 </template>
 
 <script setup lang="ts">
-import { nextTick, onMounted, ref } from "vue";
+import { onMounted, onUpdated } from "vue";
 import type { TaskActivityModel } from "~/stores/task/types";
-// :style="{ visibility: isReady ? 'visible' : 'hidden' }"
+
 defineProps<{
   taskActivity: TaskActivityModel[];
 }>();
 
 const activityCard = useTemplateRef("activityCard");
-// const isReady = ref(false);
-
-let animationFrame: number | null = null;
 
 function scrollToBottom() {
   const element = activityCard.value?.$el;
 
   if (!element) return;
 
-  if (animationFrame !== null) {
-    cancelAnimationFrame(animationFrame);
-  }
-
-  const startPosition = element.scrollTop;
-  const distance = element.scrollHeight - element.clientHeight - startPosition;
-
-  if (distance <= 0) return;
-
-  const duration = 600;
-  const startTime = performance.now();
-
-  function animate(currentTime: number) {
-    const elapsed = currentTime - startTime;
-    const progress = Math.min(elapsed / duration, 1);
-    const easedProgress = 1 - Math.pow(1 - progress, 3);
-
-    element.scrollTop = startPosition + distance * easedProgress;
-
-    if (progress < 1) {
-      animationFrame = requestAnimationFrame(animate);
-    } else {
-      animationFrame = null;
-    }
-  }
-
-  animationFrame = requestAnimationFrame(animate);
+  element.scrollTo({
+    top: element.scrollHeight,
+    behavior: "smooth",
+  });
 }
 
-onMounted(async () => {
-  // await nextTick();
-
+onMounted(() => {
   const element = activityCard.value?.$el;
 
   if (element) {
     element.scrollTop = element.scrollHeight;
   }
-
-  // isReady.value = true;
 });
 
 onUpdated(() => {
-  scrollToBottom();
+  scrollToBottom()
 });
 </script>
 
