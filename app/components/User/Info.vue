@@ -3,27 +3,18 @@
     class="flex card-shadow flex flex-row justify-between gap-4 rounded-xl bg-elevated p-3 sm:p-4 lg:gap-6 lg:p-6"
   >
     <div class="flex items-start gap-4">
-      <!-- todo: move to no-image ui component -->
-
-      <img
-        v-if="user.avatar"
-        :src="user.avatar"
-        alt="User avatar"
-        class="h-12 w-12 shrink-0 rounded-full object-cover sm:h-18 sm:w-18"
-      />
-
-      <div
-        v-else
-        class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-dashed border-neutral-300 text-muted dark:border-neutral-600 sm:h-22 sm:w-22"
-      >
-        <UIcon name="i-lucide-user-round" class="h-6 w-6" />
-      </div>
+      <UIAppImage :src="user.avatar" :alt="user.name" />
       <span class="truncate text-base font-bold sm:text-xl">
-        {{ user.name }}</span
-      >
+        {{ user.name }}
+      </span>
     </div>
+
     <div class="flex items-start gap-4">
-      <UserEdit :user="user" @updated="emits('updated')">
+      <UserEdit
+        v-if="isAdmin || authStore.user?.id === user.id"
+        :user="user"
+        @updated="emits('updated')"
+      >
         <template #trigger>
           <UButton
             label="Edit user"
@@ -34,7 +25,7 @@
         </template>
       </UserEdit>
 
-      <UDropdownMenu :items="dropDownMenuItems">
+      <UDropdownMenu v-if="isAdmin" :items="dropDownMenuItems">
         <UButton
           icon="i-lucide-more-horizontal"
           class="rounded-full hover:bg-accented"
@@ -74,7 +65,11 @@
 <script setup lang="ts">
 import type { UserModel } from "~/composables/api/useUsersApi/types";
 import { useUserInfo } from "~/composables/components/user/useUserInfo";
+import { useAuthStore } from "~/stores/auth";
+import type { DropdownMenuItem } from "@nuxt/ui";
 
+const authStore = useAuthStore();
+const { isAdmin } = usePermissions();
 const props = defineProps<{
   user: UserModel;
 }>();
@@ -89,11 +84,23 @@ const userRef = computed(() => props.user);
 const {
   isUserRemoveModalOpen,
   isUserRemoving,
-  dropDownMenuItems,
   onRemoveUser,
 } = useUserInfo(userRef, {
   onUpdated: () => emits("deleted"),
 });
+
+  const dropDownMenuItems = computed<DropdownMenuItem[][]>(() => [
+    [
+      {
+        label: "Delete user",
+        icon: "i-lucide-trash-2",
+        color: "error" as const,
+        onSelect: () => {
+          isUserRemoveModalOpen.value = true;
+        },
+      },
+    ],
+  ]);
 </script>
 
 <style scoped></style>

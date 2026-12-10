@@ -7,6 +7,7 @@ import type {
 import { USERS_PAGINATION } from "~/constants/api";
 
 const usersControllers = new WeakMap<object, AbortController>();
+
 interface UsersStateModel {
   users: UserModel[];
   isLoading: boolean;

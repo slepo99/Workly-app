@@ -37,7 +37,27 @@
       :stats="usersStore.stats"
       class="mt-4"
     />
+
+    <div v-if="isUsersLoading" class="w-full overflow-x-auto mt-4">
+      <table class="w-full min-w-[900px] table-fixed">
+        <tbody>
+          <UsersSkeletonsUserRowSkeleton
+            v-for="n in USERS_PAGINATION.LIMIT"
+            :key="n"
+          />
+        </tbody>
+      </table>
+    </div>
+
+    <div
+      v-else-if="!isUsersLoading && !usersStore.users.length"
+      class="mt-8 flex items-center justify-center"
+    >
+      <span class="text-3xl">No users found</span>
+    </div>
+
     <UsersTable
+      v-else
       :users="usersStore.users"
       class="mt-4"
       @remove="triggerUserRemove"
@@ -96,6 +116,7 @@ const {
   onRemoveUser,
   isUserRemoveModalOpen,
   isUserRemoving,
+  isUsersLoading,
 } = useUsers();
 const usersStore = useUsersStore();
 await onFirstLoadUsers();

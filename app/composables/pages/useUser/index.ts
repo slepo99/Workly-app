@@ -1,54 +1,66 @@
 import { useUserStore } from "~/stores/user";
-import type { BreadcrumbItem } from "@nuxt/ui";
 
 export function useUser(userId: Ref<string>) {
   const userStore = useUserStore();
+  const toast = useToast();
+
+  const { isLoading: isTasksLoading, run } = useLatestLoading();
 
   async function onFirstLoadUser() {
-    await callOnce(
-      `user`,
-      async () => {
-        //todo: implement try catch
-        await Promise.all([
-          userStore.loadUser(userId.value),
-          userStore.loadUserGroupedTasks(userId.value),
-          userStore.loadUserPersonalStats(userId.value),
-        ]);
-      },
-      { mode: "navigation" },
-    );
-  }
-
-  function getBreadcumbs(userId: string): BreadcrumbItem[] {
-    return [
-      {
-        label: "Users",
-        icon: "i-lucide-folder",
-        to: "/users",
-      },
-      {
-        label: userStore.user?.name,
-        icon: "i-lucide-file-text",
-        to: `/users/${userId}`,
-      },
-    ];
+    try {
+      await callOnce(
+        `user-${userId.value}`,
+        async () => {
+          await Promise.all([
+            userStore.loadUser(userId.value),
+            userStore.loadUserGroupedTasks(userId.value),
+            userStore.loadUserPersonalStats(userId.value),
+          ]);
+        },
+        { mode: "navigation" },
+      );
+    } catch {
+      toast.add({
+        title: "Error loading user",
+        description: "Failed to load user data",
+        color: "error",
+      });
+    }
   }
 
   async function updateUserTasks(page: number, userId: string) {
-    await userStore.loadUserGroupedTasks(userId, page);
+    try {
+      await run(() => userStore.loadUserGroupedTasks(userId, page))
+    } catch {
+      toast.add({
+        title: "Error loading user tasks",
+        description: "Failed to load tasks",
+        color: "error",
+      });
+    }
   }
 
   async function updateUser() {
-    await userStore.loadUser(userId.value);
+    try {
+      await userStore.loadUser(userId.value);
+    } catch {
+      toast.add({
+        title: "Error updating user",
+        description: "Failed to refresh user data",
+        color: "error",
+      });
+    }
   }
+
   function navigateToUsers() {
     navigateTo("/users");
   }
+
   return {
     onFirstLoadUser,
-    getBreadcumbs,
     updateUserTasks,
     updateUser,
     navigateToUsers,
+    isTasksLoading
   };
 }

@@ -55,6 +55,7 @@
       <USelect
         v-model="form.role"
         :items="getUserRoles"
+        :disabled="!isAdmin"
         value-key="value"
         label-key="label"
         class="w-full"
@@ -91,6 +92,9 @@ import type {
   UserUpdateFormModel,
 } from "~/composables/api/useUsersApi/types";
 import { ROLES } from "~/constants/roles";
+
+const { isAdmin } = usePermissions();
+
 withDefaults(
   defineProps<{
     form: UserUpdateFormModel;
@@ -103,6 +107,7 @@ withDefaults(
     isImageRemoved: false,
   },
 );
+
 const emit = defineEmits<{
   editUser: [];
   closeModal: [];

@@ -10,50 +10,81 @@ export function useUsers() {
   const isUserRemoveModalOpen = ref(false);
   const isUserRemoving = ref(false);
 
-  async function onFirstLoadUsers() {
-    await callOnce(
-      `users`,
-      async () => {
-        // await usersStore.loadAllUsers();
-        await Promise.all([
-          usersStore.loadAllUsers(),
-          usersStore.loadUsersStats(),
-        ]);
-      },
-      { mode: "navigation" },
-    );
-  }
-  async function updateUsersPage(page: number) {
+  const { isLoading: isUsersLoading, run } = useLatestLoading();
+
+  async function load(page?: number) {
     try {
-      await usersStore.loadAllUsers(page);
-    } catch (e: any) {
+      await run(() => usersStore.loadAllUsers(page));
+    } catch {
       toast.add({
-        title: "Failed to load users",
-        description: e.statusMessage,
+        title: "Error loading users",
+        description: "Failed to load users data",
         color: "error",
       });
     }
   }
-  const searchUsers = useDebouncedFn(() => usersStore.loadAllUsers());
 
-  async function clearSearchInput() {
+  // todo: synchronize the initial loading order across all components
+  async function onFirstLoadUsers() {
+    try {
+      await callOnce(
+        "users",
+        async () => {
+          await Promise.all([
+            usersStore.loadAllUsers(),
+            usersStore.loadUsersStats(),
+          ]);
+        },
+        { mode: "navigation" },
+      );
+    } catch {
+      toast.add({
+        title: "Error loading users",
+        description: "Failed to load users data",
+        color: "error",
+      });
+    }
+  }
+
+  function updateUsersPage(page: number) {
+    return load(page);
+  }
+
+  const searchUsers = useDebouncedFn(() => load());
+
+  function clearSearchInput() {
     usersStore.resetSearch();
-    await usersStore.loadAllUsers();
+    return load();
   }
 
   async function onRemoveUser() {
     const { deleteUser } = useUsersApi();
+
     isUserRemoving.value = true;
+
     try {
-      await deleteUser(selectedUserId.value);
-      await usersStore.loadAllUsers();
-      await usersStore.loadUsersStats();
-    } catch (e: any) {
-      toast.add({
-        title: "Failed to delete user",
-        description: e.statusMessage,
-        color: "error",
-      });
+      try {
+        await deleteUser(selectedUserId.value);
+      } catch (e: any) {
+        toast.add({
+          title: "Failed to delete user",
+          description: e.statusMessage,
+          color: "error",
+        });
+        return;
+      }
+
+      await load();
+
+      try {
+        await usersStore.loadUsersStats();
+      } catch {
+        toast.add({
+          title: "User deleted",
+          description: "Failed to refresh users statistics",
+          color: "warning",
+        });
+      }
     } finally {
       isUserRemoving.value = false;
       isUserRemoveModalOpen.value = false;
@@ -73,5 +104,6 @@ export function useUsers() {
     triggerUserRemove,
     isUserRemoveModalOpen,
     isUserRemoving,
+    isUsersLoading
   };
 }

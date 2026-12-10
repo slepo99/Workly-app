@@ -6,6 +6,8 @@ import type {
 import { USER_GROUPED_TASKS_PAGINATION } from "~/constants/api";
 import type { GroupedTasksProjectModel } from "~/composables/api/useTasksApi/types";
 
+const groupedTasksControllers = new WeakMap<object, AbortController>();
+
 interface UserStateModel {
   user: UserModel | null;
   groupedTasks: GroupedTasksProjectModel[];
@@ -29,6 +31,17 @@ export const useUserStore = defineStore("user", {
   getters: {},
 
   actions: {
+    cancelGroupedTasksLoad() {
+      const controller = groupedTasksControllers.get(this.$state);
+
+      if (!controller) {
+        return;
+      }
+
+      controller.abort();
+      groupedTasksControllers.delete(this.$state);
+    },
+
     async loadUser(userId: string) {
       const { getUserById } = useUsersApi();
       const user = await getUserById(userId);
@@ -40,15 +53,39 @@ export const useUserStore = defineStore("user", {
       page = USER_GROUPED_TASKS_PAGINATION.PAGE,
     ) {
       const { getGroupedTasksByUserId } = useTasksApi();
-      const response = await getGroupedTasksByUserId({
-        userId,
-        page,
-        limit: USER_GROUPED_TASKS_PAGINATION.LIMIT,
-      });
-      this.groupedTasks = response.projects;
-      this.page = response.page;
-      this.total = response.total;
-      this.totalPages = response.totalPages;
+
+      this.cancelGroupedTasksLoad();
+      const controller = new AbortController();
+
+      groupedTasksControllers.set(this.$state, controller);
+
+      try {
+        const response = await getGroupedTasksByUserId({
+          userId,
+          page,
+          limit: USER_GROUPED_TASKS_PAGINATION.LIMIT,
+          signal: controller.signal
+        });
+        if (
+          controller.signal.aborted ||
+          groupedTasksControllers.get(this.$state) !== controller
+        ) {
+          return;
+        }
+        this.groupedTasks = response.projects;
+        this.page = response.page;
+        this.total = response.total;
+        this.totalPages = response.totalPages;
+      } catch (error) {
+        if (controller.signal.aborted) {
+          return;
+        }
+        throw error;
+      } finally {
+        if (groupedTasksControllers.get(this.$state) === controller) {
+          groupedTasksControllers.delete(this.$state);
+        }
+      }
     },
 
     async loadUserPersonalStats(userId: string) {

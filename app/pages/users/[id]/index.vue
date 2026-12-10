@@ -1,9 +1,9 @@
 <template>
   <UPage>
-    <UBreadcrumb :items="getBreadcumbs(userId)" />
+    <UBreadcrumb :items="getBreadcumbs" />
     <div class="flex flex-col gap-4 mt-4">
       <h1 class="text-2xl font-semibold">User profile</h1>
-      <div v-if="userStore.user" class="flex flex-col gap-4">
+      <div v-if="userStore.user" class="flex flex-col gap-6">
         <UserInfo
           :user="userStore.user"
           @updated="updateUser"
@@ -11,27 +11,39 @@
         />
         <UserDetails :user="userStore.user" />
         <UserStats v-if="userStore.userStats" :stats="userStore.userStats" />
-        <div
-          v-if="userStore.groupedTasks.length"
-          class="mt-6 flex flex-col gap-4"
-        >
-          <span class="text-xl font-semibold">User tasks</span>
-          <TasksProjectGroup
-            v-for="tasks in userStore.groupedTasks"
-            :key="tasks.id"
-            :grouped-tasks="tasks"
-          />
-          <div class="flex items-center justify-center mt-4">
-            <UPagination
-              :page="userStore.page"
-              :items-per-page="USER_GROUPED_TASKS_PAGINATION.LIMIT"
-              :total="userStore.total"
-              @update:page="(page) => updateUserTasks(page, userId)"
+        <div>
+          <span
+            v-if="userStore.groupedTasks.length"
+            class="text-xl font-semibold"
+            >User tasks</span
+          >
+          <div v-if="isTasksLoading" class="flex flex-col gap-4 mt-4">
+            <TasksSkeletonsProjectGroup
+              v-for="value in USER_GROUPED_TASKS_PAGINATION.LIMIT"
+              :key="value"
             />
           </div>
+          <div
+            v-else-if="userStore.groupedTasks.length"
+            class="flex flex-col gap-4 mt-4"
+          >
+            <TasksProjectGroup
+              v-for="tasks in userStore.groupedTasks"
+              :key="tasks.id"
+              :grouped-tasks="tasks"
+            />
+          </div>
+          <div v-else class="w-full flex justify-center">
+            <span class="text-xl font-semibold">No user tasks</span>
+          </div>
         </div>
-        <div v-else class="w-full flex justify-center">
-          <span class="text-xl font-semibold">No user tasks</span>
+        <div class="flex items-center justify-center mt-4">
+          <UPagination
+            :page="userStore.page"
+            :items-per-page="USER_GROUPED_TASKS_PAGINATION.LIMIT"
+            :total="userStore.total"
+            @update:page="(page) => updateUserTasks(page, userId)"
+          />
         </div>
       </div>
     </div>
@@ -42,17 +54,33 @@
 import { useUser } from "~/composables/pages/useUser";
 import { useUserStore } from "~/stores/user";
 import { USER_GROUPED_TASKS_PAGINATION } from "~/constants/api";
+import type { BreadcrumbItem } from "@nuxt/ui";
+
 const route = useRoute();
 const userStore = useUserStore();
 const userId = computed(() => route.params.id as string);
 const {
   onFirstLoadUser,
-  getBreadcumbs,
   updateUserTasks,
   updateUser,
   navigateToUsers,
+  isTasksLoading,
 } = useUser(userId);
 
+const getBreadcumbs = computed((): BreadcrumbItem[] => {
+  return [
+    {
+      label: "Users",
+      icon: "i-lucide-folder",
+      to: "/users",
+    },
+    {
+      label: userStore.user?.name,
+      icon: "i-lucide-file-text",
+      to: `/users/${userId.value}`,
+    },
+  ];
+});
 await onFirstLoadUser();
 </script>
 

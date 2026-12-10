@@ -73,6 +73,7 @@ export interface GetGroupedTasksByUserParams {
   userId: string;
   page?: number;
   limit?: number;
+  signal?: AbortSignal;
 }
 
 // app/composables/api/useTasksApi/types.ts

@@ -57,7 +57,7 @@ export function useTasksApi() {
     statuses = [],
     sort = "updatedAt",
     order = "desc",
-    signal
+    signal,
   }: GetGroupedTasksParams = {}) => {
     return $api<GroupedTasksResponseModel>(API.GET_GROUPED_TASKS, {
       signal,
@@ -76,8 +76,10 @@ export function useTasksApi() {
     userId,
     page = GROUPED_TASKS_PAGINATION.PAGE,
     limit = GROUPED_TASKS_PAGINATION.LIMIT,
+    signal,
   }: GetGroupedTasksByUserParams) => {
     return $api<GroupedTasksResponseModel>(`/users/${userId}/grouped-tasks`, {
+      signal,
       query: {
         page,
         limit,

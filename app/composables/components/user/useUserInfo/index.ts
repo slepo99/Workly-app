@@ -1,6 +1,6 @@
 import type { UserModel } from "~/composables/api/useUsersApi/types";
 import { useToast } from "#imports";
-import type { DropdownMenuItem } from "@nuxt/ui";
+
 
 interface UserInfoCallbacks {
   onUpdated?: () => void;
@@ -33,22 +33,10 @@ export function useUserInfo(
     }
   }
 
-  const dropDownMenuItems = computed<DropdownMenuItem[][]>(() => [
-    [
-      {
-        label: "Delete user",
-        icon: "i-lucide-trash-2",
-        color: "error" as const,
-        onSelect: () => {
-          isUserRemoveModalOpen.value = true;
-        },
-      },
-    ],
-  ]);
+
   return {
     isUserRemoveModalOpen,
     isUserRemoving,
-    dropDownMenuItems,
     onRemoveUser,
   };
 }
