@@ -11,8 +11,8 @@
               base: `rounded-full ${getTaskStatusColors(taskStore.task.status) ?? ''} outline-none ring-0`,
             }"
             :items="getTaskStatuses"
-            :modelValue="taskStore.task.status"
-            :onUpdate:modelValue="updateStatus"
+            :model-value="taskStore.task.status"
+            @update:model-value="updateStatus"
           />
 
           <div v-if="isManagement" class="flex items-center gap-4">

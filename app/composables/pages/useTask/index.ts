@@ -26,13 +26,6 @@ export function useTask(taskId: Ref<string>) {
 
     try {
       await taskStore.loadTaskById(taskId.value);
-      await taskStore.loadTaskLogs(taskId.value)
-      // await Promise.all([
-      //   taskStore.loadTaskLogs(taskId.value),
-      //   ...(taskStore.task
-      //     ? [taskStore.loadProjectMembers(taskStore.task.projectId)]
-      //     : []),
-      // ]);
     } catch {
       toast.add({
         title: "Task status updated",
@@ -59,43 +52,44 @@ export function useTask(taskId: Ref<string>) {
   }
 
   async function onFirstLoadTask() {
-    await callOnce(
-      `task-${taskId.value}`,
-      async () => {
-        //todo: implement try catch
-        await Promise.all([
-          taskStore.loadTaskById(taskId.value),
-          taskStore.loadTaskComments(taskId.value),
-          taskStore.loadTaskLogs(taskId.value),
-        ]);
+    try {
+      await callOnce(
+        `task-${taskId.value}`,
+        async () => {
+          await Promise.all([
+            taskStore.loadTaskById(taskId.value),
+            taskStore.loadTaskComments(taskId.value),
+            taskStore.loadTaskLogs(taskId.value),
+          ]);
 
-        // await taskStore.loadTaskById(taskId.value);
-        // await taskStore.loadTaskComments(taskId.value)
-        // await taskStore.loadTaskLogs(taskId.value)
-        if (taskStore.task) {
-          await nuxtApp.runWithContext(() =>
-            taskStore.loadProjectById(taskStore.task!.projectId),
-          );
-
-          // await nuxtApp.runWithContext(() =>
-          //   taskStore.loadProjectMembers(taskStore.task!.projectId),
-          // );
-          // await projectStore.loadProjectMembers(taskStore.task.projectId);
-        }
-      },
-      { mode: "navigation" },
-    );
+          if (taskStore.task) {
+            await nuxtApp.runWithContext(() =>
+              taskStore.loadProjectById(taskStore.task!.projectId),
+            );
+          }
+        },
+        { mode: "navigation" },
+      );
+    } catch {
+      toast.add({
+        title: "Error loading task",
+        description: "Failed to load task data",
+        color: "error",
+      });
+    }
   }
 
   async function reloadTask() {
-    //todo: implement try catch
-    await taskStore.loadTaskById(taskId.value);
-    await taskStore.loadTaskLogs(taskId.value);
-    // if (taskStore.task) {
-    //   await taskStore.loadProjectMembers(taskStore.task!.projectId);
-
-    //   // await projectStore.loadProjectMembers(taskStore.task.projectId);
-    // }
+    try {
+      await taskStore.loadTaskById(taskId.value);
+      await taskStore.loadTaskLogs(taskId.value);
+    } catch {
+      toast.add({
+        title: "Error refreshing task",
+        description: "Failed to reload task data",
+        color: "warning",
+      });
+    }
   }
 
   async function sendComment(comment: string) {
