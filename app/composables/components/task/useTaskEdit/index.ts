@@ -9,20 +9,17 @@ import { z } from "zod";
 
 interface ProjectEditTaskCallbacks {
   onUpdated?: () => void;
-  onError?: (error: unknown) => void;
-  onClose?: () => void;
 }
 
 export function useTaskEdit(
   projectMembers: Ref<ProjectMemberModel[]>,
-  // project: Ref<ProjectModel>,
   task: Ref<TasksModel | null>,
   isOpen: Ref<boolean>,
   callbacks?: ProjectEditTaskCallbacks,
 ) {
   const toast = useToast();
   const isSaving = ref(false);
-const taskStore = useTaskStore();
+  const taskStore = useTaskStore();
 
   const form = reactive<TaskUpdateModel>({
     title: "",
@@ -69,38 +66,92 @@ const taskStore = useTaskStore();
     },
   });
 
- async function resetForm() {
+  async function loadProjectMembers(projectId: string) {
+    try {
+      await taskStore.loadProjectMembers(projectId);
+    } catch {
+      toast.add({
+        title: "Error loading project members",
+        description: "Failed to load project members",
+        color: "error",
+      });
+    }
+  }
+
+  function fillForm(selectedTask: TasksModel) {
+    form.title = selectedTask.title ?? "";
+    form.description = selectedTask.description ?? "";
+    form.status = selectedTask.status ?? "in_progress";
+
+    form.assigneeIds = selectedTask.assignees
+      .filter((as) =>
+        projectMembers.value.some((member) => member.user.id === as.id),
+      )
+      .map((as) => as.id);
+
+    form.endDate = selectedTask.endDate ?? "";
+    form.startDate = selectedTask.startDate ?? "";
+  }
+
+  async function resetForm() {
     const selectedTask = task.value;
     if (!selectedTask) return;
 
-    await taskStore.loadProjectMembers(selectedTask.projectId);
-    
-    form.title = selectedTask?.title ?? "";
-    form.description = selectedTask?.description ?? "";
-    form.status = selectedTask?.status ?? "in_progress";
-    //todo: remove asignees filter logic to server side
-    form.assigneeIds =
-      selectedTask?.assignees
-        .filter((as) =>
-          projectMembers.value.some((member) => member.user.id === as.id),
-        )
-        .map((as) => as.id) ?? [];
-    form.endDate = selectedTask?.endDate ?? "";
-    form.startDate = selectedTask?.startDate ?? "";
+    await loadProjectMembers(selectedTask.projectId);
+
+    fillForm(selectedTask);
   }
 
-  async function editTask() {
+   async function editTask() {
+    const { updateTask } = useTasksApi();
     const selectedTask = task.value;
 
     if (!selectedTask || isSaving.value) return;
 
-    const { updateTask } = useTasksApi();
+    const payload: Partial<TaskUpdateModel> = {};
+
+    if (form.title !== selectedTask.title) {
+      payload.title = form.title;
+    }
+
+    if (form.description !== (selectedTask.description ?? "")) {
+      payload.description = form.description;
+    }
+
+    if (form.status !== selectedTask.status) {
+      payload.status = form.status;
+    }
+
+    const currentAssigneeIds = selectedTask.assignees
+      .map((assignee) => assignee.id)
+      .sort();
+
+    const nextAssigneeIds = [...(form.assigneeIds ?? [])].sort();
+
+    if (
+      currentAssigneeIds.length !== nextAssigneeIds.length ||
+      currentAssigneeIds.some((id, index) => id !== nextAssigneeIds[index])
+    ) {
+      payload.assigneeIds = form.assigneeIds;
+    }
+
+    if (form.startDate !== (selectedTask.startDate ?? "")) {
+      payload.startDate = form.startDate;
+    }
+
+    if (form.endDate !== (selectedTask.endDate ?? "")) {
+      payload.endDate = form.endDate;
+    }
+
+    if (Object.keys(payload).length === 0) {
+      isOpen.value = false;
+      return;
+    }
 
     isSaving.value = true;
 
     try {
-      // todo: do not send not changed fields
-      await updateTask(selectedTask.id, { ...form });
+      await updateTask(selectedTask.id, payload);
     } catch (error) {
       toast.add({
         title: "Error updating task",
@@ -109,7 +160,6 @@ const taskStore = useTaskStore();
       });
 
       console.error("Error updating task:", error);
-
       return;
     } finally {
       isSaving.value = false;
@@ -122,6 +172,7 @@ const taskStore = useTaskStore();
       description: "Task has been updated successfully",
       color: "success",
     });
+
     callbacks?.onUpdated?.();
   }
 
