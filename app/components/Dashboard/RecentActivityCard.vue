@@ -1,9 +1,9 @@
 <template>
   <UCard
-    class="card-shadow"
+    class="card-shadow flex flex-col"
     :ui="{
       header: 'lg:p-4 flex items-center justify-between',
-      body: 'lg:p-4',
+      body: 'lg:p-4 flex-1',
     }"
   >
     <template #header>
@@ -22,7 +22,7 @@
       />
     </template>
     <template #default>
-      <div v-if="tasks.length" class="flex flex-row gap-4 max-sm:flex-col">
+      <div v-if="tasks.length" class="flex flex-row gap-4 max-sm:flex-col h-full">
         <DashboardTaskCard
           v-for="task in tasks"
           :key="task.id"
