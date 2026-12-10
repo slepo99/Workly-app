@@ -8,7 +8,7 @@
         :form="form"
         :schema="schema"
         :select-status-items="getTaskStatuses"
-        :select-members-items="memberItems"
+        :select-members-items="taskStore.getMembersForSelect"
         :is-saving="isSaving"
         submit-label="Edit task"
         @create-task="editTask"
@@ -23,9 +23,11 @@ import { useStatuses } from "~/composables/useStatuses";
 import { useTaskEdit } from "~/composables/components/task/useTaskEdit";
 import type { ProjectMemberModel } from "~/composables/api/useProjectMembersApi/types";
 import type { TasksModel } from "~/composables/api/useTasksApi/types";
+import { useTaskStore } from "~/stores/task";
 
+const taskStore = useTaskStore()
 const props = defineProps<{
-  projectMembers: ProjectMemberModel[];
+
   task: TasksModel | null;
 }>();
 const emits = defineEmits<{
@@ -34,10 +36,10 @@ const emits = defineEmits<{
 const isOpen = defineModel<boolean>("open", { default: false });
 const { getTaskStatuses } = useStatuses();
 const refTask = toRef(props, "task");
-const refProjectMembers = toRef(props, "projectMembers");
 
-const { memberItems, form, isSaving, resetForm, editTask, taskDates, schema } =
-  useTaskEdit(refProjectMembers, refTask, isOpen, {
+
+const { form, isSaving, resetForm, editTask, taskDates, schema } =
+  useTaskEdit( refTask, isOpen, {
     onUpdated: () => emits("updated"),
   });
 </script>

@@ -26,7 +26,6 @@
       />
       <TaskEditModal
         v-model:open="isTaskEditModalOpen"
-        :project-members="projectStore.projectMembers"
         :task="projectStore.getTaskByTaskId"
         @updated="reloadProjectTasks()"
       />

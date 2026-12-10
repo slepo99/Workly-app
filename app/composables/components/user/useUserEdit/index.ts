@@ -77,6 +77,7 @@ export function useUserEdit(
   const isRoleEdited = computed(() => {
     return form.role !== user.value.role;
   });
+
   async function saveUser() {
     if (isSaving.value) return;
 
@@ -146,26 +147,6 @@ export function useUserEdit(
       isSaving.value = false;
     }
   }
-  //todo refactor component, do not let useUserEdit affect on store,
-  // interface UserEditCallbacks {
-  //   onUpdated?: () => void;
-  //   onError?: (error: unknown) => void;
-  //   onClose?: () => void;
-  // }
-
-  // export function useUserEdit(
-  //   user: Ref<UserModel>,
-  //   callbacks?: UserEditCallbacks,
-  // ) {
-
-  //       callbacks?.onUpdated?.();
-  // const {
-  //   // ...
-  // } = useUserEdit(toRef(props, "user"), {
-  //   onUpdated: () => emit("updated"),
-  //   onError: (error) => emit("error", error),
-  //   onClose: () => emit("close"),
-  // });
   return {
     isOpen,
     resetForm,

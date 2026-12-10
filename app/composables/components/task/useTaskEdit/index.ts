@@ -12,7 +12,6 @@ interface ProjectEditTaskCallbacks {
 }
 
 export function useTaskEdit(
-  projectMembers: Ref<ProjectMemberModel[]>,
   task: Ref<TasksModel | null>,
   isOpen: Ref<boolean>,
   callbacks?: ProjectEditTaskCallbacks,
@@ -39,18 +38,18 @@ export function useTaskEdit(
     endDate: z.string().optional(),
   });
 
-  const memberItems = computed(() =>
-    projectMembers.value.map((member) => ({
-      label: member.user.name,
-      value: member.user.id,
-      avatar: member.user.avatar
-        ? {
-            src: member.user.avatar,
-            alt: member.user.name,
-          }
-        : undefined,
-    })),
-  );
+  // const memberItems = computed(() =>
+  //   projectMembers.value.map((member) => ({
+  //     label: member.user.name,
+  //     value: member.user.id,
+  //     avatar: member.user.avatar
+  //       ? {
+  //           src: member.user.avatar,
+  //           alt: member.user.name,
+  //         }
+  //       : undefined,
+  //   })),
+  // );
 
   const taskDates = computed({
     get() {
@@ -85,7 +84,7 @@ export function useTaskEdit(
 
     form.assigneeIds = selectedTask.assignees
       .filter((as) =>
-        projectMembers.value.some((member) => member.user.id === as.id),
+        taskStore.projectMembers.some((member) => member.user.id === as.id),
       )
       .map((as) => as.id);
 
@@ -180,7 +179,6 @@ export function useTaskEdit(
     isSaving,
     form,
     schema,
-    memberItems,
     resetForm,
     taskDates,
     editTask,

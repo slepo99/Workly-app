@@ -7,6 +7,7 @@ import type {
 import { getTaskLogsWithComments } from "./helpers";
 import type { ProjectMemberModel } from "~/composables/api/useProjectMembersApi/types";
 import type { ProjectModel } from "~/composables/api/useProjectsApi/types";
+import { getFormattedMembersForSelect } from "../project/helpers";
 
 interface TaskStateModel {
   task: TasksModel | null;
@@ -30,6 +31,9 @@ export const useTaskStore = defineStore("task", {
   getters: {
     getTaskActivity(state) {
       return getTaskLogsWithComments(state.taskLogs, state.taskComments);
+    },
+    getMembersForSelect(state) {
+      return getFormattedMembersForSelect(state.projectMembers);
     },
   },
 
