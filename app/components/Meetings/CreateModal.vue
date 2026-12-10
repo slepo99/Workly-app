@@ -42,7 +42,6 @@ const isOpen = defineModel<boolean>("open", { default: false });
 const {
   form,
   meetingDates,
-  // memberItems,
   isSaving,
   onEnterForm,
   loadMeetingMembers,

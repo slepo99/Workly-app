@@ -142,22 +142,16 @@
               class="group flex w-fit cursor-pointer items-center gap-2 rounded-lg p-1.5 -ml-1.5 transition-colors duration-300 hover:bg-elevated"
               @click="navigateTo(`/projects/${meeting.projectId}`)"
             >
-              <!--todo: move to component -->
-              <div class="overflow-hidden rounded-xl">
-                <img
-                  v-if="meeting.projectImage"
-                  :src="meeting.projectImage"
-                  alt="Workly"
-                  class="shrink-0 rounded-xl object-cover transition-transform duration-200 group-hover:scale-105 h-9 w-9"
-                />
-                <div
-                  v-else
-                  class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-dashed border-neutral-300 text-muted transition-colors duration-200 group-hover:border-primary dark:border-neutral-600"
-                >
-                  <UIcon name="i-lucide-image" />
-                </div>
-              </div>
-
+              <UIAppImage
+                :src="meeting.projectImage"
+                alt="Workly"
+                image-size="h-9 w-9"
+                placeholder-size="h-9 w-9"
+                icon-size="h-5 w-5"
+                shape="rounded"
+                fallback-icon="i-lucide-image"
+                class="transition-transform duration-200 group-hover:scale-105 group-hover:border-primary"
+              />
               <span
                 class="text-sm font-semibold transition-colors duration-200 group-hover:text-primary"
               >

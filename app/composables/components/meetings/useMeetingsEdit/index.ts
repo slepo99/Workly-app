@@ -3,7 +3,7 @@ import type {
   MeetingUpdateModel,
 } from "~/composables/api/useMeetingsApi/types";
 import { MEETING_STATUSES } from "~/constants/meetingStatuses";
-import { useProjectStore } from "~/stores/project";
+import { useMeetingsStore } from "~/stores/meetings";
 
 interface MeetingEditCallbacks {
   onUpdated?: () => void;
@@ -16,7 +16,7 @@ export function useMeetingsEdit(
   isOpen: Ref<boolean>,
   callbacks?: MeetingEditCallbacks,
 ) {
-  const projectStore = useProjectStore();
+  const meetingsStore = useMeetingsStore()
   const toast = useToast();
   const isSaving = ref(false);
 
@@ -49,7 +49,7 @@ export function useMeetingsEdit(
 
   async function loadMeetingMembers() {
     try {
-      await projectStore.loadProjectMembers(meeting.value.projectId);
+      await meetingsStore.loadProjectMembers(meeting.value.projectId);
     } catch {
       toast.add({
         title: "Error",
@@ -73,7 +73,7 @@ export function useMeetingsEdit(
     form.status = meeting.value.status ?? MEETING_STATUSES.SCHEDULED;
     form.assigneeIds = (meeting.value.assignees ?? [])
       .filter((as) =>
-        projectStore.projectMembers.some((member) => member.user.id === as.id),
+        meetingsStore.projectMembers.some((member) => member.user.id === as.id),
       )
       .map((as) => as.id);
     form.projectId = meeting.value.projectId ?? "";

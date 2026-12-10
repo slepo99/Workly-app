@@ -4,7 +4,6 @@ import type {
   MeetingUpdateModel,
 } from "~/composables/api/useMeetingsApi/types";
 import { MEETING_STATUSES } from "~/constants/meetingStatuses";
-import { useProjectStore } from "~/stores/project";
 import { useMeetingsStore } from "~/stores/meetings";
 
 interface MeetingCreateCallbacks {
@@ -47,7 +46,6 @@ export function useMeetingsCreate(
   });
 
   async function onEnterForm() {
-    // await loadMeetingMembers();
     resetForm();
   }
 
@@ -62,23 +60,11 @@ export function useMeetingsCreate(
     form.projectId = "";
   }
 
-  // const memberItems = computed(() =>
-  //   meetingsStore.projectMembers.map((member) => ({
-  //     label: member.user.name,
-  //     value: member.user.id,
-  //     avatar: member.user.avatar
-  //       ? {
-  //           src: member.user.avatar,
-  //           alt: member.user.name, //todo: move to meetings store
-  //         }
-  //       : undefined,
-  //   })),
-  // );
 
   async function loadMeetingMembers(projectId: string) {
     form.assigneeIds = [];
     try {
-      await meetingsStore.loadProjectMembers(projectId); //todo: move to meetings store
+      await meetingsStore.loadProjectMembers(projectId);
     } catch {
       toast.add({
         title: "Error",
