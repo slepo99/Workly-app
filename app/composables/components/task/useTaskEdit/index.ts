@@ -2,7 +2,7 @@ import type {
   TaskUpdateModel,
   TasksModel,
 } from "~/composables/api/useTasksApi/types";
-
+import { useTaskStore } from "~/stores/task";
 import type { ProjectMemberModel } from "~/composables/api/useProjectMembersApi/types";
 
 import { z } from "zod";
@@ -22,6 +22,7 @@ export function useTaskEdit(
 ) {
   const toast = useToast();
   const isSaving = ref(false);
+const taskStore = useTaskStore();
 
   const form = reactive<TaskUpdateModel>({
     title: "",
@@ -68,9 +69,12 @@ export function useTaskEdit(
     },
   });
 
-  function resetForm() {
+ async function resetForm() {
     const selectedTask = task.value;
+    if (!selectedTask) return;
 
+    await taskStore.loadProjectMembers(selectedTask.projectId);
+    
     form.title = selectedTask?.title ?? "";
     form.description = selectedTask?.description ?? "";
     form.status = selectedTask?.status ?? "in_progress";

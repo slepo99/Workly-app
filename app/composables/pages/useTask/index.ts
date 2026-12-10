@@ -26,13 +26,13 @@ export function useTask(taskId: Ref<string>) {
 
     try {
       await taskStore.loadTaskById(taskId.value);
-
-      await Promise.all([
-        taskStore.loadTaskLogs(taskId.value),
-        ...(taskStore.task
-          ? [taskStore.loadProjectMembers(taskStore.task.projectId)]
-          : []),
-      ]);
+      await taskStore.loadTaskLogs(taskId.value)
+      // await Promise.all([
+      //   taskStore.loadTaskLogs(taskId.value),
+      //   ...(taskStore.task
+      //     ? [taskStore.loadProjectMembers(taskStore.task.projectId)]
+      //     : []),
+      // ]);
     } catch {
       toast.add({
         title: "Task status updated",
@@ -77,9 +77,9 @@ export function useTask(taskId: Ref<string>) {
             taskStore.loadProjectById(taskStore.task!.projectId),
           );
 
-          await nuxtApp.runWithContext(() =>
-            taskStore.loadProjectMembers(taskStore.task!.projectId),
-          );
+          // await nuxtApp.runWithContext(() =>
+          //   taskStore.loadProjectMembers(taskStore.task!.projectId),
+          // );
           // await projectStore.loadProjectMembers(taskStore.task.projectId);
         }
       },
@@ -91,11 +91,11 @@ export function useTask(taskId: Ref<string>) {
     //todo: implement try catch
     await taskStore.loadTaskById(taskId.value);
     await taskStore.loadTaskLogs(taskId.value);
-    if (taskStore.task) {
-      await taskStore.loadProjectMembers(taskStore.task!.projectId);
+    // if (taskStore.task) {
+    //   await taskStore.loadProjectMembers(taskStore.task!.projectId);
 
-      // await projectStore.loadProjectMembers(taskStore.task.projectId);
-    }
+    //   // await projectStore.loadProjectMembers(taskStore.task.projectId);
+    // }
   }
 
   async function sendComment(comment: string) {
