@@ -13,7 +13,7 @@
         :form="form"
         :schema="meetingFormSchema"
         :select-status-items="getMeetingStatuses"
-        :select-members-items="memberItems"
+        :select-members-items="meetingsStore.getMembersForSelect"
         :is-saving="isSaving"
         @editMeeting="editMeeting"
         @close-modal="isOpen = false"
@@ -27,7 +27,9 @@ import type { MeetingModel } from "~/composables/api/useMeetingsApi/types";
 import { meetingFormSchema } from "~/shared/schemas/meeting.schema";
 import { useMeetingsEdit } from "~/composables/components/meetings/useMeetingsEdit";
 import { useStatuses } from "~/composables/useStatuses";
+import { useMeetingsStore } from "~/stores/meetings";
 
+const meetingsStore = useMeetingsStore()
 const { getMeetingStatuses } = useStatuses();
 
 const props = defineProps<{
@@ -40,7 +42,7 @@ const refMeeting = toRef(props, "meeting");
 
 const isOpen = defineModel<boolean>("open", { default: false });
 
-const { form, meetingDates, isSaving, memberItems, onEnterForm, editMeeting } =
+const { form, meetingDates, isSaving, onEnterForm, editMeeting } =
   useMeetingsEdit(refMeeting, isOpen, {
     onUpdated: () => emit("updated"),
   });

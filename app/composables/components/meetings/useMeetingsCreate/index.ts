@@ -18,7 +18,6 @@ export function useMeetingsCreate(
   callbacks?: MeetingCreateCallbacks,
 ) {
   const meetingsStore = useMeetingsStore();
-  const projectStore = useProjectStore();
   const toast = useToast();
   const isSaving = ref(false);
 
@@ -63,23 +62,23 @@ export function useMeetingsCreate(
     form.projectId = "";
   }
 
-  const memberItems = computed(() =>
-    projectStore.projectMembers.map((member) => ({
-      label: member.user.name,
-      value: member.user.id,
-      avatar: member.user.avatar
-        ? {
-            src: member.user.avatar,
-            alt: member.user.name, //todo: move to meetings store
-          }
-        : undefined,
-    })),
-  );
+  // const memberItems = computed(() =>
+  //   meetingsStore.projectMembers.map((member) => ({
+  //     label: member.user.name,
+  //     value: member.user.id,
+  //     avatar: member.user.avatar
+  //       ? {
+  //           src: member.user.avatar,
+  //           alt: member.user.name, //todo: move to meetings store
+  //         }
+  //       : undefined,
+  //   })),
+  // );
 
   async function loadMeetingMembers(projectId: string) {
     form.assigneeIds = [];
     try {
-      await projectStore.loadProjectMembers(projectId); //todo: move to meetings store
+      await meetingsStore.loadProjectMembers(projectId); //todo: move to meetings store
     } catch {
       toast.add({
         title: "Error",
@@ -126,7 +125,7 @@ export function useMeetingsCreate(
   return {
     form,
     meetingDates,
-    memberItems,
+    // memberItems,
     isSaving,
     onEnterForm,
     loadMeetingMembers,

@@ -84,18 +84,18 @@ export function useMeetingsEdit(
     };
   }
 
-  const memberItems = computed(() =>
-    projectStore.projectMembers.map((member) => ({
-      label: member.user.name,
-      value: member.user.id,
-      avatar: member.user.avatar
-        ? {
-            src: member.user.avatar,
-            alt: member.user.name,
-          }
-        : undefined, //todo: move this calculation to store
-    })),
-  );
+  // const memberItems = computed(() =>
+  //   projectStore.projectMembers.map((member) => ({
+  //     label: member.user.name,
+  //     value: member.user.id,
+  //     avatar: member.user.avatar
+  //       ? {
+  //           src: member.user.avatar,
+  //           alt: member.user.name,
+  //         }
+  //       : undefined, //todo: move this calculation to store
+  //   })),
+  // );
 
   function isSameIds(a: string[] = [], b: string[] = []) {
     if (a.length !== b.length) return false;
@@ -161,7 +161,7 @@ export function useMeetingsEdit(
     form,
     meetingDates,
     isSaving,
-    memberItems,
+   // memberItems,
     onEnterForm,
     editMeeting,
   };

@@ -3,6 +3,7 @@ import type { ProjectModel } from "~/composables/api/useProjectsApi/types";
 import type { ProjectMemberModel } from "~/composables/api/useProjectMembersApi/types";
 import type { UserModel } from "~/composables/api/useUsersApi/types";
 import type { TasksModel } from "~/composables/api/useTasksApi/types";
+import { getFormattedMembersForSelect } from "./helpers";
 
 interface ProjectStateModel {
   project: ProjectModel | null;
@@ -31,6 +32,9 @@ export const useProjectStore = defineStore("project", {
         ) || null
       );
     },
+    getMembersForSelect(state) {
+      return getFormattedMembersForSelect(state.projectMembers)
+    }
   },
 
   actions: {

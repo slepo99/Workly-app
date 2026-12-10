@@ -2,6 +2,8 @@ import { defineStore } from "pinia";
 import { MEETINGS_PAGINATION } from "~/constants/api";
 import type { MeetingModel } from "~/composables/api/useMeetingsApi/types";
 import type { AvailableProjectsModel } from "~/composables/api/useProjectsApi/types";
+import type { ProjectMemberModel } from "~/composables/api/useProjectMembersApi/types";
+import { getFormattedMembersForSelect } from "../project/helpers";
 
 const meetingsControllers = new WeakMap<object, AbortController>();
 
@@ -11,6 +13,7 @@ interface MeetingsStateModel {
   totalPages: number;
   meetings: MeetingModel[];
   availableProjects: AvailableProjectsModel[];
+  projectMembers: ProjectMemberModel[];
 }
 export const useMeetingsStore = defineStore("meetings", {
   state: (): MeetingsStateModel => {
@@ -20,10 +23,15 @@ export const useMeetingsStore = defineStore("meetings", {
       totalPages: 0,
       meetings: [],
       availableProjects: [],
+      projectMembers: [],
     };
   },
 
-  getters: {},
+  getters: {
+    getMembersForSelect(state) {
+      return getFormattedMembersForSelect(state.projectMembers)
+    },
+  },
 
   actions: {
     cancelMeetingsLoad() {
@@ -62,7 +70,7 @@ export const useMeetingsStore = defineStore("meetings", {
         this.totalPages = response.page;
         this.total = response.total;
       } catch (error) {
-         if (controller.signal.aborted) {
+        if (controller.signal.aborted) {
           return;
         }
         throw error;
@@ -77,6 +85,14 @@ export const useMeetingsStore = defineStore("meetings", {
       const { getAvailableProjects } = useProjectsApi();
       const projects = await getAvailableProjects();
       this.availableProjects = projects;
+    },
+
+    async loadProjectMembers(projectId: string) {
+      const { getProjectMembersById } = useProjectMembersApi();
+
+      const projectMembers = await getProjectMembersById(projectId);
+
+      this.projectMembers = projectMembers;
     },
   },
 });

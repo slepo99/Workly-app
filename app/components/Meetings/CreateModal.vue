@@ -13,7 +13,7 @@
         :form="form"
         :schema="meetingFormSchema"
         :select-status-items="getMeetingStatuses"
-        :select-members-items="memberItems"
+        :select-members-items="meetingsStore.getMembersForSelect"
         :select-available-projects="meetingsStore.availableProjects"
         :is-saving="isSaving"
         @project-change="loadMeetingMembers"
@@ -42,7 +42,7 @@ const isOpen = defineModel<boolean>("open", { default: false });
 const {
   form,
   meetingDates,
-  memberItems,
+  // memberItems,
   isSaving,
   onEnterForm,
   loadMeetingMembers,

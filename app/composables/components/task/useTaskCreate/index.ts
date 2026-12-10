@@ -2,6 +2,7 @@ import type { ProjectModel } from "~/composables/api/useProjectsApi/types";
 import type { ProjectMemberModel } from "~/composables/api/useProjectMembersApi/types";
 import type { TaskCreateModel } from "~/composables/api/useTasksApi/types";
 import { z } from "zod";
+import { getFormattedMembersForSelect } from "~/stores/project/helpers";
 
 interface CreateTaskCallbacks {
   onUpdated?: () => void;
@@ -29,16 +30,7 @@ export function useTaskCreate(
   });
 
   const memberItems = computed(() =>
-    projectMembers.value.map((member) => ({
-      label: member.user.name,
-      value: member.user.id,
-      avatar: member.user.avatar
-        ? {
-            src: member.user.avatar,
-            alt: member.user.name,
-          }
-        : undefined,
-    })),
+    getFormattedMembersForSelect(projectMembers.value),
   );
 
   function resetForm() {
