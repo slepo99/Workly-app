@@ -2,7 +2,7 @@
   <UModal
     v-model:open="isOpen"
     :dismissible="!isSaving"
-    title="Edit meeting"
+    :title="t('meetings.form.editTitle')"
     @enter="onEnterForm"
   >
     <slot name="trigger" />
@@ -15,7 +15,7 @@
         :select-status-items="getMeetingStatuses"
         :select-members-items="meetingsStore.getMembersForSelect"
         :is-saving="isSaving"
-        @editMeeting="editMeeting"
+        @edit-meeting="editMeeting"
         @close-modal="isOpen = false"
       />
     </template>
@@ -24,13 +24,15 @@
 
 <script setup lang="ts">
 import type { MeetingModel } from "~/composables/api/useMeetingsApi/types";
-import { meetingFormSchema } from "~/shared/schemas/meeting.schema";
+import { createMeetingFormSchema } from "~/shared/schemas/meeting.schema";
 import { useMeetingsEdit } from "~/composables/components/meetings/useMeetingsEdit";
 import { useStatuses } from "~/composables/useStatuses";
 import { useMeetingsStore } from "~/stores/meetings";
 
 const meetingsStore = useMeetingsStore();
 const { getMeetingStatuses } = useStatuses();
+const { t } = useI18n();
+const meetingFormSchema = computed(() => createMeetingFormSchema(t));
 
 const props = defineProps<{
   meeting: MeetingModel;

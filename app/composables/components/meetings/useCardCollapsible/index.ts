@@ -1,10 +1,12 @@
 import type { MeetingModel } from "~/composables/api/useMeetingsApi/types";
 import { useMeetingsStore } from "~/stores/meetings";
+
 export function useCardCollapsible(
   meeting: Ref<MeetingModel>,
   onDeleted?: () => void,
 ) {
   const toast = useToast();
+  const { t } = useI18n();
   const meetingsStore = useMeetingsStore();
   const isDeleting = ref(false);
   const isDeleteModalOpen = ref(false);
@@ -17,6 +19,7 @@ export function useCardCollapsible(
 
   async function onRemoveMeeting() {
     const { deleteMeeting } = useMeetingsApi();
+
     isDeleting.value = true;
 
     try {
@@ -24,11 +27,11 @@ export function useCardCollapsible(
       meetingsStore.removeMeetingFromStore(meeting.value.id);
       isDeleteModalOpen.value = false;
       onDeleted?.();
-    } catch (error: any) {
+    } catch (error: unknown) {
       console.error("Error removing meeting:", error);
       toast.add({
-        title: "Error removing meeting",
-        description: error.statusMessage,
+        title: t("meetings.toast.deleteFailed"),
+        description: error instanceof Error ? error.message : undefined,
         color: "error",
       });
     } finally {

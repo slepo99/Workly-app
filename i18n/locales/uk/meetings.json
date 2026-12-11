@@ -1,0 +1,74 @@
+{
+  "meetings": {
+    "page": {
+      "title": "Зустрічі",
+      "subtitle": "Керуйте зустрічами проєктів",
+      "create": "Створити зустріч",
+      "empty": "Найближчих зустрічей немає"
+    },
+    "statuses": { "scheduled": "Заплановано", "cancelled": "Скасовано" },
+    "form": {
+      "createTitle": "Створити зустріч",
+      "editTitle": "Редагувати зустріч",
+      "title": "Назва зустрічі",
+      "titlePlaceholder": "Назва зустрічі",
+      "description": "Опис",
+      "descriptionPlaceholder": "Опис зустрічі",
+      "url": "Посилання на зустріч",
+      "dateRange": "Період",
+      "status": "Статус",
+      "project": "Проєкт",
+      "selectProject": "Виберіть проєкт",
+      "assignees": "Учасники зустрічі",
+      "selectAssignees": "Виберіть учасників",
+      "cancel": "Скасувати",
+      "create": "Створити зустріч",
+      "save": "Зберегти зміни"
+    },
+    "validation": {
+      "projectRequired": "Виберіть проєкт",
+      "titleRequired": "Вкажіть назву зустрічі",
+      "titleTooLong": "Назва зустрічі надто довга",
+      "descriptionTooLong": "Опис надто довгий",
+      "urlRequired": "Вкажіть посилання на зустріч",
+      "invalidUrl": "Введіть коректне посилання на зустріч",
+      "invalidDate": "Введіть коректну дату",
+      "endBeforeStart": "Дата завершення має бути пізніше за дату початку"
+    },
+    "card": {
+      "upcoming": "Найближча",
+      "overdue": "Минуло",
+      "edit": "Редагувати зустріч",
+      "delete": "Видалити зустріч",
+      "deleteTitle": "Видалити зустріч?",
+      "deleteDescription": "Цю дію неможливо скасувати.",
+      "cancel": "Скасувати",
+      "confirmDelete": "Видалити",
+      "copied": "Скопійовано!",
+      "copyLink": "Копіювати посилання",
+      "toggle": "Згорнути зустріч",
+      "description": "Опис",
+      "link": "Посилання",
+      "creator": "Організатор",
+      "project": "Проєкт",
+      "projectImageAlt": "Зображення проєкту",
+      "members": "Учасники"
+    },
+    "toast": {
+      "error": "Помилка",
+      "loadFailedTitle": "Не вдалося завантажити зустрічі",
+      "loadFailed": "Не вдалося завантажити зустрічі",
+      "loadMembersFailed": "Не вдалося завантажити учасників зустрічі",
+      "loadProjectsFailed": "Не вдалося завантажити доступні проєкти",
+      "created": "Зустріч створено",
+      "createSuccess": "Зустріч успішно створено.",
+      "createFailed": "Не вдалося створити зустріч",
+      "updated": "Зустріч оновлено",
+      "updateSuccess": "Зустріч успішно оновлено.",
+      "updateFailed": "Не вдалося оновити зустріч",
+      "deleteFailed": "Не вдалося видалити зустріч",
+      "noChanges": "Немає змін",
+      "noChangesDescription": "Зустріч не змінено"
+    }
+  }
+}

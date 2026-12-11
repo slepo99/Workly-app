@@ -1,7 +1,5 @@
 import type {
   MeetingCreateeModel,
-  MeetingModel,
-  MeetingUpdateModel,
 } from "~/composables/api/useMeetingsApi/types";
 import { MEETING_STATUSES } from "~/constants/meetingStatuses";
 import { useMeetingsStore } from "~/stores/meetings";
@@ -18,6 +16,7 @@ export function useMeetingsCreate(
 ) {
   const meetingsStore = useMeetingsStore();
   const toast = useToast();
+  const { t } = useI18n();
   const isSaving = ref(false);
 
   const form = reactive<MeetingCreateeModel>({
@@ -62,12 +61,13 @@ export function useMeetingsCreate(
 
   async function loadMeetingMembers(projectId: string) {
     form.assigneeIds = [];
+
     try {
       await meetingsStore.loadProjectMembers(projectId);
     } catch {
       toast.add({
-        title: "Error",
-        description: "Error loading project members",
+        title: t("meetings.toast.error"),
+        description: t("meetings.toast.loadMembersFailed"),
         color: "error",
       });
     }
@@ -78,8 +78,8 @@ export function useMeetingsCreate(
       await meetingsStore.loadAvailableProjects();
     } catch {
       toast.add({
-        title: "Error",
-        description: "Error loading available projects",
+        title: t("meetings.toast.error"),
+        description: t("meetings.toast.loadProjectsFailed"),
         color: "error",
       });
     }
@@ -87,26 +87,29 @@ export function useMeetingsCreate(
 
   async function createMeeting() {
     const { postMeeting } = useMeetingsApi();
+
     isSaving.value = true;
+
     try {
       await postMeeting(form);
       isOpen.value = false;
       toast.add({
-        title: "Success",
-        description: "Meeting crated succesfuly",
+        title: t("meetings.toast.created"),
+        description: t("meetings.toast.createSuccess"),
         color: "success",
       });
       callbacks?.onUpdated?.();
     } catch {
       toast.add({
-        title: "Error",
-        description: "Error posting meeting",
+        title: t("meetings.toast.error"),
+        description: t("meetings.toast.createFailed"),
         color: "error",
       });
     } finally {
       isSaving.value = false;
     }
   }
+
   return {
     form,
     meetingDates,

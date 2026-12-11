@@ -4,14 +4,14 @@
       class="flex items-center justify-between max-sm:flex-col max-sm:items-start max-sm:gap-2"
     >
       <div>
-        <h1 class="text-2xl font-semibold">Meetings</h1>
+        <h1 class="text-2xl font-semibold">{{ t("meetings.page.title") }}</h1>
 
-        <p class="mt-1 text-sm text-muted">Manage project meetings</p>
+        <p class="mt-1 text-sm text-muted">{{ t("meetings.page.subtitle") }}</p>
       </div>
       <MeetingsCreateModal @updated="onLoadMeetings()">
         <template #trigger>
           <UButton
-            label="Create meeting"
+            :label="t('meetings.page.create')"
             class="w-full justify-center sm:w-auto cursor-pointer"
           />
         </template>
@@ -36,7 +36,7 @@
       />
     </div>
     <div v-else class="mt-8 flex items-center justify-center">
-      <span class="text-3xl">No upcoming meetings</span>
+      <span class="text-3xl">{{ t("meetings.page.empty") }}</span>
     </div>
     <div
       v-if="
@@ -60,6 +60,7 @@ import { useMeetings } from "~/composables/pages/useMeetings";
 import { useMeetingsStore } from "~/stores/meetings";
 import { MEETINGS_PAGINATION } from "~/constants/api";
 
+const { t } = useI18n();
 const meetingsStore = useMeetingsStore();
 const { firstLoadMeetings, onLoadMeetings, isMeetingsLoading } = useMeetings();
 

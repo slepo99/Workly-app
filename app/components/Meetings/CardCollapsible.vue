@@ -6,7 +6,7 @@
     <div class="flex gap-3 items-center bg-elevated p-3 sm:gap-4 sm:p-4">
       <UIIndicator
         :indicator="!isDateExpired(meeting.endAt)"
-        :tooltip="!isDateExpired(meeting.endAt) ? 'Upcoming' : 'Overdue'"
+        :tooltip="!isDateExpired(meeting.endAt) ? t('meetings.card.upcoming') : t('meetings.card.overdue')"
       />
 
       <div
@@ -37,7 +37,7 @@
                 : 'error'
             "
           >
-            {{ firstLetterToUpperCase(meeting.status) }}
+            {{ getMeetingStatusLabel(meeting.status) }}
           </UBadge>
         </div>
         <div class="flex items-center gap-16 justify-between">
@@ -62,7 +62,7 @@
                   icon="i-lucide-edit"
                   variant="ghost"
                   color="neutral"
-                  aria-label="Edit meeting"
+                  :aria-label="t('meetings.card.edit')"
                   class="rounded-full hover:bg-accented"
                   @click.stop
                 />
@@ -75,25 +75,25 @@
                 icon="i-lucide-trash-2"
                 variant="ghost"
                 color="error"
-                aria-label="Delete meeting"
+                :aria-label="t('meetings.card.delete')"
                 class="rounded-full hover:bg-accented"
                 @click.stop
               />
               <template #content>
                 <div class="p-5">
-                  <h2 class="text-lg font-semibold">Delete meeting?</h2>
+                  <h2 class="text-lg font-semibold">{{ t("meetings.card.deleteTitle") }}</h2>
                   <p class="mt-2 text-sm text-muted">
-                    This action cannot be undone.
+                    {{ t("meetings.card.deleteDescription") }}
                   </p>
                   <div class="mt-5 flex justify-end gap-2">
                     <UButton
-                      label="Cancel"
+                      :label="t('meetings.card.cancel')"
                       color="neutral"
                       variant="outline"
                       @click="isDeleteModalOpen = false"
                     />
                     <UButton
-                      label="Delete"
+                      :label="t('meetings.card.confirmDelete')"
                       color="error"
                       :loading="isDeleting"
                       @click="onRemoveMeeting"
@@ -105,7 +105,7 @@
 
             <UTooltip
               v-model:open="tooltipOpen"
-              :text="copied ? 'Copied!' : 'Copy link'"
+              :text="copied ? t('meetings.card.copied') : t('meetings.card.copyLink')"
               :delay-duration="0"
             >
               <UButton
@@ -113,6 +113,7 @@
                 class="rounded-full hover:bg-accented"
                 color="neutral"
                 variant="ghost"
+                :aria-label="t('meetings.card.copyLink')"
                 @click.stop="copyMeetingUrl(meeting.meetingUrl!)"
               />
             </UTooltip>
@@ -120,7 +121,7 @@
               :icon="isOpen ? 'i-lucide-chevron-up' : 'i-lucide-chevron-down'"
               variant="ghost"
               color="neutral"
-              aria-label="Collapse meeting"
+              :aria-label="t('meetings.card.toggle')"
               class="rounded-full hover:bg-accented"
             />
           </div>
@@ -131,14 +132,14 @@
     <template #content>
       <div class="border-t border-default bg-default p-3 sm:p-4 bg-elevated">
         <div class="flex flex-col gap-2">
-          <span class="text-sm">Description:</span>
+          <span class="text-sm">{{ t("meetings.card.description") }}:</span>
           <span class="text-sm text-neutral-500">{{
             meeting.description
           }}</span>
         </div>
         <USeparator class="dark:opacity-50 my-4" />
         <div class="flex flex-col gap-2">
-          <span class="text-sm">Link:</span>
+          <span class="text-sm">{{ t("meetings.card.link") }}:</span>
           <a
             :href="String(meeting.meetingUrl)"
             class="block max-w-60 truncate text-primary hover:underline"
@@ -148,11 +149,11 @@
         <USeparator class="dark:opacity-50 my-4" />
         <div class="flex items-start gap-4">
           <div v-if="getMeetingCreator">
-            <span class="text-sm">Creator:</span>
+            <span class="text-sm">{{ t("meetings.card.creator") }}:</span>
 
             <div
-              @click.stop="navigateTo(`/users/${getMeetingCreator.id}`)"
               class="group flex w-fit cursor-pointer items-center gap-2 rounded-lg p-1.5 transition-colors duration-200 hover:bg-elevated"
+              @click.stop="navigateTo(`/users/${getMeetingCreator.id}`)"
             >
               <UAvatar
                 :key="getMeetingCreator.id"
@@ -170,7 +171,7 @@
           </div>
 
           <div>
-            <span class="text-sm">Project:</span>
+            <span class="text-sm">{{ t("meetings.card.project") }}:</span>
 
             <div
               class="group flex w-fit cursor-pointer items-center gap-2 rounded-lg p-1.5 -ml-1.5 transition-colors duration-300 hover:bg-elevated"
@@ -178,7 +179,7 @@
             >
               <UIAppImage
                 :src="meeting.projectImage"
-                alt="Workly"
+                :alt="t('meetings.card.projectImageAlt')"
                 image-size="h-9 w-9"
                 placeholder-size="h-9 w-9"
                 icon-size="h-5 w-5"
@@ -196,7 +197,7 @@
         </div>
         <USeparator class="dark:opacity-50 my-4" />
         <div class="flex flex-col gap-2">
-          <span class="text-sm">Members:</span>
+          <span class="text-sm">{{ t("meetings.card.members") }}:</span>
           <UAvatarGroup>
             <UAvatar
               v-for="assignee in meeting.assignees"
@@ -226,10 +227,14 @@ const props = defineProps<{
 const emit = defineEmits<{
   meetingUpdated: [];
 }>();
+
 const authStore = useAuthStore();
+const { t } = useI18n();
+const { getMeetingStatusLabel } = useStatuses();
 const { copy, copied } = useClipboard();
 const tooltipOpen = ref(false);
 const meetingRef = toRef(props, "meeting");
+
 const {
   getMeetingCreator,
   isDeleting,

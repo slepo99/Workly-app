@@ -18,6 +18,7 @@ export function useMeetingsEdit(
 ) {
   const meetingsStore = useMeetingsStore();
   const toast = useToast();
+  const { t } = useI18n();
   const isSaving = ref(false);
 
   const form = reactive<MeetingUpdateModel>({
@@ -52,8 +53,8 @@ export function useMeetingsEdit(
       await meetingsStore.loadProjectMembers(meeting.value.projectId);
     } catch {
       toast.add({
-        title: "Error",
-        description: "Error loading meeting members",
+        title: t("meetings.toast.error"),
+        description: t("meetings.toast.loadMembersFailed"),
         color: "error",
       });
     }
@@ -109,12 +110,17 @@ export function useMeetingsEdit(
     const payload: MeetingUpdateModel = {};
 
     if (form.title !== initialForm.title) payload.title = form.title;
+
     if (form.description !== initialForm.description)
       payload.description = form.description;
+
     if (form.meetingUrl !== initialForm.meetingUrl)
       payload.meetingUrl = form.meetingUrl;
+
     if (form.startAt !== initialForm.startAt) payload.startAt = form.startAt;
+
     if (form.endAt !== initialForm.endAt) payload.endAt = form.endAt;
+
     if (form.status !== initialForm.status) payload.status = form.status;
 
     if (!isSameIds(form.assigneeIds, initialForm.assigneeIds)) {
@@ -126,26 +132,33 @@ export function useMeetingsEdit(
 
   async function editMeeting() {
     const changedFields = getChangedFields();
+
     isSaving.value = true;
+
     if (Object.keys(changedFields).length === 0) {
       toast.add({
-        title: "No changes",
-        description: "No changes were made to the meeting",
+        title: t("meetings.toast.noChanges"),
+        description: t("meetings.toast.noChangesDescription"),
         color: "info",
       });
       isOpen.value = false;
+
       return;
     }
+
     const { patchMeeting } = useMeetingsApi();
+
     try {
       await patchMeeting({ meetingId: meeting.value.id, data: changedFields });
       const { assigneeIds, ...meetingFields } = changedFields;
+
       const updatedAssignees = assigneeIds
         ? assigneeIds
             .map((assigneeId) => {
               const projectMember = meetingsStore.projectMembers.find(
                 (member) => member.user.id === assigneeId,
               );
+
               const existingAssignee = meeting.value.assignees.find(
                 (assignee) => assignee.id === assigneeId,
               );
@@ -173,16 +186,16 @@ export function useMeetingsEdit(
         updatedAt: new Date().toISOString(),
       });
       toast.add({
-        title: "Success",
-        description: "Meeting changed succesfuly",
+        title: t("meetings.toast.updated"),
+        description: t("meetings.toast.updateSuccess"),
         color: "success",
       });
       isOpen.value = false;
       callbacks?.onUpdated?.();
     } catch {
       toast.add({
-        title: "Error",
-        description: "Error meeting change",
+        title: t("meetings.toast.error"),
+        description: t("meetings.toast.updateFailed"),
         color: "error",
       });
     } finally {

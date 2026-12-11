@@ -2,7 +2,7 @@
   <UModal
     v-model:open="isOpen"
     :dismissible="!isSaving"
-    title="Create meeting"
+    :title="t('meetings.form.createTitle')"
     @enter="onEnterForm"
   >
     <slot name="trigger" />
@@ -25,20 +25,22 @@
 </template>
 
 <script setup lang="ts">
-import { meetingFormSchema } from "~/shared/schemas/meeting.schema";
+import { createMeetingFormSchema } from "~/shared/schemas/meeting.schema";
 import { useMeetingsCreate } from "~/composables/components/meetings/useMeetingsCreate";
 import { useStatuses } from "~/composables/useStatuses";
 import { useMeetingsStore } from "~/stores/meetings";
 
 const { getMeetingStatuses } = useStatuses();
+const { t } = useI18n();
+const meetingFormSchema = computed(() => createMeetingFormSchema(t));
 const meetingsStore = useMeetingsStore();
-const props = defineProps<{}>();
 
 const emit = defineEmits<{
   updated: [];
 }>();
 
 const isOpen = defineModel<boolean>("open", { default: false });
+
 const {
   form,
   meetingDates,

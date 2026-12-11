@@ -5,6 +5,7 @@ export function useMeetings() {
   const route = useRoute();
   const router = useRouter();
   const toast = useToast();
+  const { t } = useI18n();
   const { isLoading: isMeetingsLoading, run } = useLatestLoading();
 
   function getRoutePage() {
@@ -47,8 +48,8 @@ export function useMeetings() {
       );
     } catch {
       toast.add({
-        title: "Error",
-        description: "Error loadings meetings",
+        title: t("meetings.toast.loadFailedTitle"),
+        description: t("meetings.toast.loadFailed"),
         color: "error",
       });
     }
@@ -59,8 +60,8 @@ export function useMeetings() {
       await run(() => meetingsStore.loadMeetings(page));
     } catch {
       toast.add({
-        title: "Error",
-        description: "Error loading meetings",
+        title: t("meetings.toast.loadFailedTitle"),
+        description: t("meetings.toast.loadFailed"),
         color: "error",
       });
     }

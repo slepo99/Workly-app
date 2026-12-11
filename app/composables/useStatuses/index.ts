@@ -70,11 +70,11 @@ export function useStatuses() {
   const getMeetingStatuses = computed(() => {
     return [
       {
-        label: "Scheduled",
+        label: t("meetings.statuses.scheduled"),
         value: MEETING_STATUSES.SCHEDULED,
       },
       {
-        label: "Canceled",
+        label: t("meetings.statuses.cancelled"),
         value: MEETING_STATUSES.CANCELLED,
       },
     ];
@@ -84,6 +84,10 @@ export function useStatuses() {
     return (
       getTaskStatuses.value.find((stat) => stat.value === status)?.label ?? ""
     );
+  };
+
+  const getMeetingStatusLabel = (status: string) => {
+    return getMeetingStatuses.value.find((item) => item.value === status)?.label ?? "";
   };
 
   const getTaskStatusColors = (status: TaskStatus) => {
@@ -168,5 +172,6 @@ export function useStatuses() {
     getTaskTermination,
     getTaskStatusBageColor,
     getMeetingStatuses,
+    getMeetingStatusLabel,
   };
 }

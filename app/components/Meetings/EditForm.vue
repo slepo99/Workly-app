@@ -5,31 +5,31 @@
     class="flex flex-col gap-4"
     @submit="emit('editMeeting')"
   >
-    <UFormField label="Task title" name="title" required>
-      <UInput v-model="form.title" placeholder="Task name" class="w-full" />
+    <UFormField :label="t('meetings.form.title')" name="title" required>
+      <UInput v-model="form.title" :placeholder="t('meetings.form.titlePlaceholder')" class="w-full" />
     </UFormField>
 
-    <UFormField label="Description" name="description">
+    <UFormField :label="t('meetings.form.description')" name="description">
       <UTextarea
         v-model="form.description"
-        placeholder="Task description"
+        :placeholder="t('meetings.form.descriptionPlaceholder')"
         autoresize
         class="w-full"
       />
     </UFormField>
-    <UFormField label="Meeting url" name="meetingUrl" required>
+    <UFormField :label="t('meetings.form.url')" name="meetingUrl" required>
       <UInput
         v-model="form.meetingUrl"
-        placeholder="Meeting url"
+        :placeholder="t('meetings.form.url')"
         class="w-full"
       />
     </UFormField>
 
-    <UFormField label="Date range" name="dateRange">
+    <UFormField :label="t('meetings.form.dateRange')" name="dateRange">
       <UIRangeDatePicker v-model="meetingDates" />
     </UFormField>
 
-    <UFormField label="Status" name="status" required>
+    <UFormField :label="t('meetings.form.status')" name="status" required>
       <USelect
         v-model="form.status"
         :items="selectStatusItems"
@@ -39,14 +39,14 @@
       />
     </UFormField>
 
-    <UFormField label="Meeting assignees" name="assigneeIds">
+    <UFormField :label="t('meetings.form.assignees')" name="assigneeIds">
       <USelectMenu
         v-model="form.assigneeIds"
         :items="selectMembersItems"
         multiple
         value-key="value"
         label-key="label"
-        placeholder="Select assignees"
+        :placeholder="t('meetings.form.selectAssignees')"
         class="w-full"
       />
     </UFormField>
@@ -60,7 +60,7 @@
         :disabled="isSaving"
         @click="emit('closeModal')"
       >
-        Cancel
+        {{ t("meetings.form.cancel") }}
       </UButton>
 
       <UButton
@@ -70,7 +70,7 @@
         :loading="isSaving"
         :disabled="isSaving"
       >
-        Save
+        {{ t("meetings.form.save") }}
       </UButton>
     </div>
   </UForm>
@@ -107,6 +107,8 @@ const meetingDates = defineModel<{
   start: string;
   end: string;
 }>("meetingDates", { required: true });
+
+const { t } = useI18n();
 
 const emit = defineEmits(["closeModal", "editMeeting"]);
 </script>
