@@ -6,10 +6,38 @@
         :project="projectStore.project"
         :members="projectStore.projectMembers"
         :tasks="projectStore.projectTasks"
+        class="mt-4"
         @project-updated="reloadProject()"
         @tasks-updated="reloadProjectTasks()"
-        class="mt-4"
+        @delete-project="isProjectDeleteModalOpen = true"
       />
+      <UModal
+        v-model:open="isProjectDeleteModalOpen"
+        title="Delete project"
+        :description="`This permanently deletes ${projectStore.project.name}, including its tasks, meetings, and members.`"
+        :close="false"
+        :dismissible="!isProjectRemoving"
+      >
+        <template #body>
+          <div class="flex flex-col gap-2 sm:flex-row sm:justify-end">
+            <UButton
+              label="Cancel"
+              color="neutral"
+              variant="outline"
+              class="w-full sm:w-auto"
+              :disabled="isProjectRemoving"
+              @click="isProjectDeleteModalOpen = false"
+            />
+            <UButton
+              label="Delete project"
+              color="error"
+              class="w-full sm:w-auto"
+              :loading="isProjectRemoving"
+              @click="onDeleteProject"
+            />
+          </div>
+        </template>
+      </UModal>
       <ProjectMembersTable
         :members="projectStore.projectMembers"
         :project-id="projectId"
@@ -99,15 +127,19 @@ const projectStore = useProjectStore();
 
 const projectId = computed(() => route.params.id as string);
 
-const { onFirstLoadProject, reloadProject } = useProject(projectId);
+const {
+  onFirstLoadProject,
+  reloadProject,
+  onDeleteProject,
+  isProjectDeleteModalOpen,
+  isProjectRemoving,
+} = useProject(projectId);
 
 const {
   onLoadProjectMembers,
-  reloadProjectMembers,
   onUpdateMemberRole,
   onRemoveProjectMember,
   triggerMemberRemove,
-  isMmeberUpdating,
   isMemberRemoving,
   isMmeberRemoveModalOpen,
 } = useProjectMembers(projectId);
@@ -119,7 +151,6 @@ const {
   onRemoveTask,
   triggerTaskRemove,
   onEditTask,
-  isTaskUpdating,
   isTaskRemoving,
   isTaskEditModalOpen,
   isTaskRemoveModalOpen,

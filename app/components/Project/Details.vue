@@ -11,7 +11,7 @@
           :src="project.image"
           :alt="project.name"
           class="h-full w-full object-cover"
-        />
+        >
 
         <div
           v-else
@@ -81,6 +81,15 @@
               />
             </template>
           </TaskCreateModal>
+
+          <UButton
+            label="Delete project"
+            icon="i-lucide-trash-2"
+            color="error"
+            variant="outline"
+            class="col-span-2 min-w-0 justify-center sm:col-span-1"
+            @click="emits('deleteProject')"
+          />
         </div>
       </div>
     </div>
@@ -159,8 +168,7 @@ const props = defineProps<{
 }>();
 
 const emits = defineEmits<{
-  (e: "projectUpdated"): void;
-  (e: "tasksUpdated"): void;
+  (e: "projectUpdated" | "tasksUpdated" | "deleteProject"): void;
 }>();
 
 const refTasks = toRef(props, "tasks");
