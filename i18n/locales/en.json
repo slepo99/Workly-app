@@ -4,6 +4,8 @@
     "subtitle": "A simple project management tool",
     "settings": {
       "language": "Language",
+      "profile": "Profile",
+      "logout": "Log out",
       "theme": {
         "theme": "Theme",
         "light": "Light",
@@ -20,6 +22,13 @@
     "tasks": "Tasks",
     "calendar": "Calendar",
     "meetings": "Meetings"
+  },
+  "footer": {
+    "copyright": "© {year} Workly",
+    "tagline": "Smart project management for modern teams",
+    "privacy": "Privacy",
+    "terms": "Terms",
+    "contact": "Contact"
   },
   "login": {
     "form": {

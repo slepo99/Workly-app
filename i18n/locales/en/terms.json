@@ -1,0 +1,31 @@
+{
+  "terms": {
+    "eyebrow": "Using Workly",
+    "title": "Terms of use",
+    "intro": "These terms describe the basic expectations for using Workly to collaborate with your team.",
+    "sections": {
+      "service": {
+        "title": "The service",
+        "body": "Workly provides tools for managing projects, tasks, meetings, and team activity. Features may change as the service develops."
+      },
+      "account": {
+        "title": "Your account",
+        "body": "Keep your account information accurate and take reasonable steps to protect your sign-in credentials. Your workspace role determines which actions are available to you."
+      },
+      "content": {
+        "title": "Workspace content",
+        "body": "You are responsible for the information you add to Workly and should only share information you have permission to use. Content may be visible to other workspace members according to their role and project access."
+      },
+      "conduct": {
+        "title": "Acceptable use",
+        "body": "Use Workly for lawful collaboration. Do not attempt to access accounts or workspace information without permission, disrupt the service, or use it to harm others."
+      },
+      "availability": {
+        "title": "Changes to Workly and these terms",
+        "body": "Workly may be updated over time, and these terms may change to reflect the service. The latest version will be available on this page."
+      }
+    },
+    "questions": "Questions about these terms?",
+    "contactLink": "Contact us"
+  }
+}
