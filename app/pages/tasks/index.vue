@@ -64,7 +64,7 @@
             :ui="{
               base: 'ps-23! md:ps-21! focus-visible:outline-none focus-visible:ring-accented',
             }"
-            @update:open="onSortSelectChange"
+            @update:model-value="onSortSelectChange"
           >
             <template #leading>
               <div class="flex items-center gap-1">
@@ -114,7 +114,7 @@
 </template>
 
 <script setup lang="ts">
-//todo: move sorting from server to client side
+
 import { useTasks } from "~/composables/pages/useTasks";
 import { useTasksStore } from "~/stores/tasks";
 import { useStatuses } from "~/composables/useStatuses";
@@ -133,6 +133,7 @@ const {
   updateTasksPage,
   isTasksLoading,
 } = useTasks();
+
 const { getTaskStatuses } = useStatuses();
 
 await firstLoadGroupedTasks();
