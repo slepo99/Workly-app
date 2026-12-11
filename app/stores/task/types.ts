@@ -6,6 +6,7 @@ import type {
 export interface TaskActivityModel {
   id: string;
   user: TaskLogModel["user"] | TaskCommentModel["user"];
-  message: string;
+  messageKey: string;
+  messageParams: Record<string, string>;
   createdAt: string;
 }

@@ -1,6 +1,6 @@
 <template>
   <div class="relative">
-    <span class="text-lg font-semibold">Task activity</span>
+    <span class="text-lg font-semibold">{{ t("tasks.detail.activity.heading") }}</span>
     <UCard
       ref="activityCard"
       class="max-h-[500px] overflow-y-auto activity-scroll mt-4 card-shadow"
@@ -39,7 +39,7 @@
             </div>
 
             <span class="break-words text-sm leading-relaxed text-muted">
-              {{ value.message }}
+              {{ getActivityMessage(value) }}
             </span>
           </div>
         </div>
@@ -61,6 +61,25 @@
 <script setup lang="ts">
 import { onMounted, onUpdated } from "vue";
 import type { TaskActivityModel } from "~/stores/task/types";
+
+const { t } = useI18n();
+
+function getActivityMessage(activity: TaskActivityModel) {
+  const params = { ...activity.messageParams };
+
+  if (activity.messageKey === "tasks.detail.activity.status") {
+    for (const key of ["oldValue", "newValue"] as const) {
+      const statusKey =
+        params[key] === "in_progress" ? "inProgress" : params[key];
+
+      if (["cancelled", "completed", "inProgress", "pending"].includes(statusKey)) {
+        params[key] = t(`tasks.statuses.${statusKey}`);
+      }
+    }
+  }
+
+  return t(activity.messageKey, params);
+}
 
 defineProps<{
   taskActivity: TaskActivityModel[];

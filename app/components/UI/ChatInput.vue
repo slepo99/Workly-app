@@ -2,7 +2,7 @@
   <div class="flex items-center gap-3">
     <UTextarea
       v-model="comment"
-      placeholder="Write a comment..."
+      :placeholder="t('tasks.detail.commentPlaceholder')"
       :rows="1"
       :maxrows="4"
       autoresize
@@ -53,6 +53,8 @@ import { ref } from "vue";
 const props = defineProps<{
   isLoading: boolean;
 }>();
+
+const { t } = useI18n();
 
 const emit = defineEmits<{
   send: [comment: string];

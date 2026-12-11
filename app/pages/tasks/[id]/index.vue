@@ -1,6 +1,6 @@
 <template>
   <UPage>
-    <UBreadcrumb :items="getBreadcumbs" />
+    <UBreadcrumb :items="getBreadcrumbs" />
     <div v-if="taskStore.task" class="flex flex-col mt-4">
       <div class="flex items-center justify-between gap-2">
         <h1 class="text-3xl font-semibold">{{ taskStore.task.title }}</h1>
@@ -23,7 +23,7 @@
             >
               <template #trigger>
                 <UButton
-                  label="Edit task"
+                  :label="t('tasks.detail.actions.edit')"
                   icon="i-lucide-edit"
                   color="secondary"
                   class="min-w-0 cursor-pointer justify-center"
@@ -32,7 +32,7 @@
             </TaskEditModal>
 
             <UButton
-              label="Delete task"
+              :label="t('tasks.detail.actions.delete')"
               icon="i-lucide-trash-2"
               color="error"
               class="min-w-0 cursor-pointer justify-center"
@@ -41,15 +41,15 @@
 
             <UModal
               v-model:open="taskRomoveModal"
-              title="Remove task"
-              description="Are you sure you want to remove project task ?"
+              :title="t('tasks.detail.delete.title')"
+              :description="t('tasks.detail.delete.description')"
               :close="false"
               :dismissible="!taskRomoveModal"
             >
               <template #body="{ close }">
                 <div class="flex items-center justify-between">
                   <UButton
-                    label="Cancel"
+                    :label="t('tasks.detail.delete.cancel')"
                     color="neutral"
                     variant="outline"
                     :disabled="isTaskRemoving"
@@ -57,7 +57,7 @@
                   />
                   <UButton
                     :loading="isTaskRemoving"
-                    label="Remove"
+                    :label="t('tasks.detail.delete.confirm')"
                     color="neutral"
                     @click="triggerTaskRemove"
                   />
@@ -70,9 +70,9 @@
       <TaskDetails
         :task="taskStore.task"
         :project="taskStore.project"
+        class="mt-8"
         @navigate-to-project="(id: string) => navigateTo(`/projects/${id}`)"
         @navigate-to-user="(id: string) => navigateTo(`/users/${id}`)"
-        class="mt-8"
       />
       <TaskLogs :task-activity="taskStore.getTaskActivity" class="mt-8" />
       <UIChatInput
@@ -91,6 +91,7 @@ import { useStatuses } from "~/composables/useStatuses";
 import { usePermissions } from "~/composables/usePermissions";
 import type { BreadcrumbItem } from "@nuxt/ui";
 
+const { t } = useI18n();
 const route = useRoute();
 const taskStore = useTaskStore();
 
@@ -110,10 +111,10 @@ const {
   isCommentPosting,
 } = useTask(taskId);
 
-const getBreadcumbs = computed((): BreadcrumbItem[] => {
+const getBreadcrumbs = computed((): BreadcrumbItem[] => {
   return [
     {
-      label: "Tasks",
+      label: t("tasks.detail.breadcrumb"),
       icon: "i-lucide-folder",
       to: "/tasks",
     },

@@ -28,6 +28,48 @@
         "medium": "Середній",
         "high": "Високий"
       }
+    },
+    "detail": {
+      "breadcrumb": "Завдання",
+      "actions": { "edit": "Редагувати завдання", "delete": "Видалити завдання" },
+      "delete": {
+        "title": "Видалити завдання",
+        "description": "Ви впевнені, що хочете видалити це завдання?",
+        "cancel": "Скасувати",
+        "confirm": "Видалити"
+      },
+      "description": "Опис",
+      "assignees": "Виконавці",
+      "project": "Проєкт",
+      "projectImageAlt": "Зображення проєкту",
+      "createdAt": "Створено",
+      "startDate": "Дата початку",
+      "endDate": "Кінцевий термін",
+      "priority": { "title": "Пріоритет", "low": "Низький", "medium": "Середній", "high": "Високий" },
+      "activity": {
+        "heading": "Історія завдання",
+        "assigneeAdded": "Додано виконавця {assignee}",
+        "assigneeRemoved": "Видалено виконавця {assignee}",
+        "status": "Статус змінено з «{oldValue}» на «{newValue}»",
+        "titleChanged": "Назву змінено з «{oldValue}» на «{newValue}»",
+        "startDate": "Дату початку змінено з {oldValue} на {newValue}",
+        "endDate": "Кінцевий термін змінено з {oldValue} на {newValue}",
+        "changed": "Поле {field} змінено з {oldValue} на {newValue}",
+        "comment": "Додано коментар: {content}"
+      },
+      "commentPlaceholder": "Напишіть коментар...",
+      "toast": {
+        "updateStatusFailed": "Не вдалося оновити статус завдання",
+        "statusUpdated": "Статус завдання оновлено",
+        "removeFailed": "Не вдалося видалити завдання",
+        "loadFailed": "Не вдалося завантажити завдання",
+        "loadFailedDescription": "Не вдалося завантажити дані завдання",
+        "refreshFailed": "Не вдалося оновити дані завдання",
+        "refreshFailedTitle": "Не вдалося оновити завдання",
+        "refreshFailedDescription": "Не вдалося повторно завантажити дані завдання",
+        "refreshActivityFailed": "Не вдалося оновити історію завдання",
+        "postCommentFailed": "Не вдалося надіслати коментар"
+      }
     }
   }
 }

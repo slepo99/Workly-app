@@ -7,6 +7,7 @@ export function useTask(taskId: Ref<string>) {
 
   const nuxtApp = useNuxtApp();
   const toast = useToast();
+  const { t } = useI18n();
 
   const taskRomoveModal = ref(false);
   const isTaskRemoving = ref(false);
@@ -14,13 +15,15 @@ export function useTask(taskId: Ref<string>) {
 
   async function updateStatus(status: TaskStatus) {
     const { updateTask } = useTasksApi();
+
     try {
       await updateTask(taskId.value, { status });
     } catch {
       toast.add({
-        title: "Error updating task status",
+        title: t("tasks.detail.toast.updateStatusFailed"),
         color: "warning",
       });
+
       return;
     }
 
@@ -29,8 +32,8 @@ export function useTask(taskId: Ref<string>) {
       await taskStore.loadTaskLogs(taskId.value);
     } catch {
       toast.add({
-        title: "Task status updated",
-        description: "Failed to refresh task data",
+        title: t("tasks.detail.toast.statusUpdated"),
+        description: t("tasks.detail.toast.refreshFailed"),
         color: "warning",
       });
     }
@@ -38,13 +41,15 @@ export function useTask(taskId: Ref<string>) {
 
   async function triggerTaskRemove() {
     const { deleteTask } = useTasksApi();
+
     isTaskRemoving.value = true;
+
     try {
       await deleteTask(taskId.value);
       navigateTo("/tasks");
     } catch {
       toast.add({
-        title: "Error removing task",
+        title: t("tasks.detail.toast.removeFailed"),
         color: "warning",
       });
     } finally {
@@ -73,8 +78,8 @@ export function useTask(taskId: Ref<string>) {
       );
     } catch {
       toast.add({
-        title: "Error loading task",
-        description: "Failed to load task data",
+        title: t("tasks.detail.toast.loadFailed"),
+        description: t("tasks.detail.toast.loadFailedDescription"),
         color: "error",
       });
     }
@@ -86,8 +91,8 @@ export function useTask(taskId: Ref<string>) {
       await taskStore.loadTaskLogs(taskId.value);
     } catch {
       toast.add({
-        title: "Error refreshing task",
-        description: "Failed to reload task data",
+        title: t("tasks.detail.toast.refreshFailedTitle"),
+        description: t("tasks.detail.toast.refreshFailedDescription"),
         color: "warning",
       });
     }
@@ -95,27 +100,30 @@ export function useTask(taskId: Ref<string>) {
 
   async function sendComment(comment: string) {
     const { postTaskComment } = useTasksApi();
+
     isCommentPosting.value = true;
 
     try {
       await postTaskComment(taskId.value, comment);
+
       try {
         await taskStore.loadTaskComments(taskId.value);
       } catch {
         toast.add({
-          title: "Error refreshing logs",
+          title: t("tasks.detail.toast.refreshActivityFailed"),
           color: "warning",
         });
       }
-    } catch (e) {
+    } catch {
       toast.add({
-        title: "Error posting comment",
+        title: t("tasks.detail.toast.postCommentFailed"),
         color: "warning",
       });
     } finally {
       isCommentPosting.value = false;
     }
   }
+
   return {
     onFirstLoadTask,
     updateStatus,

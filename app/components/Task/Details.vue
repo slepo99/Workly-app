@@ -8,7 +8,7 @@
   >
     <template #default>
       <div class="flex flex-col gap-2">
-        <span class="text-xl font-semibold">Description</span>
+        <span class="text-xl font-semibold">{{ t("tasks.detail.description") }}</span>
         <span v-if="task.description.length" class="text-md block">{{
           task.description
         }}</span>
@@ -17,7 +17,7 @@
       <USeparator class="mt-4 dark:opacity-50" />
 
       <div class="flex flex-col gap-2 mt-4">
-        <span class="text-xl font-semibold">Assignees</span>
+        <span class="text-xl font-semibold">{{ t("tasks.detail.assignees") }}</span>
         <div class="flex flex-wrap gap-4 mt-2">
           <div
             v-for="assignee in task.assignees"
@@ -43,7 +43,7 @@
       <USeparator class="mt-4 dark:opacity-50" />
 
       <div class="flex flex-col gap-2 mt-4">
-        <span class="text-xl font-semibold">Project</span>
+        <span class="text-xl font-semibold">{{ t("tasks.detail.project") }}</span>
         <div
           v-if="project"
           class="group flex w-fit cursor-pointer items-center gap-2 rounded-lg p-1.5 -ml-1.5 transition-colors duration-300 hover:bg-elevated"
@@ -53,9 +53,9 @@
             <img
               v-if="project.image"
               :src="project.image"
-              alt="Workly"
+              :alt="t('tasks.detail.projectImageAlt')"
               class="h-12 w-16 shrink-0 rounded-xl object-cover transition-transform duration-200 group-hover:scale-105 sm:h-14 sm:w-20"
-            />
+            >
             <div
               v-else
               class="flex h-12 w-16 shrink-0 items-center justify-center rounded-xl border border-dashed border-neutral-300 text-muted transition-colors duration-200 group-hover:border-primary dark:border-neutral-600 sm:h-14 sm:w-20"
@@ -79,7 +79,7 @@
           <template #icon>
             <UIcon name="i-lucide-calendar-clock" class="text-2xl" />
           </template>
-          <template #title>Created At</template>
+          <template #title>{{ t("tasks.detail.createdAt") }}</template>
           <template #value>{{ formatDateShort(task.createdAt) }}</template>
         </UISmallStat>
 
@@ -87,7 +87,7 @@
           <template #icon>
             <UIcon name="i-lucide-calendar-days" class="text-2xl" />
           </template>
-          <template #title>Start date</template>
+          <template #title>{{ t("tasks.detail.startDate") }}</template>
           <template #value>{{ formatDateShort(task.startDate) }}</template>
         </UISmallStat>
 
@@ -95,7 +95,7 @@
           <template #icon>
             <UIcon name="i-lucide-calendar-check" class="text-2xl" />
           </template>
-          <template #title>End date</template>
+          <template #title>{{ t("tasks.detail.endDate") }}</template>
           <template #value>{{ formatDateShort(task.endDate) }}</template>
         </UISmallStat>
 
@@ -103,10 +103,10 @@
           <template #icon>
             <UIcon name="i-lucide-flag" class="text-2xl" />
           </template>
-          <template #title>Priority</template>
+          <template #title>{{ t("tasks.detail.priority.title") }}</template>
           <template #value>
             <UBadge :color="getTaskTermination(task.endDate).color">{{
-              getTaskTermination(task.endDate).label
+              t(`tasks.detail.priority.${getTaskTermination(task.endDate).label}`)
             }}</UBadge></template
           >
         </UISmallStat>
@@ -121,7 +121,9 @@ import type { TasksModel } from "~/composables/api/useTasksApi/types";
 import { useStatuses } from "~/composables/useStatuses";
 
 const { getTaskTermination } = useStatuses();
-const props = defineProps<{
+const { t } = useI18n();
+
+defineProps<{
   task: TasksModel;
   project: ProjectModel | null;
 }>();

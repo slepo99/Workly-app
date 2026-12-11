@@ -17,10 +17,11 @@ export function getTaskLogsWithComments(
 
     const item = {
       user: log.user,
-      message: formatTaskLogMessage(log),
+      ...formatTaskLogMessage(log),
       createdAt: log.createdAt,
       id: log.id,
     };
+
     taskLogs.push(item);
   }
 
@@ -31,10 +32,12 @@ export function getTaskLogsWithComments(
 
     const item = {
       user: comment.user,
-      message: `Added a comment: ${comment.content}`,
+      messageKey: "tasks.detail.activity.comment",
+      messageParams: { content: comment.content },
       createdAt: comment.createdAt,
       id: comment.id,
     };
+
     taskLogs.push(item);
   }
 
