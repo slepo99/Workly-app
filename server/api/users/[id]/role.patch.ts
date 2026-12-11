@@ -39,7 +39,6 @@ export default defineEventHandler(async (event) => {
 
   const allowedRoles = ROLE_ASSIGNMENTS[currentRole];
 
-  // Админ может понизить собственную роль; последующие запросы уже используют новую роль.
   const canManageTarget =
     (currentRole === ROLES.ADMIN && currentUser.id === userId) ||
     allowedRoles.includes(targetRole);

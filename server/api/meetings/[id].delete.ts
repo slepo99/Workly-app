@@ -13,7 +13,6 @@ export default defineEventHandler(async (event) => {
     });
   }
 
-  // Даже администратор может удалить митинг, только если он указан его участником.
   const meeting = await deleteMeetingById(
     id,
     user.id,

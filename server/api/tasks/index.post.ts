@@ -8,7 +8,6 @@ export default defineEventHandler(async (event) => {
   const body = await readBody(event);
   const data = createTaskSchema.parse(body);
 
-  // Сервис проверяет, что менеджер состоит в выбранном проекте.
   return await createTask(
     data,
     currentUser.id,

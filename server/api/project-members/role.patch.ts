@@ -11,7 +11,6 @@ export default defineEventHandler(async (event) => {
 
   const data = updateProjectMemberRoleSchema.parse(body);
 
-  // Передаём пользователя, чтобы менять проектные роли только в доступных ему проектах.
   return await updateProjectMemberRole(
     data.projectId,
     data.userId,

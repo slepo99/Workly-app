@@ -232,7 +232,6 @@ export async function updateProjectById(
     image?: string | null;
   },
 ) {
-  // Проверяем доступ менеджера в уже существующих запросах чтения и записи.
   const [oldProject] = await db
     .select()
     .from(projects)
@@ -273,7 +272,6 @@ export async function deleteProjectById(
   userId: string,
   role: Role,
 ) {
-  // Ограничиваем удаление условием SQL; для админов проверка членства не применяется.
   const [deletedProject] = await db
     .delete(projects)
     .where(
@@ -391,7 +389,6 @@ export async function getAvailableUsersByProjectId(
   userId: string,
   role: Role,
 ) {
-  // Проверяем доступ к проекту в уже существующем запросе.
   const [currentProject] = await db
     .select()
     .from(projects)

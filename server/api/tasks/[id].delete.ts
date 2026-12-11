@@ -14,7 +14,6 @@ export default defineEventHandler(async (event) => {
     });
   }
 
-  // Применяем правила доступа к задаче непосредственно в запросе DELETE.
   const task = await deleteTaskById(
     id,
     currentUser.id,

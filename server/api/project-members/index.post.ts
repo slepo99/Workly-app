@@ -11,7 +11,6 @@ export default defineEventHandler(async (event) => {
 
   const data = createProjectMemberSchema.parse(body);
 
-  // Передаём пользователя, чтобы менять состав только доступных ему проектов.
   return await createProjectMembers(
     data,
     currentUser.id,

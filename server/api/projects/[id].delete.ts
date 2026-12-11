@@ -14,7 +14,6 @@ export default defineEventHandler(async (event) => {
     });
   }
 
-  // Сервис проверяет членство менеджера в проекте перед удалением.
   const project = await deleteProjectById(
     id,
     currentUser.id,

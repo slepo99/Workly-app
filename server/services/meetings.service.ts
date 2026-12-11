@@ -189,7 +189,6 @@ export async function updateMeetingById(
   role: Role,
 ) {
   return await db.transaction(async (tx) => {
-    // Администратор может управлять митингом, только если он указан его участником.
     const participantAccess = exists(
       tx
         .select({ id: meetingAssignees.id })
@@ -272,7 +271,6 @@ export async function deleteMeetingById(
   userId: string,
   role: Role,
 ) {
-  // Проверяем участие в митинге в SQL, без отдельного запроса перед удалением.
   const participantAccess = exists(
     db
       .select({ id: meetingAssignees.id })

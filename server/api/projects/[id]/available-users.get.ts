@@ -15,7 +15,6 @@ export default defineEventHandler(async (event) => {
     });
   }
 
-  // Показываем список доступных пользователей только для доступного менеджеру проекта.
   return await getAvailableUsersByProjectId(
     id,
     currentUser.id,

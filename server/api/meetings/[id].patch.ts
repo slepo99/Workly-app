@@ -18,7 +18,6 @@ export default defineEventHandler(async (event) => {
   const body = await readBody(event);
   const data = updateMeetingSchema.parse(body);
 
-  // Даже администратор может изменить митинг, только если он указан его участником.
   const meeting = await updateMeetingById(
     id,
     user.id,

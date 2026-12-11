@@ -11,7 +11,6 @@ export async function createProjectMembers(data: {
     role: string;
   }[];
 }, userId: string, userRole: Role) {
-  // Проверяем существование проекта и доступ пользователя одним запросом к БД.
   const [project] = await db
     .select()
     .from(projects)
@@ -71,7 +70,6 @@ export async function updateProjectMemberRole(
   actorId: string,
   actorRole: Role,
 ) {
-  // Включаем проверку членства менеджера в UPDATE, не выполняя отдельный запрос.
   const projectAccess =
     actorRole === ROLES.ADMIN || actorRole === ROLES.SUPERADMIN
       ? undefined
@@ -142,7 +140,6 @@ export async function deleteProjectMember(
   }
 
   if (ROLES.MANAGER === currentUserRole) {
-    // Не даём менеджеру удалить себя из проекта и оставить проект без ответственного менеджера.
     if (memberToDelete.userId === currentUserId) {
       throw createError({
         statusCode: 403,
@@ -150,7 +147,6 @@ export async function deleteProjectMember(
       });
     }
 
-    // Проверяем членство в проекте прямо в DELETE, без дополнительного обращения к БД.
     const managerMembership = exists(
       db
         .select({ id: projectMembers.id })

@@ -18,7 +18,6 @@ export default defineEventHandler(async (event) => {
   const body = await readBody(event);
   const data = updateProjectSchema.parse(body);
 
-  // Сервис проверяет членство менеджера в проекте перед изменением.
   const project = await updateProjectById(
     id,
     currentUser.id,

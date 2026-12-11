@@ -52,7 +52,6 @@ export async function createTask(
   userId: string,
   role: Role,
 ) {
-  // Проверяем членство в проекте в уже существующем запросе, без отдельного обращения к БД.
   const project = await db
     .select()
     .from(projects)
@@ -432,7 +431,6 @@ export async function updateTaskById(
   role: Role,
 ) {
   return db.transaction(async (tx) => {
-    // Сохраняем для воркера возможность менять только статус, даже при вызове сервиса в обход маршрута.
     if (
       role === ROLES.WORKER &&
       Object.keys(data).some((key) => key !== "status")
@@ -443,7 +441,6 @@ export async function updateTaskById(
       });
     }
 
-    // Применяем правила видимости задачи при загрузке записи для изменения.
     const [currentTask] = await tx
       .select()
       .from(tasks)
@@ -459,7 +456,6 @@ export async function updateTaskById(
 
     if (projectChanged) {
       if (role === ROLES.MANAGER) {
-        // Дополнительная проверка нужна менеджеру только при переносе задачи в другой проект.
         if (!(await hasProjectAccess(projectId, actorId, role))) {
           throw createError({
             statusCode: 404,
@@ -541,7 +537,6 @@ export async function updateTaskById(
 }
 
 export async function deleteTaskById(id: string, userId: string, role: Role) {
-  // Применяем правила доступа прямо в DELETE, без отдельного предварительного запроса.
   const accessCondition = getTaskAccessCondition(userId, role);
   const result = await db
     .delete(tasks)
