@@ -108,8 +108,6 @@
 </template>
 
 <script setup lang="ts">
-//todo: implement search and page state in to page route
-
 import { useProjectsStore } from "~/stores/projects";
 import { PROJECTS_PAGINATION } from "~/constants/api";
 import { useProjects } from "~/composables/pages/useProjects";
@@ -136,10 +134,6 @@ const skeletonCount = computed(() =>
   projectsStore.page === 1 && canCreateProject.value
     ? PROJECTS_PAGINATION.LIMIT - 1
     : PROJECTS_PAGINATION.LIMIT,
-);
-
-const paginationTotal = computed(
-  () => projectsStore.total + (canCreateProject.value ? 1 : 0),
 );
 
 await firstLoadProjects();
