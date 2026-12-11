@@ -7,7 +7,10 @@ import {
   taskAssignees,
 } from "~~/server/db/schema";
 import { eq, and, count, desc, inArray } from "drizzle-orm";
-import { getTaskAssignees } from "./task-assignees.service";
+import {
+  getTaskAssignees,
+  getTaskAssigneesByTaskIds,
+} from "./task-assignees.service";
 import { ROLES, type Role } from "~~/server/constants/roles";
 import type { TaskSort } from "../constants/taskSort";
 import { getTaskAccessCondition } from "../policies/task.policy";
@@ -70,32 +73,44 @@ export async function createTask(
   }
 
   const assigneeIds = data.assigneeIds ?? [];
+  const uniqueAssigneeIds = [...new Set(assigneeIds)];
 
-  for (const userId of assigneeIds) {
-    const user = await db.select().from(users).where(eq(users.id, userId));
-
-    if (!user[0]) {
-      throw createError({
-        statusCode: 404,
-        statusMessage: "User not found",
-      });
-    }
-
-    const member = await db
-      .select()
-      .from(projectMembers)
-      .where(
-        and(
-          eq(projectMembers.projectId, data.projectId),
-          eq(projectMembers.userId, userId),
+  if (uniqueAssigneeIds.length) {
+    const [existingUsers, projectMembersList] = await Promise.all([
+      db
+        .select({ id: users.id })
+        .from(users)
+        .where(inArray(users.id, uniqueAssigneeIds)),
+      db
+        .select({ userId: projectMembers.userId })
+        .from(projectMembers)
+        .where(
+          and(
+            eq(projectMembers.projectId, data.projectId),
+            inArray(projectMembers.userId, uniqueAssigneeIds),
+          ),
         ),
-      );
+    ]);
 
-    if (!member[0]) {
-      throw createError({
-        statusCode: 400,
-        statusMessage: "User is not a member of this project",
-      });
+    const existingUserIds = new Set(existingUsers.map((user) => user.id));
+    const projectMemberIds = new Set(
+      projectMembersList.map((member) => member.userId),
+    );
+
+    for (const userId of assigneeIds) {
+      if (!existingUserIds.has(userId)) {
+        throw createError({
+          statusCode: 404,
+          statusMessage: "User not found",
+        });
+      }
+
+      if (!projectMemberIds.has(userId)) {
+        throw createError({
+          statusCode: 400,
+          statusMessage: "User is not a member of this project",
+        });
+      }
     }
   }
 
@@ -183,12 +198,13 @@ export async function getTasks(
 
   const total = totalResult[0]?.count ?? 0;
 
-  const tasksWithAssignees = await Promise.all(
-    taskList.map(async (task) => ({
-      ...task,
-      assignees: await getTaskAssignees(task.id),
-    })),
+  const assigneesByTaskId = await getTaskAssigneesByTaskIds(
+    taskList.map((task) => task.id),
   );
+  const tasksWithAssignees = taskList.map((task) => ({
+    ...task,
+    assignees: assigneesByTaskId.get(task.id) ?? [],
+  }));
 
   return {
     page,

@@ -18,7 +18,7 @@ import {
   sql,
 } from "drizzle-orm";
 import { ROLES, type Role } from "~~/server/constants/roles";
-import { getTaskAssignees } from "./task-assignees.service";
+import { getTaskAssigneesByTaskIds } from "./task-assignees.service";
 import { TASK_STATUSES } from "~~/server/constants/taskStatuses";
 import { deleteImageByUrl } from "~~/server/services/uploads.service";
 import type { ProjectStatus } from "~~/server/constants/projectStatuses";
@@ -368,12 +368,13 @@ export async function getTasksByProjectId(
 
   const total = totalResult[0]?.count ?? 0;
 
-  const tasksWithAssignees = await Promise.all(
-    tasksList.map(async (task) => ({
-      ...task,
-      assignees: await getTaskAssignees(task.id),
-    })),
+  const assigneesByTaskId = await getTaskAssigneesByTaskIds(
+    tasksList.map((task) => task.id),
   );
+  const tasksWithAssignees = tasksList.map((task) => ({
+    ...task,
+    assignees: assigneesByTaskId.get(task.id) ?? [],
+  }));
 
   return {
     page,

@@ -24,7 +24,7 @@ import {
 import { ROLES, type Role } from "~~/server/constants/roles";
 import { TASK_STATUSES } from "~~/server/constants/taskStatuses";
 import { getTaskAccessCondition } from "../policies/task.policy";
-import { getTaskAssignees } from "~~/server/services/task-assignees.service";
+import { getTaskAssigneesByTaskIds } from "~~/server/services/task-assignees.service";
 
 async function getAdminStats() {
   const [
@@ -196,22 +196,17 @@ export async function getDashboardTasks(userId: string, role: Role) {
       .limit(3),
   ]);
 
-  const [recentTasksWithAssignees, upcomingDeadlinesWithAssignees] =
-    await Promise.all([
-      Promise.all(
-        recentTasks.map(async (task) => ({
-          ...task,
-          assignees: await getTaskAssignees(task.id),
-        })),
-      ),
-
-      Promise.all(
-        upcomingDeadlines.map(async (task) => ({
-          ...task,
-          assignees: await getTaskAssignees(task.id),
-        })),
-      ),
-    ]);
+  const assigneesByTaskId = await getTaskAssigneesByTaskIds([
+    ...new Set([...recentTasks, ...upcomingDeadlines].map((task) => task.id)),
+  ]);
+  const recentTasksWithAssignees = recentTasks.map((task) => ({
+    ...task,
+    assignees: assigneesByTaskId.get(task.id) ?? [],
+  }));
+  const upcomingDeadlinesWithAssignees = upcomingDeadlines.map((task) => ({
+    ...task,
+    assignees: assigneesByTaskId.get(task.id) ?? [],
+  }));
 
   return {
     recentTasks: recentTasksWithAssignees,
