@@ -1,16 +1,62 @@
 import { useUsersStore } from "~/stores/users";
 import { useDebouncedFn } from "~/composables/useDebounce";
-import { useUsersApi } from "#imports";
-import { useToast } from "#imports";
+import { useUsersApi, useToast  } from "#imports";
 
 export function useUsers() {
   const usersStore = useUsersStore();
+  const route = useRoute();
+  const router = useRouter();
   const toast = useToast();
   const selectedUserId = ref("");
   const isUserRemoveModalOpen = ref(false);
   const isUserRemoving = ref(false);
 
   const { isLoading: isUsersLoading, run } = useLatestLoading();
+
+  function getRouteState() {
+    const rawPage = Number(route.query.page);
+
+    return {
+      page: Number.isInteger(rawPage) && rawPage > 0 ? rawPage : 1,
+      search: typeof route.query.search === "string" ? route.query.search : "",
+    };
+  }
+
+  function applyRouteState(state = getRouteState()) {
+    usersStore.$patch(state);
+  }
+
+  function syncRouteState() {
+    void router.replace({
+      query: {
+        ...route.query,
+        page: usersStore.page === 1 ? undefined : String(usersStore.page),
+        search: usersStore.search || undefined,
+      },
+    });
+  }
+
+  applyRouteState();
+
+  watch(
+    () => [usersStore.page, usersStore.search],
+    syncRouteState,
+  );
+
+  watch(
+    () => route.query,
+    () => {
+      const previous = JSON.stringify([usersStore.page, usersStore.search]);
+      const state = getRouteState();
+
+      applyRouteState(state);
+
+      if (previous !== JSON.stringify([state.page, state.search])) {
+        void load(state.page);
+      }
+    },
+    { deep: true },
+  );
 
   async function load(page?: number) {
     try {
@@ -31,7 +77,7 @@ export function useUsers() {
         "users",
         async () => {
           await Promise.all([
-            usersStore.loadAllUsers(),
+            usersStore.loadAllUsers(usersStore.page),
             usersStore.loadUsersStats(),
           ]);
         },
@@ -54,6 +100,7 @@ export function useUsers() {
 
   function clearSearchInput() {
     usersStore.resetSearch();
+
     return load();
   }
 
@@ -65,12 +112,14 @@ export function useUsers() {
     try {
       try {
         await deleteUser(selectedUserId.value);
-      } catch (e: any) {
+      } catch (error) {
         toast.add({
           title: "Failed to delete user",
-          description: e.statusMessage,
+          description:
+            error instanceof Error ? error.message : "Failed to delete user",
           color: "error",
         });
+
         return;
       }
 
@@ -95,6 +144,7 @@ export function useUsers() {
     selectedUserId.value = userId;
     isUserRemoveModalOpen.value = true;
   }
+
   return {
     onFirstLoadUsers,
     updateUsersPage,
