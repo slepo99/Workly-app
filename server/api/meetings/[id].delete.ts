@@ -1,5 +1,5 @@
 import { deleteMeetingById } from "~~/server/services/meetings.service";
-import { ROLE_GROUPS } from "~~/server/constants/roles";
+import { ROLE_GROUPS, type Role } from "~~/server/constants/roles";
 import { requireRole } from "~~/server/utils/requireRole";
 
 export default defineEventHandler(async (event) => {
@@ -13,7 +13,12 @@ export default defineEventHandler(async (event) => {
     });
   }
 
-  const meeting = await deleteMeetingById(id, user.id);
+  // Даже администратор может удалить митинг, только если он указан его участником.
+  const meeting = await deleteMeetingById(
+    id,
+    user.id,
+    user.role as Role,
+  );
 
   if (!meeting) {
     throw createError({

@@ -11,6 +11,7 @@ import { getTaskAssignees } from "./task-assignees.service";
 import { ROLES, type Role } from "~~/server/constants/roles";
 import type { TaskSort } from "../constants/taskSort";
 import { getTaskAccessCondition } from "../policies/task.policy";
+import { getProjectAccessCondition, hasProjectAccess } from "../policies/project.policy";
 import {
   createTaskLogs,
   type DbTransaction,
@@ -38,19 +39,29 @@ type UpdateTaskInput = {
   endDate?: Date;
 };
 
-export async function createTask(data: {
-  projectId: string;
-  assigneeIds?: string[];
-  title: string;
-  description?: string;
-  status?: string;
-  startDate?: Date;
-  endDate?: Date;
-}) {
+export async function createTask(
+  data: {
+    projectId: string;
+    assigneeIds?: string[];
+    title: string;
+    description?: string;
+    status?: string;
+    startDate?: Date;
+    endDate?: Date;
+  },
+  userId: string,
+  role: Role,
+) {
+  // Проверяем членство в проекте в уже существующем запросе, без отдельного обращения к БД.
   const project = await db
     .select()
     .from(projects)
-    .where(eq(projects.id, data.projectId));
+    .where(
+      and(
+        eq(projects.id, data.projectId),
+        getProjectAccessCondition(userId, role),
+      ),
+    );
 
   if (!project[0]) {
     throw createError({
@@ -418,12 +429,25 @@ export async function updateTaskById(
   id: string,
   data: UpdateTaskInput,
   actorId: string,
+  role: Role,
 ) {
   return db.transaction(async (tx) => {
+    // Сохраняем для воркера возможность менять только статус, даже при вызове сервиса в обход маршрута.
+    if (
+      role === ROLES.WORKER &&
+      Object.keys(data).some((key) => key !== "status")
+    ) {
+      throw createError({
+        statusCode: 403,
+        statusMessage: "Workers can only update task status",
+      });
+    }
+
+    // Применяем правила видимости задачи при загрузке записи для изменения.
     const [currentTask] = await tx
       .select()
       .from(tasks)
-      .where(eq(tasks.id, id))
+      .where(and(eq(tasks.id, id), getTaskAccessCondition(actorId, role)))
       .limit(1);
 
     if (!currentTask) {
@@ -434,17 +458,27 @@ export async function updateTaskById(
     const projectChanged = projectId !== currentTask.projectId;
 
     if (projectChanged) {
-      const [project] = await tx
-        .select({ id: projects.id })
-        .from(projects)
-        .where(eq(projects.id, projectId))
-        .limit(1);
+      if (role === ROLES.MANAGER) {
+        // Дополнительная проверка нужна менеджеру только при переносе задачи в другой проект.
+        if (!(await hasProjectAccess(projectId, actorId, role))) {
+          throw createError({
+            statusCode: 404,
+            statusMessage: "Project not found",
+          });
+        }
+      } else {
+        const [project] = await tx
+          .select({ id: projects.id })
+          .from(projects)
+          .where(eq(projects.id, projectId))
+          .limit(1);
 
-      if (!project) {
-        throw createError({
-          statusCode: 404,
-          statusMessage: "Project not found",
-        });
+        if (!project) {
+          throw createError({
+            statusCode: 404,
+            statusMessage: "Project not found",
+          });
+        }
       }
     }
 
@@ -506,8 +540,13 @@ export async function updateTaskById(
   });
 }
 
-export async function deleteTaskById(id: string) {
-  const result = await db.delete(tasks).where(eq(tasks.id, id)).returning();
+export async function deleteTaskById(id: string, userId: string, role: Role) {
+  // Применяем правила доступа прямо в DELETE, без отдельного предварительного запроса.
+  const accessCondition = getTaskAccessCondition(userId, role);
+  const result = await db
+    .delete(tasks)
+    .where(and(eq(tasks.id, id), accessCondition))
+    .returning();
 
   return result[0];
 }

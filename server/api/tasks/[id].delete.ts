@@ -1,9 +1,10 @@
 import { deleteTaskById } from "~~/server/services/tasks.service";
 import { ROLE_GROUPS } from "~~/server/constants/roles";
+import type { Role } from "~~/server/constants/roles";
 import { requireRole } from "~~/server/utils/requireRole";
 
 export default defineEventHandler(async (event) => {
-  await requireRole(event, ROLE_GROUPS.MANAGEMENT);
+  const currentUser = await requireRole(event, ROLE_GROUPS.MANAGEMENT);
   const id = getRouterParam(event, "id");
 
   if (!id) {
@@ -13,7 +14,12 @@ export default defineEventHandler(async (event) => {
     });
   }
 
-  const task = await deleteTaskById(id);
+  // Применяем правила доступа к задаче непосредственно в запросе DELETE.
+  const task = await deleteTaskById(
+    id,
+    currentUser.id,
+    currentUser.role as Role,
+  );
 
   if (!task) {
     throw createError({

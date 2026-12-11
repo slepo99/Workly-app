@@ -65,8 +65,8 @@ export async function getUsers(page: number, limit: number, search: string) {
 export async function createUser(data: {
   name: string;
   email: string;
-  position?: string;
-  avatar?: string;
+  position?: string | null;
+  avatar?: string | null;
 }) {
   const [user] = await db
     .insert(users)

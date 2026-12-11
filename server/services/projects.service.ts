@@ -223,17 +223,25 @@ export async function getProjectById(id: string, userId: string, role: Role) {
 
 export async function updateProjectById(
   id: string,
+  userId: string,
+  role: Role,
   data: {
     name?: string;
     description?: string;
     status?: string;
-    image?: string;
+    image?: string | null;
   },
 ) {
+  // Проверяем доступ менеджера в уже существующих запросах чтения и записи.
   const [oldProject] = await db
     .select()
     .from(projects)
-    .where(eq(projects.id, id));
+    .where(
+      and(
+        eq(projects.id, id),
+        getProjectAccessCondition(userId, role),
+      ),
+    );
 
   if (!oldProject) {
     return undefined;
@@ -245,7 +253,12 @@ export async function updateProjectById(
       ...data,
       updatedAt: new Date(),
     })
-    .where(eq(projects.id, id))
+    .where(
+      and(
+        eq(projects.id, id),
+        getProjectAccessCondition(userId, role),
+      ),
+    )
     .returning();
 
   if ("image" in data && oldProject.image && data.image !== oldProject.image) {
@@ -255,10 +268,20 @@ export async function updateProjectById(
   return updatedProject;
 }
 
-export async function deleteProjectById(id: string) {
+export async function deleteProjectById(
+  id: string,
+  userId: string,
+  role: Role,
+) {
+  // Ограничиваем удаление условием SQL; для админов проверка членства не применяется.
   const [deletedProject] = await db
     .delete(projects)
-    .where(eq(projects.id, id))
+    .where(
+      and(
+        eq(projects.id, id),
+        getProjectAccessCondition(userId, role),
+      ),
+    )
     .returning();
 
   if (!deletedProject) {
@@ -363,11 +386,21 @@ export async function getTasksByProjectId(
   };
 }
 
-export async function getAvailableUsersByProjectId(projectId: string) {
+export async function getAvailableUsersByProjectId(
+  projectId: string,
+  userId: string,
+  role: Role,
+) {
+  // Проверяем доступ к проекту в уже существующем запросе.
   const [currentProject] = await db
     .select()
     .from(projects)
-    .where(eq(projects.id, projectId));
+    .where(
+      and(
+        eq(projects.id, projectId),
+        getProjectAccessCondition(userId, role),
+      ),
+    );
 
   if (!currentProject) {
     throw createError({

@@ -130,7 +130,13 @@ export default defineEventHandler(async (event) => {
     });
   }
 
-  const task = await updateTaskById(id, data, currentUser.id);
+  // Передаём роль, чтобы проверить доступ к проекту и ограничить воркера изменением статуса.
+  const task = await updateTaskById(
+    id,
+    data,
+    currentUser.id,
+    currentUser.role as Role,
+  );
 
   if (!task) {
     throw createError({

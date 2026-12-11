@@ -3,6 +3,7 @@ import { getRouterParam, readBody } from "h3";
 import {
   ROLE_ASSIGNMENTS,
   ROLE_GROUPS,
+  ROLES,
   type Role,
 } from "~~/server/constants/roles";
 import { getUserById, updateUserRole } from "~~/server/services/users.service";
@@ -38,7 +39,10 @@ export default defineEventHandler(async (event) => {
 
   const allowedRoles = ROLE_ASSIGNMENTS[currentRole];
 
-  const canManageTarget = allowedRoles.includes(targetRole);
+  // Админ может понизить собственную роль; последующие запросы уже используют новую роль.
+  const canManageTarget =
+    (currentRole === ROLES.ADMIN && currentUser.id === userId) ||
+    allowedRoles.includes(targetRole);
   const canAssignRole = allowedRoles.includes(data.role);
 
   if (!canManageTarget || !canAssignRole) {

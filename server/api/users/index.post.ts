@@ -4,7 +4,8 @@ import { ROLE_GROUPS } from "~~/server/constants/roles";
 import { requireRole } from "~~/server/utils/requireRole";
 
 export default defineEventHandler(async (event) => {
-  await requireRole(event, ROLE_GROUPS.MANAGEMENT);
+  // Создавать учётные записи могут только администраторы и суперадминистраторы.
+  await requireRole(event, ROLE_GROUPS.ADMINS);
   const body = await readBody(event);
 
   const data = createUserSchema.parse(body);

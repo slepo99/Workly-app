@@ -10,6 +10,7 @@ import {
 
 import { getProjectAccessCondition } from "~~/server/policies/project.policy";
 import type { Role } from "~~/server/constants/roles";
+import { ROLES } from "~~/server/constants/roles";
 import type {
   CreateMeetingData,
   UpdateMeetingData,
@@ -185,15 +186,33 @@ export async function updateMeetingById(
   id: string,
   userId: string,
   data: UpdateMeetingData,
+  role: Role,
 ) {
   return await db.transaction(async (tx) => {
+    // Администратор может управлять митингом, только если он указан его участником.
+    const participantAccess = exists(
+      tx
+        .select({ id: meetingAssignees.id })
+        .from(meetingAssignees)
+        .where(
+          and(
+            eq(meetingAssignees.meetingId, meetings.id),
+            eq(meetingAssignees.userId, userId),
+          ),
+        ),
+    );
+    const meetingAccess =
+      role === ROLES.ADMIN || role === ROLES.SUPERADMIN
+        ? participantAccess
+        : eq(meetings.createdBy, userId);
+
     const [existingMeeting] = await tx
       .select({
         id: meetings.id,
         projectId: meetings.projectId,
       })
       .from(meetings)
-      .where(and(eq(meetings.id, id), eq(meetings.createdBy, userId)));
+      .where(and(eq(meetings.id, id), meetingAccess));
 
     if (!existingMeeting) {
       return null;
@@ -248,10 +267,31 @@ export async function updateMeetingById(
   });
 }
 
-export async function deleteMeetingById(id: string, userId: string) {
+export async function deleteMeetingById(
+  id: string,
+  userId: string,
+  role: Role,
+) {
+  // Проверяем участие в митинге в SQL, без отдельного запроса перед удалением.
+  const participantAccess = exists(
+    db
+      .select({ id: meetingAssignees.id })
+      .from(meetingAssignees)
+      .where(
+        and(
+          eq(meetingAssignees.meetingId, meetings.id),
+          eq(meetingAssignees.userId, userId),
+        ),
+      ),
+  );
+  const meetingAccess =
+    role === ROLES.ADMIN || role === ROLES.SUPERADMIN
+      ? participantAccess
+      : eq(meetings.createdBy, userId);
+
   const [deletedMeeting] = await db
     .delete(meetings)
-    .where(and(eq(meetings.id, id), eq(meetings.createdBy, userId)))
+    .where(and(eq(meetings.id, id), meetingAccess))
     .returning({ id: meetings.id });
 
   return deletedMeeting ?? null;

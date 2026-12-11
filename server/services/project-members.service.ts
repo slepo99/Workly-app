@@ -1,7 +1,8 @@
 import { db } from "~~/server/db";
 import { projectMembers, projects, users } from "~~/server/db/schema";
-import { eq, inArray, and } from "drizzle-orm";
+import { eq, inArray, and, exists } from "drizzle-orm";
 import { type Role, ROLES } from "~~/server/constants/roles";
+import { getProjectAccessCondition } from "~~/server/policies/project.policy";
 
 export async function createProjectMembers(data: {
   projectId: string;
@@ -9,11 +10,17 @@ export async function createProjectMembers(data: {
     userId: string;
     role: string;
   }[];
-}) {
+}, userId: string, userRole: Role) {
+  // Проверяем существование проекта и доступ пользователя одним запросом к БД.
   const [project] = await db
     .select()
     .from(projects)
-    .where(eq(projects.id, data.projectId));
+    .where(
+      and(
+        eq(projects.id, data.projectId),
+        getProjectAccessCondition(userId, userRole),
+      ),
+    );
 
   if (!project) {
     throw createError({
@@ -61,7 +68,25 @@ export async function updateProjectMemberRole(
   projectId: string,
   userId: string,
   role: string,
+  actorId: string,
+  actorRole: Role,
 ) {
+  // Включаем проверку членства менеджера в UPDATE, не выполняя отдельный запрос.
+  const projectAccess =
+    actorRole === ROLES.ADMIN || actorRole === ROLES.SUPERADMIN
+      ? undefined
+      : exists(
+          db
+            .select({ id: projectMembers.id })
+            .from(projectMembers)
+            .where(
+              and(
+                eq(projectMembers.projectId, projectId),
+                eq(projectMembers.userId, actorId),
+              ),
+            ),
+        );
+
   const [updatedMember] = await db
     .update(projectMembers)
     .set({ role })
@@ -69,6 +94,7 @@ export async function updateProjectMemberRole(
       and(
         eq(projectMembers.projectId, projectId),
         eq(projectMembers.userId, userId),
+        projectAccess,
       ),
     )
     .returning();
@@ -116,40 +142,34 @@ export async function deleteProjectMember(
   }
 
   if (ROLES.MANAGER === currentUserRole) {
+    // Не даём менеджеру удалить себя из проекта и оставить проект без ответственного менеджера.
     if (memberToDelete.userId === currentUserId) {
       throw createError({
         statusCode: 403,
-        statusMessage: "You can not remove yourself",
+        statusMessage: "Managers cannot remove themselves from a project",
       });
     }
 
-    const [managerMembership] = await db
-      .select()
-      .from(projectMembers)
-      .where(
-        and(
-          eq(projectMembers.projectId, memberToDelete.projectId),
-          eq(projectMembers.userId, currentUserId),
+    // Проверяем членство в проекте прямо в DELETE, без дополнительного обращения к БД.
+    const managerMembership = exists(
+      db
+        .select({ id: projectMembers.id })
+        .from(projectMembers)
+        .where(
+          and(
+            eq(projectMembers.projectId, memberToDelete.projectId),
+            eq(projectMembers.userId, currentUserId),
+          ),
         ),
-      );
-
-    if (!managerMembership) {
-      throw createError({
-        statusCode: 403,
-        statusMessage: "Forbidden",
-      });
-    }
+    );
 
     const [deletedMember] = await db
       .delete(projectMembers)
-      .where(eq(projectMembers.id, memberId))
+      .where(and(eq(projectMembers.id, memberId), managerMembership))
       .returning();
 
     if (!deletedMember) {
-      throw createError({
-        statusCode: 404,
-        statusMessage: "Project member not found",
-      });
+      throw createError({ statusCode: 403, statusMessage: "Forbidden" });
     }
 
     return deletedMember;

@@ -1,6 +1,6 @@
 import { updateMeetingById } from "~~/server/services/meetings.service";
 import { updateMeetingSchema } from "~~/server/validation/meetings.schema";
-import { ROLE_GROUPS } from "~~/server/constants/roles";
+import { ROLE_GROUPS, type Role } from "~~/server/constants/roles";
 import { requireRole } from "~~/server/utils/requireRole";
 
 export default defineEventHandler(async (event) => {
@@ -18,7 +18,13 @@ export default defineEventHandler(async (event) => {
   const body = await readBody(event);
   const data = updateMeetingSchema.parse(body);
 
-  const meeting = await updateMeetingById(id, user.id, data);
+  // Даже администратор может изменить митинг, только если он указан его участником.
+  const meeting = await updateMeetingById(
+    id,
+    user.id,
+    data,
+    user.role as Role,
+  );
 
   if (!meeting) {
     throw createError({
