@@ -1,4 +1,5 @@
 import { useProjectsStore } from "~/stores/projects";
+import { useAuthStore } from "~/stores/auth";
 import { useDebouncedFn } from "~/composables/useDebounce";
 import { PROJECT_STATUSES, type ProjectStatus } from "~/constants/projectStatuses";
 
@@ -7,6 +8,7 @@ const VALID_STATUSES = new Set<string>(Object.values(PROJECT_STATUSES));
 
 export function useProjects() {
   const projectsStore = useProjectsStore();
+  const authStore = useAuthStore();
   const route = useRoute();
   const router = useRouter();
   const toast = useToast();
@@ -46,6 +48,8 @@ export function useProjects() {
   }
 
   function syncRouteState() {
+    if (!authStore.isAuthenticated) return;
+
     void router.replace({
       query: {
         ...route.query,

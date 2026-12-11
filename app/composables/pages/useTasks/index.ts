@@ -1,4 +1,5 @@
 import { useTasksStore } from "~/stores/tasks";
+import { useAuthStore } from "~/stores/auth";
 import { useDebouncedFn } from "~/composables/useDebounce";
 import { TASK_STATUSES, type TaskStatus } from "~/constants/taskStatuses";
 import { TASK_SORT_FIELDS } from "~/constants/taskSort";
@@ -16,6 +17,7 @@ const VALID_SORTS = new Set<string>(Object.values(TASK_SORT_FIELDS));
 
 export function useTasks() {
   const tasksStore = useTasksStore();
+  const authStore = useAuthStore();
   const route = useRoute();
   const router = useRouter();
   const toast = useToast();
@@ -63,6 +65,8 @@ export function useTasks() {
   }
 
   function syncRouteState() {
+    if (!authStore.isAuthenticated) return;
+
     void router.replace({
       query: {
         ...route.query,
