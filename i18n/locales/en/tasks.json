@@ -1,0 +1,33 @@
+{
+  "tasks": {
+    "page": {
+      "title": "Tasks",
+      "subtitle": "Manage tasks across all projects",
+      "search": "Search tasks...",
+      "clearSearch": "Clear search",
+      "allStatuses": "All statuses",
+      "sortBy": "Sort:",
+      "sort": {
+        "endDate": "End date",
+        "status": "Status",
+        "title": "Title"
+      },
+      "empty": "No tasks found",
+      "toast": {
+        "error": "Error",
+        "loadFailed": "Error loading tasks"
+      }
+    },
+    "group": {
+      "projectImageAlt": "{name} project image",
+      "progressCount": "{completed} of {total}",
+      "completedPercent": "{percent}% completed",
+      "toggleProjectTasks": "Toggle project tasks",
+      "deadline": {
+        "low": "Low",
+        "medium": "Medium",
+        "high": "High"
+      }
+    }
+  }
+}

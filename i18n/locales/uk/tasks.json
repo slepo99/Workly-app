@@ -1,0 +1,33 @@
+{
+  "tasks": {
+    "page": {
+      "title": "Завдання",
+      "subtitle": "Керуйте завданнями в усіх проєктах",
+      "search": "Пошук завдань...",
+      "clearSearch": "Очистити пошук",
+      "allStatuses": "Усі статуси",
+      "sortBy": "За:",
+      "sort": {
+        "endDate": "Терміном",
+        "status": "Статусом",
+        "title": "Назвою"
+      },
+      "empty": "Завдань не знайдено",
+      "toast": {
+        "error": "Помилка",
+        "loadFailed": "Не вдалося завантажити завдання"
+      }
+    },
+    "group": {
+      "projectImageAlt": "Зображення проєкту {name}",
+      "progressCount": "{completed} із {total}",
+      "completedPercent": "Виконано {percent}%",
+      "toggleProjectTasks": "Згорнути або розгорнути завдання проєкту",
+      "deadline": {
+        "low": "Низький",
+        "medium": "Середній",
+        "high": "Високий"
+      }
+    }
+  }
+}

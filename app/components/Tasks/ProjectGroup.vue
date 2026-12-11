@@ -9,10 +9,10 @@
           <img
             v-if="groupedTasks.image"
             :src="groupedTasks.image"
-            alt="Workly"
+            :alt="t('tasks.group.projectImageAlt', { name: groupedTasks.name })"
             class="h-12 w-16 shrink-0 rounded object-cover sm:h-14 sm:w-20"
-          />
-          <!-- todo: move to no-image ui component -->
+          >
+          <!-- todo: replace next code with <UIAppImage component -->
           <div
             v-else
             class="flex h-12 w-16 shrink-0 rounded object-cover sm:h-14 sm:w-20 items-center justify-center rounded-xl border border-dashed border-neutral-300 text-muted dark:border-neutral-600"
@@ -27,7 +27,7 @@
 
             <p class="whitespace-nowrap text-xs text-muted sm:text-sm">
               {{
-                `${getTasksComletionRate(groupedTasks.tasks).completedTasks} of ${groupedTasks.tasks.length}`
+                t("tasks.group.progressCount", { completed: getTasksComletionRate(groupedTasks.tasks).completedTasks, total: groupedTasks.tasks.length })
               }}
             </p>
           </div>
@@ -45,7 +45,7 @@
             class="hidden w-50 sm:block"
           >
             <template #status="{ percent }">
-              <div class="w-full">{{ percent }}% completed</div>
+              <div class="w-full">{{ t("tasks.group.completedPercent", { percent }) }}</div>
             </template>
           </UProgress>
 
@@ -53,7 +53,7 @@
             :icon="isOpen ? 'i-lucide-chevron-up' : 'i-lucide-chevron-down'"
             variant="ghost"
             color="neutral"
-            aria-label="Toggle project tasks"
+            :aria-label="t('tasks.group.toggleProjectTasks')"
             class="shrink-0"
           />
         </div>
@@ -69,7 +69,7 @@
         size="sm"
       >
         <template #status="{ percent }">
-          <div class="w-full text-xs">{{ percent }}% completed</div>
+          <div class="w-full text-xs">{{ t("tasks.group.completedPercent", { percent }) }}</div>
         </template>
       </UProgress>
     </div>
@@ -81,8 +81,8 @@
         class="border-t border-default bg-default"
       >
         <div
-          @click="openTask(task.id)"
           class="flex flex-col gap-3 border-b border-default p-3 transition-colors hover:bg-elevated sm:grid sm:grid-cols-12 sm:items-center sm:gap-4"
+          @click="openTask(task.id)"
         >
           <div
             class="flex min-w-0 flex-col gap-3 sm:col-span-9 sm:grid sm:grid-cols-9 sm:items-center sm:gap-4"
@@ -120,7 +120,7 @@
                 class="w-fit shrink-0"
                 :color="getTaskTermination(task.endDate).color"
               >
-                {{ getTaskTermination(task.endDate).label }}
+                {{ t(`tasks.group.deadline.${getTaskTermination(task.endDate).label}`) }}
               </UBadge>
             </div>
           </div>
@@ -158,12 +158,15 @@ import type { GroupedTasksProjectModel } from "~/composables/api/useTasksApi/typ
 
 const { getTaskStatusLabel, getTaskTermination, getTaskStatusBageColor } =
   useStatuses();
+
+const { t } = useI18n();
 const { getTasksComletionRate } = useTasksProjectGroup(); // todo: move to composable
 
 function openTask(taskId: string) {
   return navigateTo(`/tasks/${taskId}`);
 }
-const props = defineProps<{
+
+defineProps<{
   groupedTasks: GroupedTasksProjectModel;
 }>();
 

@@ -19,6 +19,7 @@ export function useTasks() {
   const route = useRoute();
   const router = useRouter();
   const toast = useToast();
+  const { t } = useI18n();
   const isStatusSelectOpen = ref(false);
   const { isLoading: isTasksLoading, run } = useLatestLoading();
 
@@ -114,8 +115,8 @@ export function useTasks() {
       await run(() => tasksStore.loadGroupedTasks(page));
     } catch {
       toast.add({
-        title: "Error",
-        description: "Error loading tasks",
+        title: t("tasks.page.toast.error"),
+        description: t("tasks.page.toast.loadFailed"),
         color: "error",
       });
     }
@@ -144,20 +145,20 @@ export function useTasks() {
 
   const updateTasksPage = (page: number) => load(page);
 
-  const tasksSortOptions: TaskSortOption[] = [
+  const tasksSortOptions = computed<TaskSortOption[]>(() => [
     {
-      label: "End date",
+      label: t("tasks.page.sort.endDate"),
       value: TASK_SORT_FIELDS.END_DATE,
     },
     {
-      label: "Status",
+      label: t("tasks.page.sort.status"),
       value: TASK_SORT_FIELDS.STATUS,
     },
     {
-      label: "Title",
+      label: t("tasks.page.sort.title"),
       value: TASK_SORT_FIELDS.TITLE,
     },
-  ];
+  ]);
 
   return {
     firstLoadGroupedTasks,

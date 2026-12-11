@@ -36,6 +36,7 @@ export default defineNuxtConfig({
           "en/dashboard.json",
           "en/projects.json",
           "en/project.json",
+          "en/tasks.json",
         ],
       },
       {
@@ -46,6 +47,7 @@ export default defineNuxtConfig({
           "uk/dashboard.json",
           "uk/projects.json",
           "uk/project.json",
+          "uk/tasks.json",
         ],
       },
     ],

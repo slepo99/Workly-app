@@ -2,9 +2,9 @@
   <div>
     <UPage>
       <div>
-        <h1 class="text-2xl font-semibold">Tasks</h1>
+        <h1 class="text-2xl font-semibold">{{ t("tasks.page.title") }}</h1>
 
-        <p class="mt-1 text-sm text-muted">Manage tasks across all projects</p>
+        <p class="mt-1 text-sm text-muted">{{ t("tasks.page.subtitle") }}</p>
       </div>
       <div
         class="mt-4 flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between"
@@ -14,7 +14,7 @@
           icon="i-lucide-search"
           size="lg"
           variant="soft"
-          placeholder="Search tasks..."
+          :placeholder="t('tasks.page.search')"
           class="w-full lg:w-72 lg:shrink-0"
           :ui="{
             base: 'rounded-full',
@@ -27,7 +27,7 @@
               variant="link"
               size="sm"
               icon="i-lucide-circle-x"
-              aria-label="Clear input"
+              :aria-label="t('tasks.page.clearSearch')"
               @click="clearSearchInput"
             />
           </template>
@@ -42,7 +42,7 @@
             size="lg"
             :items="getTaskStatuses"
             multiple
-            placeholder="All statuses"
+            :placeholder="t('tasks.page.allStatuses')"
             value-key="value"
             label-key="label"
             color="neutral"
@@ -62,7 +62,8 @@
             color="neutral"
             class="min-w-0 lg:w-56"
             :ui="{
-              base: 'ps-23! md:ps-21! focus-visible:outline-none focus-visible:ring-accented',
+              base: 'ps-18! overflow-hidden focus-visible:outline-none focus-visible:ring-accented',
+              value: 'min-w-0 flex-1 truncate',
             }"
             @update:model-value="onSortSelectChange"
           >
@@ -70,7 +71,7 @@
               <div class="flex items-center gap-1">
                 <UIcon name="i-lucide-arrow-down-up" />
 
-                <span class="whitespace-nowrap text-muted"> Sort by: </span>
+                <span class="whitespace-nowrap text-muted">{{ t("tasks.page.sortBy") }}</span>
               </div>
             </template>
           </USelect>
@@ -93,7 +94,7 @@
         v-if="!isTasksLoading && !tasksStore.groupedTasks.length"
         class="mt-8 flex items-center justify-center"
       >
-        <span class="text-3xl">No tasks found</span>
+        <span class="text-3xl">{{ t("tasks.page.empty") }}</span>
       </div>
       <div
         v-if="
@@ -120,6 +121,7 @@ import { useTasksStore } from "~/stores/tasks";
 import { useStatuses } from "~/composables/useStatuses";
 import { GROUPED_TASKS_PAGINATION } from "~/constants/api";
 
+const { t } = useI18n();
 const tasksStore = useTasksStore();
 
 const {
