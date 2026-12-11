@@ -9,6 +9,7 @@
     },
     "taskActivity": {
       "title": "Recent task activity",
+      "noDueDate": "No due date",
       "priority": {
         "high": "High",
         "medium": "Medium",

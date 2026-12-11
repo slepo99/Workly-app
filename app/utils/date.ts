@@ -1,5 +1,9 @@
-export const formatDate = (date: string | Date) => {
+export const formatDate = (date: string | Date | null | undefined) => {
+  if (!date) return "";
+
   const value = new Date(date);
+
+  if (Number.isNaN(value.getTime())) return "";
 
   const year = value.getFullYear();
   const month = String(value.getMonth() + 1).padStart(2, "0");

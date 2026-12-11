@@ -27,7 +27,9 @@
         <div class="flex items-center justify-between mt-4">
           <div class="flex items-center gap-2">
             <UIcon name="i-lucide-calendar-clock" class="mr-1" />
-            <span class="text-sm">{{ formatDate(String(task.endDate)) }}</span>
+            <span class="text-sm">
+              {{ formatDate(task.endDate) || t("dashboard.taskActivity.noDueDate") }}
+            </span>
           </div>
           <UBadge
             v-if="task.status !== TASK_STATUSES.COMPLETED"

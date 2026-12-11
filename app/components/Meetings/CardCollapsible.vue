@@ -22,11 +22,15 @@
           </div>
           <div class="flex items-center gap-1">
             <UIcon name="i-lucide-calendar-chevrons-right" />
-            <span class="text-sm"
-              >{{ formatDate(meeting.startAt) }} ·
-              {{ formatTime(meeting.startAt) }} -
-              {{ formatTime(meeting.endAt) }}</span
-            >
+            <span class="text-sm">
+              {{
+                formatDateRange(
+                  meeting.startAt,
+                  meeting.endAt,
+                  locale === "uk" ? "uk-UA" : "en-US",
+                )
+              }}
+            </span>
           </div>
         </div>
         <div class="flex items-center">
@@ -128,7 +132,6 @@
         </div>
       </div>
     </div>
-
     <template #content>
       <div class="border-t border-default bg-default p-3 sm:p-4 bg-elevated">
         <div class="flex flex-col gap-2">
@@ -229,7 +232,7 @@ const emit = defineEmits<{
 }>();
 
 const authStore = useAuthStore();
-const { t } = useI18n();
+const { t, locale } = useI18n();
 const { getMeetingStatusLabel } = useStatuses();
 const { copy, copied } = useClipboard();
 const tooltipOpen = ref(false);

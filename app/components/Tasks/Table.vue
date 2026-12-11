@@ -11,6 +11,8 @@
       :columns="columns"
       :ui="{
         root: 'max-h-[500px] overflow-y-auto scrollbar-thin border border-default rounded-b-lg',
+        th: 'px-2 py-3',
+        td: 'px-2 py-3',
       }"
     >
       <template #empty>
@@ -125,7 +127,7 @@ const columns = computed<TableColumn<TasksModel>[]>(() => {
           labelKey: "label",
           size: "sm",
           color: "neutral",
-          class: "w-36",
+          class: "w-24",
 
           ui: {
             base: `rounded-full ${
@@ -232,7 +234,7 @@ const columns = computed<TableColumn<TasksModel>[]>(() => {
           "aria-label": t("tasks.table.viewTask"),
           color: "neutral",
           variant: "ghost",
-          size: "sm",
+          size: "xs",
 
           onClick: () => {
             router.push(`/tasks/${row.original.id}`);
@@ -262,7 +264,7 @@ const columns = computed<TableColumn<TasksModel>[]>(() => {
                     "aria-label": t("tasks.table.editTask"),
                     color: "neutral",
                     variant: "ghost",
-                    size: "sm",
+                    size: "xs",
 
                     onClick: () => {
                       emit("edit-task", row.original.id);
@@ -280,7 +282,7 @@ const columns = computed<TableColumn<TasksModel>[]>(() => {
                     "aria-label": t("tasks.table.deleteTask"),
                     color: "error",
                     variant: "ghost",
-                    size: "sm",
+                    size: "xs",
 
                     onClick: () => {
                       emit("delete", row.original.id);

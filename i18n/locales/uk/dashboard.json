@@ -8,6 +8,7 @@
       "tasksComplited": "Виконані завдання"
     },
     "taskActivity": {
+      "noDueDate": "Без терміну",
       "title": "Остання активність завдань",
       "priority": {
         "high": "Високий",
