@@ -1,4 +1,3 @@
-//todo: change intrfaces name to model and word => example Login -> LoginModel
 import type { ROLE } from "~/constants/roles";
 export interface Login {
   email: string;

@@ -5,7 +5,7 @@ import type {
   Register,
 } from "~~/app/composables/api/useAuthApi/types";
 import { useResetStores } from "~/composables/useResetStores";
-//todo: Logout does not clear all project statement
+
 interface AuthStateModel {
   user: null | AuthUser;
   isLoading: boolean;

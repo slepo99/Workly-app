@@ -120,8 +120,6 @@ export function useMeetingsEdit(
   async function editMeeting() {
     const changedFields = getChangedFields();
 
-    isSaving.value = true;
-
     if (Object.keys(changedFields).length === 0) {
       toast.add({
         title: t("meetings.toast.noChanges"),
@@ -133,6 +131,7 @@ export function useMeetingsEdit(
       return;
     }
 
+    isSaving.value = true;
     const { patchMeeting } = useMeetingsApi();
 
     try {
