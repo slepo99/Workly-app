@@ -31,12 +31,22 @@ export default defineNuxtConfig({
       {
         code: "en",
         name: "English",
-        files: ["en.json", "en/dashboard.json", "en/projects.json"],
+        files: [
+          "en.json",
+          "en/dashboard.json",
+          "en/projects.json",
+          "en/project.json",
+        ],
       },
       {
         code: "uk",
         name: "Українська",
-        files: ["uk.json", "uk/dashboard.json", "uk/projects.json"],
+        files: [
+          "uk.json",
+          "uk/dashboard.json",
+          "uk/projects.json",
+          "uk/project.json",
+        ],
       },
     ],
     defaultLocale: "en",

@@ -9,6 +9,7 @@ interface CreateTaskCallbacks {
   onError?: (error: unknown) => void;
   onClose?: () => void;
 }
+
 export function useTaskCreate(
   projectMembers: Ref<ProjectMemberModel[]>,
   project: Ref<ProjectModel>,
@@ -16,6 +17,7 @@ export function useTaskCreate(
   callbacks?: CreateTaskCallbacks,
 ) {
   const toast = useToast();
+  const { t } = useI18n();
 
   const isSaving = ref(false);
 
@@ -51,15 +53,15 @@ export function useTaskCreate(
       resetForm();
       isOpen.value = false;
       toast.add({
-        title: "Task created",
-        description: "Task has been created successfully",
+        title: t("tasks.toast.created"),
+        description: t("tasks.toast.createSuccess"),
         color: "success",
       });
       callbacks?.onUpdated?.();
     } catch (error) {
       toast.add({
-        title: "Error creating task",
-        description: "Failed to create task",
+        title: t("tasks.toast.createFailed"),
+        description: t("tasks.toast.createFailedDescription"),
         color: "error",
       });
       console.error("Error creating task:", error);
@@ -82,15 +84,15 @@ export function useTaskCreate(
     },
   });
 
-  const schema = z.object({
-    title: z.string().min(1, "Task title is required"),
+  const schema = computed(() => z.object({
+    title: z.string().min(1, t("tasks.validation.titleRequired")),
     description: z.string().optional(),
-    status: z.string().min(1, "Status is required"),
+    status: z.string().min(1, t("tasks.validation.statusRequired")),
     assigneeIds: z.array(z.string()),
     startDate: z.string().optional(),
     endDate: z.string().optional(),
     projectId: z.string(),
-  });
+  }));
 
   return {
     memberItems,

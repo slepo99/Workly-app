@@ -93,6 +93,35 @@
       "viewTask": "Переглянути завдання",
       "editTask": "Редагувати завдання",
       "deleteTask": "Видалити завдання"
+    },
+    "form": {
+      "create": "Створити завдання",
+      "edit": "Редагувати завдання",
+      "title": "Назва завдання",
+      "titlePlaceholder": "Назва завдання",
+      "description": "Опис",
+      "descriptionPlaceholder": "Опис завдання",
+      "status": "Статус",
+      "assignees": "Виконавці завдання",
+      "selectAssignees": "Виберіть виконавців",
+      "dateRange": "Період виконання",
+      "cancel": "Скасувати",
+      "save": "Зберегти зміни"
+    },
+    "validation": {
+      "titleRequired": "Вкажіть назву завдання",
+      "statusRequired": "Виберіть статус"
+    },
+    "toast": {
+      "created": "Завдання створено",
+      "createSuccess": "Завдання успішно створено.",
+      "createFailed": "Не вдалося створити завдання",
+      "createFailedDescription": "Не вдалося створити завдання",
+      "updated": "Завдання оновлено",
+      "updateSuccess": "Завдання успішно оновлено.",
+      "updateFailed": "Не вдалося оновити завдання",
+      "updateFailedDescription": "Не вдалося оновити завдання",
+      "loadMembersFailed": "Не вдалося завантажити учасників проєкту"
     }
   },
   "UI": {

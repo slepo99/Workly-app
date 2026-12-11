@@ -3,6 +3,7 @@ import { useProjectStore } from "~/stores/project";
 export function useProjectMembers(projectId: Ref<string>) {
   const projectStore = useProjectStore();
   const toast = useToast();
+  const { t } = useI18n();
 
   const { updateMemberRole, deleteProjectMember } = useProjectMembersApi();
 
@@ -25,8 +26,8 @@ export function useProjectMembers(projectId: Ref<string>) {
       console.error("Failed to load project members:", error);
 
       toast.add({
-        title: "Error",
-        description: "Failed to load project members",
+        title: t("project.toast.error"),
+        description: t("project.members.toast.loadFailed"),
         color: "error",
       });
     }
@@ -39,7 +40,7 @@ export function useProjectMembers(projectId: Ref<string>) {
       console.error("Error loading project members:", error);
 
       toast.add({
-        title: "Failed to refresh project members",
+        title: t("project.members.toast.refreshFailed"),
         color: "warning",
       });
     }
@@ -58,7 +59,7 @@ export function useProjectMembers(projectId: Ref<string>) {
       console.error("Error updating member role:", error);
 
       toast.add({
-        title: "Error updating member role",
+        title: t("project.members.toast.updateRoleFailed"),
         color: "error",
       });
 
@@ -75,12 +76,12 @@ export function useProjectMembers(projectId: Ref<string>) {
 
     try {
       await deleteProjectMember(currentMemberId.value);
-    } catch (error: any) {
+    } catch (error: unknown) {
       console.error("Error removing member:", error);
 
       toast.add({
-        title: "Error removing member",
-        description: error.statusMessage,
+        title: t("project.members.toast.removeFailed"),
+        description: error instanceof Error ? error.message : undefined,
         color: "error",
       });
 

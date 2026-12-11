@@ -4,6 +4,7 @@ import type { TaskStatus } from "~/constants/taskStatuses";
 export function useProjectTasks(projectId: Ref<string>) {
   const projectStore = useProjectStore();
   const toast = useToast();
+  const { t } = useI18n();
 
   const { updateTask, deleteTask } = useTasksApi();
 
@@ -28,7 +29,7 @@ export function useProjectTasks(projectId: Ref<string>) {
       console.error("Failed to load project tasks:", error);
 
       toast.add({
-        title: "Failed to load project tasks",
+        title: t("project.tasks.toast.loadFailed"),
         color: "error",
       });
     }
@@ -39,9 +40,8 @@ export function useProjectTasks(projectId: Ref<string>) {
       await projectStore.loadProjectTasks(projectId.value);
     } catch (error) {
       toast.add({
-        title: "Failed to refresh tasks",
-        description:
-          "Changes were saved, but the task list could not be refreshed.",
+        title: t("project.tasks.toast.refreshFailed"),
+        description: t("project.tasks.toast.refreshFailedDescription"),
         color: "error",
       });
 
@@ -59,7 +59,7 @@ export function useProjectTasks(projectId: Ref<string>) {
         console.error("Error updating task status:", error);
 
         toast.add({
-          title: "Error updating task status",
+          title: t("project.tasks.toast.updateStatusFailed"),
           color: "warning",
         });
 
@@ -78,17 +78,18 @@ export function useProjectTasks(projectId: Ref<string>) {
     try {
       try {
         await deleteTask(currentTaskId.value);
-      } catch (error: any) {
+      } catch (error: unknown) {
         console.error("Error removing task:", error);
 
         toast.add({
-          title: "Error removing task",
-          description: error?.statusMessage,
+          title: t("project.tasks.toast.removeFailed"),
+          description: error instanceof Error ? error.message : undefined,
           color: "warning",
         });
 
         return;
       }
+
       isTaskRemoveModalOpen.value = false;
       currentTaskId.value = "";
       await reloadProjectTasks();

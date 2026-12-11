@@ -5,20 +5,20 @@
     class="flex flex-col gap-4"
     @submit="emit('createTask')"
   >
-    <UFormField label="Task title" name="title" required>
-      <UInput v-model="form.title" placeholder="Task name" class="w-full" />
+    <UFormField :label="t('tasks.form.title')" name="title" required>
+      <UInput v-model="form.title" :placeholder="t('tasks.form.titlePlaceholder')" class="w-full" />
     </UFormField>
 
-    <UFormField label="Description" name="description">
+    <UFormField :label="t('tasks.form.description')" name="description">
       <UTextarea
         v-model="form.description"
-        placeholder="Task description"
+        :placeholder="t('tasks.form.descriptionPlaceholder')"
         autoresize
         class="w-full"
       />
     </UFormField>
 
-    <UFormField label="Status" name="status" required>
+    <UFormField :label="t('tasks.form.status')" name="status" required>
       <USelect
         v-model="form.status"
         :items="selectStatusItems"
@@ -28,19 +28,19 @@
       />
     </UFormField>
 
-    <UFormField label="Task assignees" name="assigneeIds">
+    <UFormField :label="t('tasks.form.assignees')" name="assigneeIds">
       <USelectMenu
         v-model="form.assigneeIds"
         :items="selectMembersItems"
         multiple
         value-key="value"
         label-key="label"
-        placeholder="Select assignees"
+        :placeholder="t('tasks.form.selectAssignees')"
         class="w-full"
       />
     </UFormField>
 
-    <UFormField label="Date range" name="dateRange">
+    <UFormField :label="t('tasks.form.dateRange')" name="dateRange">
       <UIRangeDatePicker v-model="taskDates" />
     </UFormField>
 
@@ -53,7 +53,7 @@
         :disabled="isSaving"
         @click="emit('closeModal')"
       >
-        Cancel
+        {{ t("tasks.form.cancel") }}
       </UButton>
 
       <UButton
@@ -73,7 +73,7 @@
 import type { ZodType } from "zod";
 import type { TaskUpdateModel } from "~/composables/api/useTasksApi/types";
 
-withDefaults(
+const props = withDefaults(
   defineProps<{
     form: TaskUpdateModel;
     schema: ZodType;
@@ -93,7 +93,7 @@ withDefaults(
     submitLabel?: string;
   }>(),
   {
-    submitLabel: "Create task",
+    submitLabel: "",
   },
 );
 
@@ -101,6 +101,9 @@ const taskDates = defineModel<{
   start: string;
   end: string;
 }>("taskDates", { required: true });
+
+const { t } = useI18n();
+const submitLabel = computed(() => props.submitLabel || t("tasks.form.create"));
 
 const emit = defineEmits<{
   createTask: [];

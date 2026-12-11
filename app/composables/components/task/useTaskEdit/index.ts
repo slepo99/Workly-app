@@ -3,7 +3,6 @@ import type {
   TasksModel,
 } from "~/composables/api/useTasksApi/types";
 import { useTaskStore } from "~/stores/task";
-import type { ProjectMemberModel } from "~/composables/api/useProjectMembersApi/types";
 
 import { z } from "zod";
 
@@ -17,6 +16,7 @@ export function useTaskEdit(
   callbacks?: ProjectEditTaskCallbacks,
 ) {
   const toast = useToast();
+  const { t } = useI18n();
   const isSaving = ref(false);
   const taskStore = useTaskStore();
 
@@ -29,14 +29,14 @@ export function useTaskEdit(
     startDate: "",
   });
 
-  const schema = z.object({
-    title: z.string().trim().min(1, "Task title is required"),
+  const schema = computed(() => z.object({
+    title: z.string().trim().min(1, t("tasks.validation.titleRequired")),
     description: z.string().optional(),
-    status: z.string().min(1, "Status is required"),
+    status: z.string().min(1, t("tasks.validation.statusRequired")),
     assigneeIds: z.array(z.string().uuid()),
     startDate: z.string().optional(),
     endDate: z.string().optional(),
-  });
+  }));
 
   // const memberItems = computed(() =>
   //   projectMembers.value.map((member) => ({
@@ -70,8 +70,8 @@ export function useTaskEdit(
       await taskStore.loadProjectMembers(projectId);
     } catch {
       toast.add({
-        title: "Error loading project members",
-        description: "Failed to load project members",
+        title: t("project.members.toast.loadFailed"),
+        description: t("tasks.toast.loadMembersFailed"),
         color: "error",
       });
     }
@@ -94,6 +94,7 @@ export function useTaskEdit(
 
   async function resetForm() {
     const selectedTask = task.value;
+
     if (!selectedTask) return;
 
     await loadProjectMembers(selectedTask.projectId);
@@ -144,6 +145,7 @@ export function useTaskEdit(
 
     if (Object.keys(payload).length === 0) {
       isOpen.value = false;
+
       return;
     }
 
@@ -153,12 +155,13 @@ export function useTaskEdit(
       await updateTask(selectedTask.id, payload);
     } catch (error) {
       toast.add({
-        title: "Error updating task",
-        description: "Failed to update task",
+        title: t("tasks.toast.updateFailed"),
+        description: t("tasks.toast.updateFailedDescription"),
         color: "error",
       });
 
       console.error("Error updating task:", error);
+
       return;
     } finally {
       isSaving.value = false;
@@ -167,8 +170,8 @@ export function useTaskEdit(
     isOpen.value = false;
 
     toast.add({
-      title: "Task updated",
-      description: "Task has been updated successfully",
+      title: t("tasks.toast.updated"),
+      description: t("tasks.toast.updateSuccess"),
       color: "success",
     });
 

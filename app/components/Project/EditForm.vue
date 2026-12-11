@@ -5,20 +5,20 @@
     class="flex flex-col gap-4"
     @submit="emit('saveProject')"
   >
-    <UFormField label="Project name" name="name" required>
-      <UInput v-model="form.name" placeholder="Project name" class="w-full" />
+    <UFormField :label="t('project.edit.name')" name="name" required>
+      <UInput v-model="form.name" :placeholder="t('project.edit.name')" class="w-full" />
     </UFormField>
 
-    <UFormField label="Description" name="description">
+    <UFormField :label="t('project.edit.descriptionField')" name="description">
       <UTextarea
         v-model="form.description"
-        placeholder="Project description"
+        :placeholder="t('project.edit.descriptionField')"
         autoresize
         class="w-full"
       />
     </UFormField>
 
-    <UFormField label="Status" name="status" required>
+    <UFormField :label="t('project.edit.status')" name="status" required>
       <USelect
         v-model="form.status"
         :items="projectStatuses"
@@ -28,7 +28,7 @@
       />
     </UFormField>
 
-    <UFormField label="Project image" name="image">
+    <UFormField :label="t('project.edit.image')" name="image">
       <div
         v-if="projectImage && !isImageRemoved"
         class="relative overflow-hidden rounded-xl"
@@ -37,7 +37,7 @@
           :src="projectImage"
           :alt="projectImage"
           class="h-40 w-full object-cover"
-        />
+        >
 
         <UButton
           type="button"
@@ -47,7 +47,7 @@
           class="absolute right-2 top-2"
           @click="emit('removeImage')"
         >
-          Remove image
+          {{ t("project.edit.removeImage") }}
         </UButton>
       </div>
       <UFileUpload
@@ -55,8 +55,8 @@
         v-model="form.image"
         accept="image/png,image/jpeg,image/webp"
         icon="i-lucide-image"
-        label="Drop project image here"
-        description="or click to select"
+        :label="t('project.edit.uploadImage')"
+        :description="t('project.edit.selectImage')"
         class="min-h-40 w-full"
       />
     </UFormField>
@@ -69,7 +69,7 @@
         class="w-full justify-center sm:w-auto"
         @click="emit('closeModal')"
       >
-        Cancel
+        {{ t("project.edit.cancel") }}
       </UButton>
 
       <UButton
@@ -78,7 +78,7 @@
         class="w-full justify-center sm:w-auto"
         :loading="isSaving"
       >
-        Save changes
+        {{ t("project.edit.save") }}
       </UButton>
     </div>
   </UForm>
@@ -88,7 +88,7 @@
 import type { ZodType } from "zod";
 import type { EditProjectFormModel } from "~/composables/components/project/useProjectEdit";
 
-const props = defineProps<{
+defineProps<{
   form: EditProjectFormModel;
   schema: ZodType;
   projectStatuses: {
@@ -100,6 +100,8 @@ const props = defineProps<{
   isOpen: boolean;
   isSaving: boolean;
 }>();
+
+const { t } = useI18n();
 
 const emit = defineEmits<{
   saveProject: [];

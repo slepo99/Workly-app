@@ -1,6 +1,6 @@
 <template>
   <UPage>
-    <UBreadcrumb :items="getBreadcumbs()" />
+    <UBreadcrumb :items="getBreadcrumbs()" />
     <div v-if="projectStore.project">
       <ProjectDetails
         :project="projectStore.project"
@@ -13,15 +13,15 @@
       />
       <UModal
         v-model:open="isProjectDeleteModalOpen"
-        title="Delete project"
-        :description="`This permanently deletes ${projectStore.project.name}, including its tasks, meetings, and members.`"
+        :title="t('project.delete.title')"
+        :description="t('project.delete.description', { name: projectStore.project.name })"
         :close="false"
         :dismissible="!isProjectRemoving"
       >
         <template #body>
           <div class="flex flex-col gap-2 sm:flex-row sm:justify-end">
             <UButton
-              label="Cancel"
+              :label="t('project.delete.cancel')"
               color="neutral"
               variant="outline"
               class="w-full sm:w-auto"
@@ -29,7 +29,7 @@
               @click="isProjectDeleteModalOpen = false"
             />
             <UButton
-              label="Delete project"
+              :label="t('project.delete.confirm')"
               color="error"
               class="w-full sm:w-auto"
               :loading="isProjectRemoving"
@@ -59,15 +59,15 @@
       />
       <UModal
         v-model:open="isMmeberRemoveModalOpen"
-        title="Remove member"
-        description="Are you sure you want to remove project member ?"
+        :title="t('project.members.removeDialog.title')"
+        :description="t('project.members.removeDialog.description')"
         :close="false"
         :dismissible="!isMemberRemoving"
       >
         <template #body="{ close }">
           <div class="flex items-center justify-between">
             <UButton
-              label="Cancel"
+              :label="t('project.members.removeDialog.cancel')"
               color="neutral"
               variant="outline"
               :disabled="isMemberRemoving"
@@ -75,7 +75,7 @@
             />
             <UButton
               :loading="isMemberRemoving"
-              label="Remove"
+              :label="t('project.members.removeDialog.confirm')"
               color="neutral"
               @click="onRemoveProjectMember"
             />
@@ -85,15 +85,15 @@
 
       <UModal
         v-model:open="isTaskRemoveModalOpen"
-        title="Remove task"
-        description="Are you sure you want to remove project task ?"
+        :title="t('project.tasks.removeDialog.title')"
+        :description="t('project.tasks.removeDialog.description')"
         :close="false"
         :dismissible="!isTaskRemoving"
       >
         <template #body="{ close }">
           <div class="flex items-center justify-between">
             <UButton
-              label="Cancel"
+              :label="t('project.tasks.removeDialog.cancel')"
               color="neutral"
               variant="outline"
               :disabled="isTaskRemoving"
@@ -101,7 +101,7 @@
             />
             <UButton
               :loading="isTaskRemoving"
-              label="Remove"
+              :label="t('project.tasks.removeDialog.confirm')"
               color="neutral"
               @click="onRemoveTask"
             />
@@ -110,7 +110,7 @@
       </UModal>
     </div>
     <div v-else class="mt-8 flex items-center justify-center">
-      <span class="text-3xl">No project found</span>
+      <span class="text-3xl">{{ t('project.empty') }}</span>
     </div>
   </UPage>
 </template>
@@ -121,6 +121,8 @@ import { useProject } from "~/composables/pages/useProject";
 import { useProjectMembers } from "~/composables/pages/useProject/useProjectMembers";
 import { useProjectTasks } from "~/composables/pages/useProject/useProjectTasks";
 import type { BreadcrumbItem } from "@nuxt/ui";
+
+const { t } = useI18n();
 
 const route = useRoute();
 const projectStore = useProjectStore();
@@ -162,10 +164,10 @@ await Promise.all([
   onLoadProjectTasks(),
 ]);
 
-const getBreadcumbs = (): BreadcrumbItem[] => {
+const getBreadcrumbs = (): BreadcrumbItem[] => {
   return [
     {
-      label: "Projects",
+      label: t("project.breadcrumb.projects"),
       icon: "i-lucide-folder",
       to: "/projects",
     },

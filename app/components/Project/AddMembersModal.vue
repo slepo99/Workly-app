@@ -1,7 +1,7 @@
 <template>
-  <UModal v-model:open="isOpen" title="Add project members" @enter="loadUsers">
+  <UModal v-model:open="isOpen" :title="t('project.members.add.title')" @enter="loadUsers">
     <UButton
-      label="Add members"
+      :label="t('project.members.add.button')"
       icon="i-lucide-plus"
       color="secondary"
       class="min-w-0 cursor-pointer justify-center"
@@ -36,7 +36,7 @@
           class="w-full justify-center sm:w-auto"
           @click="isOpen = false"
         >
-          Cancel
+          {{ t("project.members.add.cancel") }}
         </UButton>
 
         <UButton
@@ -45,7 +45,7 @@
           :loading="isSaving"
           @click="addMembersToProject"
         >
-          Save members
+          {{ t("project.members.add.save") }}
         </UButton>
       </div>
     </template>
@@ -58,6 +58,8 @@ import { useProjectAddMembers } from "~/composables/components/project/useProjec
 const props = defineProps<{
   projectId: string;
 }>();
+
+const { t } = useI18n();
 
 const projectId = toRef(props, "projectId");
 

@@ -1,5 +1,5 @@
 <template>
-  <UModal v-model:open="isOpen" title="Create task" @after:leave="resetForm">
+  <UModal v-model:open="isOpen" :title="t('tasks.form.create')" @after:leave="resetForm">
     <slot name="trigger" />
 
     <template #body>
@@ -18,7 +18,7 @@
 </template>
 
 <script setup lang="ts">
-//todo: move this component to /Tasks folder
+
 import { useStatuses } from "~/composables/useStatuses";
 import { useTaskCreate } from "~/composables/components/task/useTaskCreate";
 import type { ProjectMemberModel } from "~/composables/api/useProjectMembersApi/types";
@@ -28,6 +28,8 @@ const props = defineProps<{
   projectMembers: ProjectMemberModel[];
   project: ProjectModel;
 }>();
+
+const { t } = useI18n();
 
 const emits = defineEmits<{
   (e: "updated"): void;

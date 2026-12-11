@@ -62,7 +62,7 @@
                 variant="outline"
                 icon="i-lucide-edit-2"
               >
-                Edit Project
+                {{ t("project.actions.edit") }}
               </UButton>
             </template>
           </ProjectEditModal>
@@ -74,7 +74,7 @@
           >
             <template #trigger>
               <UButton
-                label="Create task"
+                :label="t('project.actions.createTask')"
                 icon="i-lucide-plus"
                 color="secondary"
                 class="min-w-0 cursor-pointer justify-center"
@@ -83,7 +83,7 @@
           </TaskCreateModal>
 
           <UButton
-            label="Delete project"
+            :label="t('project.actions.delete')"
             icon="i-lucide-trash-2"
             color="error"
             variant="outline"
@@ -101,7 +101,7 @@
         <template #icon>
           <UIcon name="i-lucide-calendar" class="text-xl" />
         </template>
-        <template #title>Created at</template>
+        <template #title>{{ t("project.details.createdAt") }}</template>
         <template #value>
           {{ formatDateShort(project.createdAt) }}
         </template>
@@ -111,7 +111,7 @@
         <template #icon>
           <UIcon name="i-lucide-clock" class="text-xl" />
         </template>
-        <template #title>Updated at</template>
+        <template #title>{{ t("project.details.updatedAt") }}</template>
         <template #value>
           {{ formatDateShort(project.updatedAt) }}
         </template>
@@ -121,7 +121,7 @@
         <template #icon>
           <UIcon name="i-lucide-clipboard-check" class="text-2xl" />
         </template>
-        <template #title>Total tasks</template>
+        <template #title>{{ t("project.details.totalTasks") }}</template>
         <template #value>{{ props.tasks.length }}</template>
       </UISmallStat>
 
@@ -129,7 +129,7 @@
         <template #icon>
           <UIcon name="i-lucide-circle-check" class="text-2xl" />
         </template>
-        <template #title>Completed tasks</template>
+        <template #title>{{ t("project.details.completedTasks") }}</template>
         <template #value>
           {{ getComplitedTasks }}
         </template>
@@ -139,7 +139,7 @@
         <template #icon>
           <UIRoundedProgress :percent="getTaskCompletionRate" size="24" />
         </template>
-        <template #title>Completion rate</template>
+        <template #title>{{ t("project.details.completionRate") }}</template>
         <template #value>{{ getTaskCompletionRate }}%</template>
       </UISmallStat>
 
@@ -147,7 +147,7 @@
         <template #icon>
           <UIcon name="i-lucide-users" class="text-2xl" />
         </template>
-        <template #title>Project members</template>
+        <template #title>{{ t("project.details.members") }}</template>
         <template #value>{{ props.members.length }}</template>
       </UISmallStat>
     </div>
@@ -166,6 +166,8 @@ const props = defineProps<{
   members: ProjectMemberModel[];
   tasks: TasksModel[];
 }>();
+
+const { t } = useI18n();
 
 const emits = defineEmits<{
   (e: "projectUpdated" | "tasksUpdated" | "deleteProject"): void;

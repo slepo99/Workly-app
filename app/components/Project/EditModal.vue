@@ -1,8 +1,8 @@
 <template>
   <UModal
     v-model:open="isOpen"
-    title="Edit project"
-    description="Update project information"
+    :title="t('project.edit.title')"
+    :description="t('project.edit.description')"
     @after:leave="resetForm"
   >
     <slot name="trigger" />
@@ -10,14 +10,14 @@
       <ProjectEditForm
         :form="form"
         :schema="schema"
-        :projectStatuses="getProjectStatuses"
-        :projectImage="project.image"
-        :isImageRemoved="isImageRemoved"
-        :isOpen="isOpen"
-        :isSaving="isSaving"
-        @saveProject="saveProject"
-        @closeModal="isOpen = false"
-        @removeImage="isImageRemoved = true"
+        :project-statuses="getProjectStatuses"
+        :project-image="project.image"
+        :is-image-removed="isImageRemoved"
+        :is-open="isOpen"
+        :is-saving="isSaving"
+        @save-project="saveProject"
+        @close-modal="isOpen = false"
+        @remove-image="isImageRemoved = true"
       />
     </template>
   </UModal>
@@ -31,9 +31,13 @@ import { useProjectEdit } from "~/composables/components/project/useProjectEdit"
 const props = defineProps<{
   project: ProjectModel;
 }>();
+
+const { t } = useI18n();
+
 const emits = defineEmits<{
   (e: "updated"): void;
 }>();
+
 const project = toRef(props, "project");
 
 const { getProjectStatuses } = useStatuses();

@@ -4,6 +4,7 @@ export function useProject(projectId: Ref<string>) {
   const projectStore = useProjectStore();
   const router = useRouter();
   const toast = useToast();
+  const { t } = useI18n();
   const isProjectDeleteModalOpen = ref(false);
   const isProjectRemoving = ref(false);
 
@@ -20,8 +21,8 @@ export function useProject(projectId: Ref<string>) {
       console.error("Failed to load project:", error);
 
       toast.add({
-        title: "Error",
-        description: "Failed to load project",
+        title: t("project.toast.error"),
+        description: t("project.toast.loadFailed"),
         color: "error",
       });
     }
@@ -32,9 +33,8 @@ export function useProject(projectId: Ref<string>) {
       await projectStore.loadProjectById(projectId.value);
     } catch {
       toast.add({
-        title: "Failed to refresh project",
-        description:
-          "Changes were saved, but the project could not be refreshed.",
+        title: t("project.toast.refreshFailed"),
+        description: t("project.toast.refreshFailedDescription"),
         color: "warning",
       });
     }
@@ -49,9 +49,8 @@ export function useProject(projectId: Ref<string>) {
       await deleteProject(projectId.value);
     } catch (error) {
       toast.add({
-        title: "Failed to delete project",
-        description:
-          error instanceof Error ? error.message : "Please try again.",
+        title: t("project.delete.failed"),
+        description: error instanceof Error ? error.message : t("project.delete.failedDescription"),
         color: "error",
       });
       isProjectRemoving.value = false;
@@ -62,7 +61,7 @@ export function useProject(projectId: Ref<string>) {
     isProjectRemoving.value = false;
     isProjectDeleteModalOpen.value = false;
     toast.add({
-      title: "Project deleted",
+      title: t("project.delete.success"),
       color: "success",
     });
     await router.push("/projects");

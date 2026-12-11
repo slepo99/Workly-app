@@ -93,6 +93,35 @@
       "viewTask": "View task",
       "editTask": "Edit task",
       "deleteTask": "Delete task"
+    },
+    "form": {
+      "create": "Create task",
+      "edit": "Edit task",
+      "title": "Task title",
+      "titlePlaceholder": "Task name",
+      "description": "Description",
+      "descriptionPlaceholder": "Task description",
+      "status": "Status",
+      "assignees": "Task assignees",
+      "selectAssignees": "Select assignees",
+      "dateRange": "Date range",
+      "cancel": "Cancel",
+      "save": "Save changes"
+    },
+    "validation": {
+      "titleRequired": "Task title is required",
+      "statusRequired": "Status is required"
+    },
+    "toast": {
+      "created": "Task created",
+      "createSuccess": "Task has been created successfully.",
+      "createFailed": "Error creating task",
+      "createFailedDescription": "Failed to create task",
+      "updated": "Task updated",
+      "updateSuccess": "Task has been updated successfully.",
+      "updateFailed": "Error updating task",
+      "updateFailedDescription": "Failed to update task",
+      "loadMembersFailed": "Failed to load project members"
     }
   },
   "UI": {

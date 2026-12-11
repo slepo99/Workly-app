@@ -10,6 +10,7 @@ interface ProjectEditCallbacks {
   onError?: (error: unknown) => void;
   onClose?: () => void;
 }
+
 // move interface to separeted file
 export interface EditProjectFormModel {
   name: string;
@@ -25,6 +26,7 @@ export function useProjectEdit(
   const isSaving = ref(false);
   const isImageRemoved = ref(false);
   const toast = useToast();
+  const { t } = useI18n();
 
   const form = reactive<EditProjectFormModel>({
     name: project.value.name,
@@ -80,8 +82,8 @@ export function useProjectEdit(
       console.error("Failed to update project:", error);
 
       toast.add({
-        title: "Failed to update project",
-        description: "Please try again.",
+        title: t("project.edit.toast.failed"),
+        description: t("project.edit.toast.tryAgain"),
         color: "error",
       });
 
@@ -93,8 +95,8 @@ export function useProjectEdit(
     isOpen.value = false;
 
     toast.add({
-      title: "Project updated",
-      description: "Project has been successfully updated.",
+      title: t("project.edit.toast.updated"),
+      description: t("project.edit.toast.success"),
       color: "success",
     });
     callbacks?.onUpdated?.();
@@ -104,13 +106,13 @@ export function useProjectEdit(
     Object.values(PROJECT_STATUSES) as [ProjectStatus, ...ProjectStatus[]],
   );
 
-  const schema = z.object({
+  const schema = computed(() => z.object({
     name: z
       .string()
-      .min(1, "Project name is required")
-      .max(150, "Project name is too long"),
+      .min(1, t("project.edit.validation.nameRequired"))
+      .max(150, t("project.edit.validation.nameTooLong")),
 
-    description: z.string().max(1000, "Description is too long"),
+    description: z.string().max(1000, t("project.edit.validation.descriptionTooLong")),
 
     status: projectStatusSchema,
 
@@ -119,10 +121,10 @@ export function useProjectEdit(
         value === null ||
         (typeof File !== "undefined" && value instanceof File),
       {
-        message: "Invalid image file",
+        message: t("project.edit.validation.invalidImage"),
       },
     ),
-  });
+  }));
 
   return {
     isOpen,

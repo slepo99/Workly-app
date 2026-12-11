@@ -1,5 +1,5 @@
 <template>
-  <UModal v-model:open="isOpen" title="Edit task" @enter="resetForm">
+  <UModal v-model:open="isOpen" :title="t('tasks.form.edit')" @enter="resetForm">
     <slot name="trigger" />
 
     <template #body>
@@ -10,7 +10,7 @@
         :select-status-items="getTaskStatuses"
         :select-members-items="taskStore.getMembersForSelect"
         :is-saving="isSaving"
-        submit-label="Edit task"
+        :submit-label="t('tasks.form.edit')"
         @create-task="editTask"
         @close-modal="isOpen = false"
       />
@@ -21,17 +21,20 @@
 <script setup lang="ts">
 import { useStatuses } from "~/composables/useStatuses";
 import { useTaskEdit } from "~/composables/components/task/useTaskEdit";
-import type { ProjectMemberModel } from "~/composables/api/useProjectMembersApi/types";
 import type { TasksModel } from "~/composables/api/useTasksApi/types";
 import { useTaskStore } from "~/stores/task";
 
 const taskStore = useTaskStore();
+const { t } = useI18n();
+
 const props = defineProps<{
   task: TasksModel | null;
 }>();
+
 const emits = defineEmits<{
   (e: "updated"): void;
 }>();
+
 const isOpen = defineModel<boolean>("open", { default: false });
 const { getTaskStatuses } = useStatuses();
 const refTask = toRef(props, "task");

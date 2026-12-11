@@ -3,6 +3,7 @@ import { useProjectStore } from "~/stores/project";
 export function useProjectAddMembers(projectId: Ref<string>) {
   const projectStore = useProjectStore();
   const toast = useToast();
+  const { t } = useI18n();
 
   const isLoading = ref(false);
   const isOpen = ref(false);
@@ -16,8 +17,8 @@ export function useProjectAddMembers(projectId: Ref<string>) {
       await projectStore.loadAvailableUsersForProject(projectId.value);
     } catch (e) {
       toast.add({
-        title: "Error loading users",
-        description: "Failed to load available users for project",
+        title: t("project.toast.error"),
+        description: t("project.members.toast.loadFailed"),
         color: "error",
       });
       console.error("Error loading users:", e);
@@ -58,16 +59,16 @@ export function useProjectAddMembers(projectId: Ref<string>) {
       await addProjectMember(data);
       await projectStore.loadProjectMembers(projectId.value);
       toast.add({
-        title: "Members added",
-        description: "Members have been added successfully",
+        title: t("project.members.toast.added"),
+        description: t("project.members.toast.addSuccess"),
         color: "success",
       });
       isOpen.value = false;
       selectedUsers.value = [];
     } catch (e) {
       toast.add({
-        title: "Error adding members",
-        description: "Failed to add members to project",
+        title: t("project.members.toast.addFailed"),
+        description: t("project.members.toast.addFailedDescription"),
         color: "error",
       });
       console.error("Error adding members:", e);
