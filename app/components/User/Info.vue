@@ -17,7 +17,7 @@
       >
         <template #trigger>
           <UButton
-            label="Edit user"
+            :label="t('users.detail.actions.edit')"
             icon="i-lucide-edit-2"
             color="secondary"
             class="min-w-0 cursor-pointer justify-center"
@@ -36,15 +36,15 @@
     </div>
     <UModal
       v-model:open="isUserRemoveModalOpen"
-      title="Remove task"
-      description="Are you sure you want to remove user ?"
+      :title="t('users.remove.title')"
+      :description="t('users.remove.description')"
       :close="false"
       :dismissible="!isUserRemoving"
     >
       <template #body="{ close }">
         <div class="flex items-center justify-between">
           <UButton
-            label="Cancel"
+            :label="t('users.remove.cancel')"
             color="neutral"
             variant="outline"
             :disabled="isUserRemoving"
@@ -52,7 +52,7 @@
           />
           <UButton
             :loading="isUserRemoving"
-            label="Remove"
+            :label="t('users.remove.confirm')"
             color="neutral"
             @click="onRemoveUser"
           />
@@ -69,14 +69,15 @@ import { useAuthStore } from "~/stores/auth";
 import type { DropdownMenuItem } from "@nuxt/ui";
 
 const authStore = useAuthStore();
+const { t } = useI18n();
 const { isAdmin } = usePermissions();
+
 const props = defineProps<{
   user: UserModel;
 }>();
 
 const emits = defineEmits<{
-  (e: "updated"): void;
-  (e: "deleted"): void;
+  (e: "updated" | "deleted"): void;
 }>();
 
 const userRef = computed(() => props.user);
@@ -91,9 +92,10 @@ const { isUserRemoveModalOpen, isUserRemoving, onRemoveUser } = useUserInfo(
 const dropDownMenuItems = computed<DropdownMenuItem[][]>(() => [
   [
     {
-      label: "Delete user",
+      label: t("users.detail.actions.delete"),
       icon: "i-lucide-trash-2",
       color: "error" as const,
+
       onSelect: () => {
         isUserRemoveModalOpen.value = true;
       },

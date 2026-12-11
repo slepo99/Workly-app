@@ -6,6 +6,7 @@ interface UserInfoCallbacks {
   onError?: (error: unknown) => void;
   onClose?: () => void;
 }
+
 export function useUserInfo(
   user: Ref<UserModel>,
   callbacks?: UserInfoCallbacks,
@@ -13,17 +14,20 @@ export function useUserInfo(
   const isUserRemoveModalOpen = ref(false);
   const isUserRemoving = ref(false);
   const toast = useToast();
+  const { t } = useI18n();
 
   async function onRemoveUser() {
     const { deleteUser } = useUsersApi();
+
     isUserRemoving.value = true;
+
     try {
       await deleteUser(user.value.id);
       callbacks?.onUpdated?.();
-    } catch (e: any) {
+    } catch (error: unknown) {
       toast.add({
-        title: "Failed to delete user",
-        description: e.statusMessage,
+        title: t("users.toast.deleteFailed"),
+        description: error instanceof Error ? error.message : undefined,
         color: "error",
       });
     } finally {

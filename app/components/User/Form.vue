@@ -5,7 +5,7 @@
     class="flex flex-col gap-4"
     @submit="emit('editUser')"
   >
-    <UFormField label="User avatar" name="avatar">
+    <UFormField :label="t('users.detail.form.avatar')" name="avatar">
       <div class="flex justify-center w-full">
         <div class="relative size-32">
           <img
@@ -13,7 +13,7 @@
             :src="user.avatar"
             :alt="user.name"
             class="size-full rounded-full border border-default object-cover"
-          />
+          >
 
           <UFileUpload
             v-else
@@ -32,26 +32,26 @@
             color="error"
             size="xs"
             class="absolute right-0 bottom-0 rounded-full"
-            aria-label="Remove avatar"
+            :aria-label="t('users.detail.form.removeAvatar')"
             @click="emit('removeImage')"
           />
         </div>
       </div>
     </UFormField>
-    <UFormField label="User name" name="name" required>
-      <UInput v-model="form.name" placeholder="User name" class="w-full" />
+    <UFormField :label="t('users.detail.form.name')" name="name" required>
+      <UInput v-model="form.name" :placeholder="t('users.detail.form.name')" class="w-full" />
     </UFormField>
-    <UFormField label="User email" name="email" required>
-      <UInput v-model="form.email" placeholder="User email" class="w-full" />
+    <UFormField :label="t('users.detail.form.email')" name="email" required>
+      <UInput v-model="form.email" :placeholder="t('users.detail.form.email')" class="w-full" />
     </UFormField>
-    <UFormField label="User position" name="position" required>
+    <UFormField :label="t('users.detail.form.position')" name="position" required>
       <UInput
         v-model="form.position"
-        placeholder="User position"
+        :placeholder="t('users.detail.form.position')"
         class="w-full"
       />
     </UFormField>
-    <UFormField label="Role" name="role" required>
+    <UFormField :label="t('users.detail.form.role')" name="role" required>
       <USelect
         v-model="form.role"
         :items="getUserRoles"
@@ -69,7 +69,7 @@
         class="w-full justify-center sm:w-auto"
         @click="emit('closeModal')"
       >
-        Cancel
+        {{ t("users.detail.form.cancel") }}
       </UButton>
 
       <UButton
@@ -78,14 +78,13 @@
         class="w-full justify-center sm:w-auto"
         :loading="isSaving"
       >
-        Save changes
+        {{ t("users.detail.form.save") }}
       </UButton>
     </div>
   </UForm>
 </template>
 
 <script setup lang="ts">
-import { P } from "vue-router/dist/index-D7ja2BKs.js";
 import type { ZodType } from "zod";
 import type {
   UserModel,
@@ -94,13 +93,14 @@ import type {
 import { ROLES } from "~/constants/roles";
 
 const { isAdmin } = usePermissions();
+const { t } = useI18n();
 
 withDefaults(
   defineProps<{
     form: UserUpdateFormModel;
     schema: ZodType;
     user: UserModel;
-    isImageRemoved: boolean;
+    isImageRemoved?: boolean;
     isSaving: boolean;
   }>(),
   {
@@ -117,19 +117,19 @@ const emit = defineEmits<{
 const getUserRoles = computed(() => {
   return [
     {
-      label: "Worker",
+      label: t("users.roles.worker"),
       value: ROLES.WORKER,
     },
     {
-      label: "Admin",
+      label: t("users.roles.admin"),
       value: ROLES.ADMIN,
     },
     {
-      label: "Manager",
+      label: t("users.roles.manager"),
       value: ROLES.MANAGER,
     },
     {
-      label: "Superadmin",
+      label: t("users.roles.superadmin"),
       value: ROLES.SUPERADMIN,
     },
   ];

@@ -1,5 +1,5 @@
 <template>
-  <UModal v-model:open="isOpen" title="Edit user" @enter="resetForm">
+  <UModal v-model:open="isOpen" :title="t('users.detail.edit.title')" @enter="resetForm">
     <slot name="trigger" />
 
     <template #body>
@@ -7,11 +7,11 @@
         :form="form"
         :schema="schema"
         :user="user"
-        :isImageRemoved="isImageRemoved"
-        :isSaving
-        @removeImage="removeImage"
-        @closeModal="isOpen = false"
-        @editUser="saveUser"
+        :is-image-removed="isImageRemoved"
+        :is-saving
+        @remove-image="removeImage"
+        @close-modal="isOpen = false"
+        @edit-user="saveUser"
     /></template>
   </UModal>
 </template>
@@ -23,6 +23,8 @@ import { useUserEdit } from "~/composables/components/user/useUserEdit";
 const props = defineProps<{
   user: UserModel;
 }>();
+
+const { t } = useI18n();
 
 const emits = defineEmits<{
   (e: "updated"): void;

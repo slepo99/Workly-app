@@ -3,6 +3,7 @@ import { useUserStore } from "~/stores/user";
 export function useUser(userId: Ref<string>) {
   const userStore = useUserStore();
   const toast = useToast();
+  const { t } = useI18n();
 
   const { isLoading: isTasksLoading, run } = useLatestLoading();
 
@@ -21,8 +22,8 @@ export function useUser(userId: Ref<string>) {
       );
     } catch {
       toast.add({
-        title: "Error loading user",
-        description: "Failed to load user data",
+        title: t("users.detail.toast.loadFailed"),
+        description: t("users.detail.toast.loadFailedDescription"),
         color: "error",
       });
     }
@@ -33,8 +34,8 @@ export function useUser(userId: Ref<string>) {
       await run(() => userStore.loadUserGroupedTasks(userId, page));
     } catch {
       toast.add({
-        title: "Error loading user tasks",
-        description: "Failed to load tasks",
+        title: t("users.detail.toast.tasksLoadFailed"),
+        description: t("users.detail.toast.tasksLoadFailedDescription"),
         color: "error",
       });
     }
@@ -45,8 +46,8 @@ export function useUser(userId: Ref<string>) {
       await userStore.loadUser(userId.value);
     } catch {
       toast.add({
-        title: "Error updating user",
-        description: "Failed to refresh user data",
+        title: t("users.detail.toast.updateFailed"),
+        description: t("users.detail.toast.updateFailedDescription"),
         color: "error",
       });
     }

@@ -44,6 +44,56 @@
       "deleteFailed": "Failed to delete user",
       "userDeleted": "User deleted",
       "statsRefreshFailed": "Failed to refresh users statistics"
+    },
+    "detail": {
+      "title": "User profile",
+      "tasks": "User tasks",
+      "noTasks": "No user tasks",
+      "actions": { "edit": "Edit user", "delete": "Delete user" },
+      "details": "User details",
+      "role": "Role",
+      "email": "Email",
+      "position": "Position",
+      "noPosition": "Not specified",
+      "joinedAt": "Joined at",
+      "stats": {
+        "activeTasks": "Active tasks",
+        "completed": "Completed",
+        "pending": "Pending",
+        "projects": "Projects",
+        "tasks": "Tasks",
+        "completionRate": "Completion rate"
+      },
+      "edit": { "title": "Edit user" },
+      "form": {
+        "avatar": "User avatar",
+        "removeAvatar": "Remove avatar",
+        "name": "User name",
+        "email": "User email",
+        "position": "User position",
+        "role": "Role",
+        "cancel": "Cancel",
+        "save": "Save changes"
+      },
+      "validation": {
+        "nameRequired": "User name is required",
+        "nameTooLong": "User name is too long",
+        "emailRequired": "User email is required",
+        "emailTooLong": "User email is too long",
+        "positionTooLong": "Position is too long",
+        "invalidImage": "Invalid image file"
+      },
+      "toast": {
+        "loadFailed": "Error loading user",
+        "loadFailedDescription": "Failed to load user data",
+        "tasksLoadFailed": "Error loading user tasks",
+        "tasksLoadFailedDescription": "Failed to load tasks",
+        "updateFailed": "Failed to update user",
+        "updateFailedDescription": "Failed to refresh user data",
+        "userUpdated": "User updated",
+        "userUpdatedDescription": "User has been successfully updated.",
+        "tryAgain": "Please try again."
+      }
     }
   }
 }

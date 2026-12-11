@@ -1,8 +1,8 @@
 <template>
   <UPage>
-    <UBreadcrumb :items="getBreadcumbs" />
+    <UBreadcrumb :items="getBreadcrumbs" />
     <div class="flex flex-col gap-4 mt-4">
-      <h1 class="text-2xl font-semibold">User profile</h1>
+      <h1 class="text-2xl font-semibold">{{ t("users.detail.title") }}</h1>
       <div v-if="userStore.user" class="flex flex-col gap-6">
         <UserInfo
           :user="userStore.user"
@@ -15,7 +15,7 @@
           <span
             v-if="userStore.groupedTasks.length"
             class="text-xl font-semibold"
-            >User tasks</span
+            >{{ t("users.detail.tasks") }}</span
           >
           <div v-if="isTasksLoading" class="flex flex-col gap-4 mt-4">
             <TasksSkeletonsProjectGroup
@@ -34,7 +34,7 @@
             />
           </div>
           <div v-else class="w-full flex justify-center">
-            <span class="text-xl font-semibold">No user tasks</span>
+            <span class="text-xl font-semibold">{{ t("users.detail.noTasks") }}</span>
           </div>
         </div>
         <div class="flex items-center justify-center mt-4">
@@ -56,9 +56,11 @@ import { useUserStore } from "~/stores/user";
 import { USER_GROUPED_TASKS_PAGINATION } from "~/constants/api";
 import type { BreadcrumbItem } from "@nuxt/ui";
 
+const { t } = useI18n();
 const route = useRoute();
 const userStore = useUserStore();
 const userId = computed(() => route.params.id as string);
+
 const {
   onFirstLoadUser,
   updateUserTasks,
@@ -67,10 +69,10 @@ const {
   isTasksLoading,
 } = useUser(userId);
 
-const getBreadcumbs = computed((): BreadcrumbItem[] => {
+const getBreadcrumbs = computed((): BreadcrumbItem[] => {
   return [
     {
-      label: "Users",
+      label: t("users.page.title"),
       icon: "i-lucide-folder",
       to: "/users",
     },
@@ -81,6 +83,7 @@ const getBreadcumbs = computed((): BreadcrumbItem[] => {
     },
   ];
 });
+
 await onFirstLoadUser();
 </script>
 

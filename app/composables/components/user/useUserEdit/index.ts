@@ -2,7 +2,6 @@ import type {
   UserModel,
   UserUpdateFormModel,
 } from "~/composables/api/useUsersApi/types";
-import { useUserStore } from "~/stores/user";
 import { ROLES, type ROLE } from "~/constants/roles";
 import { z } from "zod";
 import { useToast } from "#imports";
@@ -21,6 +20,7 @@ export function useUserEdit(
   const isImageRemoved = ref(false);
   const isSaving = ref(false);
   const toast = useToast();
+  const { t } = useI18n();
 
   const form = reactive<UserUpdateFormModel>({
     name: user.value.name,
@@ -38,18 +38,20 @@ export function useUserEdit(
     form.role = user.value.role;
     isImageRemoved.value = false;
   }
+
   const userRoleSchema = z.enum(Object.values(ROLES) as [ROLE, ...ROLE[]]);
-  const schema = z.object({
+
+  const schema = computed(() => z.object({
     name: z
       .string()
-      .min(1, "User name is required")
-      .max(100, "User name is too long"),
+      .min(1, t("users.detail.validation.nameRequired"))
+      .max(100, t("users.detail.validation.nameTooLong")),
     email: z
       .string()
-      .min(1, "User email is required")
-      .max(250, "User email is too long"),
+      .min(1, t("users.detail.validation.emailRequired"))
+      .max(250, t("users.detail.validation.emailTooLong")),
 
-    position: z.string().max(100, "Position is too long"),
+    position: z.string().max(100, t("users.detail.validation.positionTooLong")),
 
     role: userRoleSchema,
 
@@ -58,13 +60,15 @@ export function useUserEdit(
         value === null ||
         (typeof File !== "undefined" && value instanceof File),
       {
-        message: "Invalid image file",
+        message: t("users.detail.validation.invalidImage"),
       },
     ),
-  });
+  }));
+
   function removeImage() {
     isImageRemoved.value = true;
   }
+
   const isProfileEdited = computed(() => {
     return (
       form.name !== user.value.name ||
@@ -74,6 +78,7 @@ export function useUserEdit(
       isImageRemoved.value
     );
   });
+
   const isRoleEdited = computed(() => {
     return form.role !== user.value.role;
   });
@@ -86,6 +91,7 @@ export function useUserEdit(
 
     if (!isProfileChanged && !isRoleChanged) {
       isOpen.value = false;
+
       return;
     }
 
@@ -125,8 +131,8 @@ export function useUserEdit(
       callbacks?.onUpdated?.();
 
       toast.add({
-        title: "User updated",
-        description: "User has been successfully updated.",
+        title: t("users.detail.toast.userUpdated"),
+        description: t("users.detail.toast.userUpdatedDescription"),
         color: "success",
       });
     } catch (error) {
@@ -139,14 +145,15 @@ export function useUserEdit(
       console.error("Failed to update user:", error);
 
       toast.add({
-        title: "Failed to update user",
-        description: "Please try again.",
+        title: t("users.detail.toast.updateFailed"),
+        description: t("users.detail.toast.tryAgain"),
         color: "error",
       });
     } finally {
       isSaving.value = false;
     }
   }
+
   return {
     isOpen,
     resetForm,
