@@ -55,107 +55,118 @@ export async function createTask(
   userId: string,
   role: Role,
 ) {
-  const project = await db
-    .select()
-    .from(projects)
-    .where(
-      and(
-        eq(projects.id, data.projectId),
-        getProjectAccessCondition(userId, role),
-      ),
-    );
-
-  if (!project[0]) {
+  if (
+    data.startDate &&
+    data.endDate &&
+    data.startDate.getTime() > data.endDate.getTime()
+  ) {
     throw createError({
-      statusCode: 404,
-      statusMessage: "Project not found",
+      statusCode: 400,
+      statusMessage: "End date must be on or after start date",
     });
   }
 
-  const assigneeIds = data.assigneeIds ?? [];
-  const uniqueAssigneeIds = [...new Set(assigneeIds)];
-
-  if (uniqueAssigneeIds.length) {
-    const [existingUsers, projectMembersList] = await Promise.all([
-      db
-        .select({ id: users.id })
-        .from(users)
-        .where(inArray(users.id, uniqueAssigneeIds)),
-      db
-        .select({ userId: projectMembers.userId })
-        .from(projectMembers)
-        .where(
-          and(
-            eq(projectMembers.projectId, data.projectId),
-            inArray(projectMembers.userId, uniqueAssigneeIds),
-          ),
+  return db.transaction(async (tx) => {
+    const [project] = await tx
+      .select({ id: projects.id })
+      .from(projects)
+      .where(
+        and(
+          eq(projects.id, data.projectId),
+          getProjectAccessCondition(userId, role),
         ),
-    ]);
+      );
 
-    const existingUserIds = new Set(existingUsers.map((user) => user.id));
-    const projectMemberIds = new Set(
-      projectMembersList.map((member) => member.userId),
-    );
+    if (!project) {
+      throw createError({
+        statusCode: 404,
+        statusMessage: "Project not found",
+      });
+    }
 
-    for (const userId of assigneeIds) {
-      if (!existingUserIds.has(userId)) {
-        throw createError({
-          statusCode: 404,
-          statusMessage: "User not found",
-        });
-      }
+    const assigneeIds = data.assigneeIds ?? [];
+    const uniqueAssigneeIds = [...new Set(assigneeIds)];
 
-      if (!projectMemberIds.has(userId)) {
-        throw createError({
-          statusCode: 400,
-          statusMessage: "User is not a member of this project",
-        });
+    if (uniqueAssigneeIds.length) {
+      const assigneeRows = await tx
+        .select({
+          id: users.id,
+          projectMemberId: projectMembers.userId,
+        })
+        .from(users)
+        .leftJoin(
+          projectMembers,
+          and(
+            eq(projectMembers.userId, users.id),
+            eq(projectMembers.projectId, data.projectId),
+          ),
+        )
+        .where(inArray(users.id, uniqueAssigneeIds));
+
+      const assigneeById = new Map(
+        assigneeRows.map((row) => [row.id, row.projectMemberId]),
+      );
+
+      for (const assigneeId of assigneeIds) {
+        if (!assigneeById.has(assigneeId)) {
+          throw createError({
+            statusCode: 404,
+            statusMessage: "User not found",
+          });
+        }
+
+        if (!assigneeById.get(assigneeId)) {
+          throw createError({
+            statusCode: 400,
+            statusMessage: "User is not a member of this project",
+          });
+        }
       }
     }
-  }
 
-  const [task] = await db
-    .insert(tasks)
-    .values({
-      projectId: data.projectId,
-      title: data.title,
-      description: data.description,
-      status: data.status,
-      startDate: data.startDate,
-      endDate: data.endDate,
-    })
-    .returning();
+    const [task] = await tx
+      .insert(tasks)
+      .values({
+        projectId: data.projectId,
+        title: data.title,
+        description: data.description,
+        status: data.status,
+        startDate: data.startDate,
+        endDate: data.endDate,
+      })
+      .returning();
 
-  if (!task) {
-    throw createError({
-      statusCode: 500,
-      statusMessage: "Failed to create task",
-    });
-  }
+    if (!task) {
+      throw createError({
+        statusCode: 500,
+        statusMessage: "Failed to create task",
+      });
+    }
 
-  if (assigneeIds.length) {
-    await db.insert(taskAssignees).values(
-      assigneeIds.map((userId) => ({
-        taskId: task.id,
-        userId,
-      })),
-    );
-  }
+    if (assigneeIds.length) {
+      await tx.insert(taskAssignees).values(
+        assigneeIds.map((assigneeId) => ({
+          taskId: task.id,
+          userId: assigneeId,
+        })),
+      );
+    }
 
-  const assignees = await db
-    .select({
-      id: users.id,
-      name: users.name,
-      avatar: users.avatar,
-    })
-    .from(taskAssignees)
-    .innerJoin(users, eq(taskAssignees.userId, users.id))
-    .where(eq(taskAssignees.taskId, task.id));
+    const assignees = await tx
+      .select({
+        id: users.id,
+        name: users.name,
+        avatar: users.avatar,
+      })
+      .from(taskAssignees)
+      .innerJoin(users, eq(taskAssignees.userId, users.id))
+      .where(eq(taskAssignees.taskId, task.id));
 
-  return {
-    ...task,
-    assignees,
-  };
+    return {
+      ...task,
+      assignees,
+    };
+  });
 }
 export async function getTasks(
   userId: string,
@@ -201,6 +212,7 @@ export async function getTasks(
   const assigneesByTaskId = await getTaskAssigneesByTaskIds(
     taskList.map((task) => task.id),
   );
+
   const tasksWithAssignees = taskList.map((task) => ({
     ...task,
     assignees: assigneesByTaskId.get(task.id) ?? [],
@@ -255,7 +267,9 @@ function sameValue(left: unknown, right: unknown) {
 
 function toLogValue(value: unknown) {
   if (value == null) return null;
+
   if (value instanceof Date) return value.toISOString();
+
   return String(value);
 }
 
@@ -357,6 +371,7 @@ async function diffAssignees(
 
   const currentAssignees = await selectAssignees(tx, taskId);
   const currentIds = currentAssignees.map((assignee) => assignee.id);
+
   const nextIds =
     assigneeIds === undefined ? currentIds : [...new Set(assigneeIds)];
 
@@ -369,6 +384,7 @@ async function diffAssignees(
   const currentById = new Map(
     currentAssignees.map((assignee) => [assignee.id, assignee.name]),
   );
+
   const nextIdSet = new Set(nextIds);
   const addedIds = nextIds.filter((assigneeId) => !currentById.has(assigneeId));
 
@@ -414,9 +430,11 @@ async function replaceAssignees(
 ) {
   const nextIdSet = new Set(nextIds);
   const currentIdSet = new Set(currentIds);
+
   const toRemove = currentIds.filter(
     (assigneeId) => !nextIdSet.has(assigneeId),
   );
+
   const toAdd = nextIds.filter((assigneeId) => !currentIdSet.has(assigneeId));
 
   if (toRemove.length) {
@@ -505,6 +523,7 @@ export async function updateTaskById(
     }
 
     const { patch, changes: fieldChanges } = diffTaskFields(currentTask, data);
+
     const {
       changes: assigneeChanges,
       nextIds,
@@ -521,6 +540,7 @@ export async function updateTaskById(
 
     if (!changes.length) {
       const assignees = await selectAssignees(tx, id);
+
       return { ...currentTask, assignees };
     }
 
@@ -554,6 +574,7 @@ export async function updateTaskById(
 
 export async function deleteTaskById(id: string, userId: string, role: Role) {
   const accessCondition = getTaskAccessCondition(userId, role);
+
   const result = await db
     .delete(tasks)
     .where(and(eq(tasks.id, id), accessCondition))

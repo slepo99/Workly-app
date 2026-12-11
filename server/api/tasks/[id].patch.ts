@@ -91,6 +91,7 @@ import { getTaskById, updateTaskById } from "~~/server/services/tasks.service";
 import { updateTaskSchema } from "~~/server/validation/tasks.schema";
 import { ROLE_GROUPS, ROLES, type Role } from "~~/server/constants/roles";
 import { requireRole } from "~~/server/utils/requireRole";
+import { parseRequestData } from "~~/server/utils/validation";
 
 export default defineEventHandler(async (event) => {
   const currentUser = await requireRole(event, ROLE_GROUPS.ALL);
@@ -118,7 +119,7 @@ export default defineEventHandler(async (event) => {
   }
 
   const body = await readBody(event);
-  const data = updateTaskSchema.parse(body);
+  const data = parseRequestData(updateTaskSchema, body);
 
   if (
     currentUser.role === ROLES.WORKER &&

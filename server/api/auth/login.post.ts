@@ -2,6 +2,8 @@ import { z } from "zod";
 
 import { loginUser } from "~~/server/services/auth.service";
 import { createJwt } from "~~/server/utils/jwt";
+import { enforceRateLimit } from "~~/server/utils/rateLimit";
+import { parseRequestData } from "~~/server/utils/validation";
 
 const bodySchema = z.object({
   email: z.string().email(),
@@ -9,7 +11,8 @@ const bodySchema = z.object({
 });
 
 export default defineEventHandler(async (event) => {
-  const body = bodySchema.parse(await readBody(event));
+  enforceRateLimit(event, "auth:login", 60, 15 * 60 * 1000);
+  const body = parseRequestData(bodySchema, await readBody(event));
 
   const user = await loginUser(body);
 

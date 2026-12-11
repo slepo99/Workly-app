@@ -6,6 +6,7 @@ import { addTaskAssignee } from "~~/server/services/task-assignees.service";
 import { getTaskById } from "~~/server/services/tasks.service";
 import { ROLE_GROUPS, type Role } from "~~/server/constants/roles";
 import { requireRole } from "~~/server/utils/requireRole";
+import { parseRequestData } from "~~/server/utils/validation";
 
 const bodySchema = z.object({
   userId: z.uuid(),
@@ -36,7 +37,7 @@ export default defineEventHandler(async (event) => {
     });
   }
 
-  const body = bodySchema.parse(await readBody(event));
+  const body = parseRequestData(bodySchema, await readBody(event));
 
   const [member] = await db
     .select()

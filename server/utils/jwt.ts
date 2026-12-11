@@ -1,4 +1,5 @@
 import { SignJWT, jwtVerify } from "jose";
+import { createError } from "h3";
 
 function getSecret() {
   const value = process.env.JWT_SECRET;
@@ -19,7 +20,16 @@ export async function createJwt(payload: { userId: string; role: string }) {
 }
 
 export async function verifyJwt(token: string) {
-  const { payload } = await jwtVerify(token, getSecret());
+  const secret = getSecret();
 
-  return payload;
+  try {
+    const { payload } = await jwtVerify(token, secret);
+
+    return payload;
+  } catch {
+    throw createError({
+      statusCode: 401,
+      statusMessage: "Invalid or expired token",
+    });
+  }
 }

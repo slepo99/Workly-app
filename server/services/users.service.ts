@@ -20,6 +20,7 @@ const publicUserFields = {
   avatar: users.avatar,
   createdAt: users.createdAt,
 };
+
 export async function getUsers(page: number, limit: number, search: string) {
   const offset = (page - 1) * limit;
 
@@ -173,10 +174,12 @@ export async function getUsersStats() {
       .from(users)
       .where(eq(users.role, ROLES.WORKER)),
   ]);
+
   const total = totalUsersResult[0]?.count ?? 0;
   const totalAdmins = totalAdminsResult[0]?.count ?? 0;
   const totalManagers = totalManagersResult[0]?.count ?? 0;
   const totalWorkers = totalWorkersResult[0]?.count ?? 0;
+
   return {
     totalUsers: total,
     totalAdmins,
@@ -185,14 +188,6 @@ export async function getUsersStats() {
   };
 }
 export async function getUserPersonalStats(userId: string) {
-  const result = await db
-    .select({
-      projectId: projectMembers.projectId,
-    })
-    .from(projectMembers)
-    .where(eq(projectMembers.userId, userId));
-
-  console.log(result);
   const [projectsCount, activeTasks, completedTasks, pendingTasks, tasksCount] =
     await Promise.all([
       db
@@ -249,6 +244,7 @@ export async function getUserPersonalStats(userId: string) {
         .innerJoin(taskAssignees, eq(taskAssignees.taskId, tasks.id))
         .where(eq(taskAssignees.userId, userId)),
     ]);
+
   const projectsCountValue = projectsCount[0]?.count ?? 0;
   const activeTasksCount = activeTasks[0]?.count ?? 0;
   const completedTasksCount = completedTasks[0]?.count ?? 0;

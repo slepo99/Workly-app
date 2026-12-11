@@ -3,6 +3,7 @@ import { updateProjectSchema } from "~~/server/validation/projects.schema";
 import { ROLE_GROUPS } from "~~/server/constants/roles";
 import type { Role } from "~~/server/constants/roles";
 import { requireRole } from "~~/server/utils/requireRole";
+import { parseRequestData } from "~~/server/utils/validation";
 
 export default defineEventHandler(async (event) => {
   const currentUser = await requireRole(event, ROLE_GROUPS.MANAGEMENT);
@@ -16,7 +17,7 @@ export default defineEventHandler(async (event) => {
   }
 
   const body = await readBody(event);
-  const data = updateProjectSchema.parse(body);
+  const data = parseRequestData(updateProjectSchema, body);
 
   const project = await updateProjectById(
     id,

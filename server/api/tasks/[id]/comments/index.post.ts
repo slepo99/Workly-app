@@ -2,6 +2,7 @@ import { createTaskComment } from "~~/server/services/taskComments.service";
 import { createTaskCommentSchema } from "~~/server/validation/task-comments.schema";
 import { ROLE_GROUPS, type Role } from "~~/server/constants/roles";
 import { requireRole } from "~~/server/utils/requireRole";
+import { parseRequestData } from "~~/server/utils/validation";
 
 export default defineEventHandler(async (event) => {
   const currentUser = await requireRole(event, ROLE_GROUPS.ALL);
@@ -15,8 +16,9 @@ export default defineEventHandler(async (event) => {
     });
   }
 
-  const body = await readValidatedBody(event, (body) =>
-    createTaskCommentSchema.parse(body),
+  const body = parseRequestData(
+    createTaskCommentSchema,
+    await readBody(event),
   );
 
   const comment = await createTaskComment(

@@ -9,6 +9,7 @@ import {
 import { getUserById, updateUserRole } from "~~/server/services/users.service";
 import { requireRole } from "~~/server/utils/requireRole";
 import { updateUserRoleSchema } from "~~/server/validation/users.schema";
+import { parseRequestData } from "~~/server/utils/validation";
 
 export default defineEventHandler(async (event) => {
   const currentUser = await requireRole(event, ROLE_GROUPS.ADMINS);
@@ -23,7 +24,7 @@ export default defineEventHandler(async (event) => {
   }
 
   const body = await readBody(event);
-  const data = updateUserRoleSchema.parse(body);
+  const data = parseRequestData(updateUserRoleSchema, body);
 
   const targetUser = await getUserById(userId);
 
@@ -42,6 +43,7 @@ export default defineEventHandler(async (event) => {
   const canManageTarget =
     (currentRole === ROLES.ADMIN && currentUser.id === userId) ||
     allowedRoles.includes(targetRole);
+
   const canAssignRole = allowedRoles.includes(data.role);
 
   if (!canManageTarget || !canAssignRole) {

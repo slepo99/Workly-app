@@ -3,13 +3,14 @@ import { createProjectMemberSchema } from "~~/server/validation/project-members.
 import { ROLE_GROUPS } from "~~/server/constants/roles";
 import type { Role } from "~~/server/constants/roles";
 import { requireRole } from "~~/server/utils/requireRole";
+import { parseRequestData } from "~~/server/utils/validation";
 
 export default defineEventHandler(async (event) => {
   const currentUser = await requireRole(event, ROLE_GROUPS.MANAGEMENT);
 
   const body = await readBody(event);
 
-  const data = createProjectMemberSchema.parse(body);
+  const data = parseRequestData(createProjectMemberSchema, body);
 
   return await createProjectMembers(
     data,

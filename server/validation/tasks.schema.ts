@@ -13,7 +13,7 @@ const optionalDateSchema = z.preprocess(
   z.coerce.date().optional(),
 );
 
-export const createTaskSchema = z.object({
+const taskFields = {
   projectId: z.uuid(),
   assigneeIds: z.array(z.uuid()).optional(),
   title: z.string().min(1).max(150),
@@ -21,6 +21,22 @@ export const createTaskSchema = z.object({
   status: taskStatusSchema.optional(),
   startDate: optionalDateSchema,
   endDate: optionalDateSchema,
-});
+};
 
-export const updateTaskSchema = createTaskSchema.partial();
+const validDateRange = (data: { startDate?: Date; endDate?: Date }) =>
+  !data.startDate || !data.endDate || data.startDate <= data.endDate;
+
+export const createTaskSchema = z
+  .object(taskFields)
+  .refine(validDateRange, {
+    message: "End date must be on or after start date",
+    path: ["endDate"],
+  });
+
+export const updateTaskSchema = z
+  .object(taskFields)
+  .partial()
+  .refine(validDateRange, {
+    message: "End date must be on or after start date",
+    path: ["endDate"],
+  });

@@ -6,14 +6,21 @@ import {
 } from "~~/server/constants/taskStatuses";
 import { isTaskSort, type TaskSort } from "~~/server/constants/taskSort";
 import { requireRole } from "~~/server/utils/requireRole";
+import { parseRequestData } from "~~/server/utils/validation";
+import { z } from "zod";
 
 export default defineEventHandler(async (event) => {
   const currentUser = await requireRole(event, ROLE_GROUPS.ALL);
 
   const query = getQuery(event);
 
-  const page = Number(query.page) || 1;
-  const limit = Number(query.limit) || 5;
+  const { page, limit } = parseRequestData(
+    z.object({
+      page: z.coerce.number().int().positive().default(1),
+      limit: z.coerce.number().int().positive().max(100).default(5),
+    }),
+    query,
+  );
 
   const search = typeof query.search === "string" ? query.search.trim() : "";
 

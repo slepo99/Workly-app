@@ -2,6 +2,7 @@ import { updateMeetingById } from "~~/server/services/meetings.service";
 import { updateMeetingSchema } from "~~/server/validation/meetings.schema";
 import { ROLE_GROUPS, type Role } from "~~/server/constants/roles";
 import { requireRole } from "~~/server/utils/requireRole";
+import { parseRequestData } from "~~/server/utils/validation";
 
 export default defineEventHandler(async (event) => {
   const user = await requireRole(event, ROLE_GROUPS.ALL);
@@ -16,7 +17,7 @@ export default defineEventHandler(async (event) => {
   }
 
   const body = await readBody(event);
-  const data = updateMeetingSchema.parse(body);
+  const data = parseRequestData(updateMeetingSchema, body);
 
   const meeting = await updateMeetingById(
     id,
