@@ -22,8 +22,6 @@ export default defineNuxtConfig({
           name: "description",
           content: "Workly helps teams manage projects, tasks, and meetings.",
         },
-        { name: "robots", content: "noindex, nofollow" },
-        { name: "googlebot", content: "noindex, nofollow" },
         { name: "theme-color", content: "#ffffff" },
       ],
     },
