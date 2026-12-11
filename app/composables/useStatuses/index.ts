@@ -49,19 +49,19 @@ export function useStatuses() {
   const getTaskStatuses = computed(() => {
     return [
       {
-        label: "Canceled",
+        label: t("tasks.statuses.cancelled"),
         value: TASK_STATUSES.CANCELLED,
       },
       {
-        label: "Completed",
+        label: t("tasks.statuses.completed"),
         value: TASK_STATUSES.COMPLETED,
       },
       {
-        label: "In Progress",
+        label: t("tasks.statuses.inProgress"),
         value: TASK_STATUSES.IN_PROGRESS,
       },
       {
-        label: "Pending",
+        label: t("tasks.statuses.pending"),
         value: TASK_STATUSES.PENDING,
       },
     ];
@@ -79,6 +79,7 @@ export function useStatuses() {
       },
     ];
   });
+
   const getTaskStatusLabel = (status: TaskStatus) => {
     return (
       getTaskStatuses.value.find((stat) => stat.value === status)?.label ?? ""
@@ -96,6 +97,7 @@ export function useStatuses() {
       return "bg-yellow-100 text-yellow-700 dark:bg-yellow-900/30 dark:text-yellow-300";
     }
   };
+
   type TaskTermination = {
     label: "low" | "medium" | "high";
     color: "success" | "warning" | "error";
@@ -155,6 +157,7 @@ export function useStatuses() {
       return "warning";
     }
   };
+
   return {
     getProjectStatuses,
     getProjectStatusColor,

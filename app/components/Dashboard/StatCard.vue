@@ -8,6 +8,7 @@
 
       <UButton
         icon="i-lucide-arrow-up-right"
+        :aria-label="t('dashboard.viewStatDetails', { title: props.title })"
         color="neutral"
         variant="ghost"
         size="sm"
@@ -22,6 +23,10 @@
 </template>
 
 <script setup lang="ts">
+import { useI18n } from "#imports";
+
+const { t } = useI18n();
+
 const props = withDefaults(
   defineProps<{
     icon: string;

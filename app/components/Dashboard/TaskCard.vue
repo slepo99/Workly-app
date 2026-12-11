@@ -32,7 +32,7 @@
           <UBadge
             v-if="task.status !== TASK_STATUSES.COMPLETED"
             :color="getTaskTermination(task.endDate).color"
-            >{{ getTaskTermination(task.endDate).label }}</UBadge
+            >{{ t(`dashboard.taskActivity.priority.${getTaskTermination(task.endDate).label}`) }}</UBadge
           >
         </div>
       </div>
@@ -49,6 +49,7 @@
       <UDropdownMenu :items="dropDownMenuItems">
         <UButton
           icon="i-lucide-more-horizontal"
+          :aria-label="t('dashboard.taskActivity.actions.more')"
           class="rounded-full hover:bg-accented"
           color="neutral"
           variant="ghost"
@@ -71,6 +72,7 @@ const props = defineProps<{
 }>();
 
 const { t } = useI18n();
+
 const { getTaskStatusLabel, getTaskStatusColors, getTaskTermination } =
   useStatuses();
 
@@ -85,6 +87,7 @@ const dropDownMenuItems = computed<DropdownMenuItem[][]>(() => [
     {
       label: t("dashboard.taskActivity.actions.viewDetails"),
       icon: "i-lucide-eye",
+
       onSelect: () => {
         navigateTo(`/tasks/${props.task.id}`);
       },
@@ -96,6 +99,7 @@ const dropDownMenuItems = computed<DropdownMenuItem[][]>(() => [
             label: t("dashboard.taskActivity.actions.deleteTask"),
             icon: "i-lucide-trash-2",
             color: "error" as const,
+
             onSelect: () => {
               emit("deleteTask", props.task.id);
             },

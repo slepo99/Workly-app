@@ -1,7 +1,7 @@
 <template>
   <div class="overflow-hidden rounded-lg border border-default">
     <div class="border-b border-default px-4 py-3">
-      <span class="text-lg font-semibold">Tasks list</span>
+      <span class="text-lg font-semibold">{{ t("tasks.table.title") }}</span>
     </div>
 
     <UTable
@@ -12,7 +12,11 @@
       :ui="{
         root: 'max-h-[500px] overflow-y-auto scrollbar-thin border border-default rounded-b-lg',
       }"
-    />
+    >
+      <template #empty>
+        <div class="py-6 text-center text-muted">{{ t("tasks.table.empty") }}</div>
+      </template>
+    </UTable>
   </div>
 </template>
 
@@ -23,6 +27,7 @@ import { formatDate } from "~/utils/date";
 import { useStatuses } from "~/composables/useStatuses";
 import type { TaskStatus } from "~/constants/taskStatuses";
 import type { TasksModel } from "~/composables/api/useTasksApi/types";
+import { useI18n } from "#imports";
 
 const props = withDefaults(
   defineProps<{
@@ -42,6 +47,7 @@ const emit = defineEmits<{
 }>();
 
 const router = useRouter();
+const { t } = useI18n();
 
 const { getTaskStatuses, getTaskStatusColors } = useStatuses();
 const { isManagement } = usePermissions();
@@ -58,7 +64,7 @@ const columns = computed<TableColumn<TasksModel>[]>(() => {
     {
       accessorKey: "id",
 
-      header: ({ column }) => getHeader(column, "ID"),
+      header: ({ column }) => getHeader(column, t("tasks.table.id")),
 
       cell: ({ row }) =>
         h(
@@ -74,7 +80,7 @@ const columns = computed<TableColumn<TasksModel>[]>(() => {
     {
       accessorKey: "title",
 
-      header: ({ column }) => getHeader(column, "Task Name"),
+      header: ({ column }) => getHeader(column, t("tasks.table.taskName")),
 
       cell: ({ row }) =>
         h(
@@ -90,7 +96,7 @@ const columns = computed<TableColumn<TasksModel>[]>(() => {
     {
       accessorKey: "status",
 
-      header: ({ column }) => getHeader(column, "Status"),
+      header: ({ column }) => getHeader(column, t("tasks.table.status")),
 
       cell: ({ row }) => {
         const status = row.original.status;
@@ -137,7 +143,7 @@ const columns = computed<TableColumn<TasksModel>[]>(() => {
     {
       accessorKey: "startDate",
 
-      header: ({ column }) => getHeader(column, "Start Date"),
+      header: ({ column }) => getHeader(column, t("tasks.table.startDate")),
 
       cell: ({ row }) => {
         const startDate = row.original.startDate;
@@ -149,7 +155,7 @@ const columns = computed<TableColumn<TasksModel>[]>(() => {
     {
       accessorKey: "endDate",
 
-      header: ({ column }) => getHeader(column, "End Date"),
+      header: ({ column }) => getHeader(column, t("tasks.table.endDate")),
 
       cell: ({ row }) => {
         const endDate = row.original.endDate;
@@ -165,7 +171,7 @@ const columns = computed<TableColumn<TasksModel>[]>(() => {
     result.push({
       accessorKey: "assignees",
 
-      header: "Assigned to",
+      header: t("tasks.table.assignedTo"),
 
       cell: ({ row }) => {
         const assignees = row.original.assignees;
@@ -210,19 +216,20 @@ const columns = computed<TableColumn<TasksModel>[]>(() => {
     {
       accessorKey: "createdAt",
 
-      header: ({ column }) => getHeader(column, "Created At"),
+      header: ({ column }) => getHeader(column, t("tasks.table.createdAt")),
 
       cell: ({ row }) => formatDate(row.original.createdAt),
     },
 
     {
       id: "actions",
-      header: "Actions",
+      header: t("tasks.table.actions"),
       enableSorting: false,
 
       cell: ({ row }) => {
         const viewButton = h(UButton, {
           icon: "i-lucide-eye",
+          "aria-label": t("tasks.table.viewTask"),
           color: "neutral",
           variant: "ghost",
           size: "sm",
@@ -252,6 +259,7 @@ const columns = computed<TableColumn<TasksModel>[]>(() => {
               ? [
                   h(UButton, {
                     icon: "i-lucide-edit",
+                    "aria-label": t("tasks.table.editTask"),
                     color: "neutral",
                     variant: "ghost",
                     size: "sm",
@@ -269,6 +277,7 @@ const columns = computed<TableColumn<TasksModel>[]>(() => {
               ? [
                   h(UButton, {
                     icon: "i-lucide-trash-2",
+                    "aria-label": t("tasks.table.deleteTask"),
                     color: "error",
                     variant: "ghost",
                     size: "sm",

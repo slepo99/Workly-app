@@ -45,20 +45,23 @@ export function isDateExpired(date: string): boolean {
   return new Date(date).getTime() < Date.now();
 }
 
-export function formatDateRange(startAt: string, endAt: string): string {
+export function formatDateRange(
+  startAt: string,
+  endAt: string,
+  locale = "en-US",
+): string {
   const start = new Date(startAt);
   const end = new Date(endAt);
 
-  const dateFormatter = new Intl.DateTimeFormat("en-US", {
+  const dateFormatter = new Intl.DateTimeFormat(locale, {
     weekday: "short",
     month: "short",
     day: "numeric",
   });
 
-  const timeFormatter = new Intl.DateTimeFormat("en-US", {
+  const timeFormatter = new Intl.DateTimeFormat(locale, {
     hour: "numeric",
     minute: "2-digit",
-    hour12: true,
   });
 
   const isSameDay =

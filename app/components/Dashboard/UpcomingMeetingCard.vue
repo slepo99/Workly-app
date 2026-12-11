@@ -16,6 +16,7 @@
       </div>
       <UButton
         icon="i-lucide-arrow-up-right"
+        :aria-label="t('dashboard.upcomingMeeting.viewDetails')"
         color="neutral"
         variant="ghost"
         size="sm"
@@ -31,7 +32,11 @@
         <div class="flex gap-2 items-center mt-2">
           <UIcon name="i-lucide-calendar" class="mr-1" />
           <span class="text-sm text-neutral-500">{{
-            formatDateRange(meeting.startAt, meeting.endAt)
+            formatDateRange(
+              meeting.startAt,
+              meeting.endAt,
+              locale === "uk" ? "uk-UA" : "en-US",
+            )
           }}</span>
         </div>
         <div class="flex mt-2">
@@ -45,18 +50,19 @@
           class="bg-pink-400/70 hover:bg-pink-500/70 cursor-pointer justify-center w-full mt-4 mb-4"
           @click="navigateTo('/meetings')"
         >
-          {{ t("dashboard.upcomingMeeting.title") }}
+          {{ t("dashboard.upcomingMeeting.viewDetails") }}
         </UButton>
         <UAvatarGroup max="3">
           <UAvatar
-            v-for="i in 6"
+            v-for="participant in 6"
+            :key="participant"
             src="https://github.com/benjamincanac.png"
-            alt="Benjamin Canac"
+            :alt="t('dashboard.upcomingMeeting.participantAlt')"
           />
         </UAvatarGroup>
       </div>
-      <div class="flex justify-center" v-else>
-        <span class="text-sm">No upcoming meeting</span>
+      <div v-else class="flex justify-center">
+        <span class="text-sm">{{ t("dashboard.upcomingMeeting.empty") }}</span>
       </div>
     </template>
     <template v-if="meeting" #footer>
@@ -79,11 +85,11 @@
 import { useI18n } from "#imports";
 import type { MeetingModel } from "~/composables/api/useMeetingsApi/types";
 
-const props = defineProps<{
+defineProps<{
   meeting: MeetingModel | null;
 }>();
 
-const { t } = useI18n();
+const { t, locale } = useI18n();
 </script>
 
 <style scoped></style>

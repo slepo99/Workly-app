@@ -15,6 +15,7 @@
       </div>
       <UButton
         icon="i-lucide-arrow-up-right"
+        :aria-label="t('dashboard.upcomingDeadlines.viewTask')"
         color="neutral"
         variant="ghost"
         size="sm"
@@ -50,7 +51,7 @@
         </div>
       </div>
       <div v-else class="flex justify-center">
-        <span class="text-sm">No upcoming deadlines</span>
+        <span class="text-sm">{{ t("dashboard.upcomingDeadlines.empty") }}</span>
       </div>
     </template>
   </UCard>
@@ -60,7 +61,7 @@
 import { useI18n } from "#imports";
 import type { TasksModel } from "~/composables/api/useTasksApi/types";
 
-const props = defineProps<{
+defineProps<{
   tasks: TasksModel[];
 }>();
 

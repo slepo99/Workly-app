@@ -21,41 +21,6 @@
     "calendar": "Calendar",
     "meetings": "Meetings"
   },
-  "dashboard": {
-    "statCard": {
-      "totalTasks": "Total task",
-      "totalProjects": "Total project",
-      "totalEmployee": "Total employee",
-      "tasksComplited": "Tasks completed"
-    },
-    "taskActivity": {
-      "title": "Task activity",
-      "status": {
-        "complited": "Complited",
-        "underReview": "Under review",
-        "active": "Active"
-      },
-      "priority": {
-        "high": "High",
-        "medium": "Medium",
-        "low": "Low"
-      },
-      "actions": {
-        "viewDetails": "View details",
-        "editTask": "Edit task",
-        "deleteTask": "Delete task"
-      }
-    },
-    "upcomingDeadlines": {
-      "title": "Upcoming deadlines"
-    },
-    "upcomingMeeting": {
-      "title": "Upcoming meetings",
-      "joinCall": "Join call",
-      "reschedule": "Reschedule"
-    }
-  },
-
   "login": {
     "form": {
       "title": "Sign in to Workly",
@@ -105,6 +70,29 @@
           "subTitle": "Please try again later."
         }
       }
+    }
+  },
+  "tasks": {
+    "statuses": {
+      "cancelled": "Cancelled",
+      "completed": "Completed",
+      "inProgress": "In progress",
+      "pending": "Pending"
+    },
+    "table": {
+      "title": "Tasks list",
+      "id": "ID",
+      "taskName": "Task name",
+      "status": "Status",
+      "startDate": "Start date",
+      "endDate": "End date",
+      "assignedTo": "Assigned to",
+      "createdAt": "Created at",
+      "actions": "Actions",
+      "empty": "No tasks found",
+      "viewTask": "View task",
+      "editTask": "Edit task",
+      "deleteTask": "Delete task"
     }
   },
   "projects": {

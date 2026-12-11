@@ -21,40 +21,6 @@
     "calendar": "Календар",
     "meetings": "Мітинги"
   },
-  "dashboard": {
-    "statCard": {
-      "totalTasks": "Усього завдань",
-      "totalProjects": "Усього проєктів",
-      "totalEmployee": "Загальна кількість працівників",
-      "tasksComplited": "Завдань виконано"
-    },
-    "taskActivity": {
-      "title": "Aктивність щодо завдань",
-      "status": {
-        "complited": "Завершено",
-        "underReview": "На стадії розгляду",
-        "active": "Активний"
-      },
-      "priority": {
-        "high": "Високий",
-        "medium": "Cередній",
-        "low": "Низький"
-      },
-      "actions": {
-        "viewDetails": "Детальніше",
-        "editTsk": "Редагувати",
-        "deleteTask": "Видалити"
-      }
-    },
-    "upcomingDeadlines": {
-      "title": "Дедлайни"
-    },
-    "upcomingMeeting": {
-      "title": "Майбутні зустрічі",
-      "joinCall": "Приєднатися",
-      "reschedule": "Перенести"
-    }
-  },
   "login": {
     "form": {
       "title": "Увійти до Workly",
@@ -104,6 +70,29 @@
           "subTitle": "Спробуйте ще раз пізніше."
         }
       }
+    }
+  },
+  "tasks": {
+    "statuses": {
+      "cancelled": "Скасовано",
+      "completed": "Виконано",
+      "inProgress": "У процесі",
+      "pending": "Очікує на виконання"
+    },
+    "table": {
+      "title": "Список завдань",
+      "id": "ID",
+      "taskName": "Назва завдання",
+      "status": "Статус",
+      "startDate": "Дата початку",
+      "endDate": "Кінцевий термін",
+      "assignedTo": "Виконавці",
+      "createdAt": "Створено",
+      "actions": "Дії",
+      "empty": "Завдань не знайдено",
+      "viewTask": "Переглянути завдання",
+      "editTask": "Редагувати завдання",
+      "deleteTask": "Видалити завдання"
     }
   },
   "projects": {

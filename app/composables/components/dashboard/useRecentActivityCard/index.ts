@@ -1,11 +1,14 @@
 import { useToast } from "#imports";
 import { useDashboardStore } from "~/stores/dashboard";
+
 export function useRecentActivityCard() {
+  const { t } = useI18n();
   const isTaskRemoving = ref(false);
   const toast = useToast();
   const dashboardStore = useDashboardStore();
   const isTaskRemoveModalOpen = ref(false);
   const currentTaskId = ref("");
+
   async function onRemoveTask() {
     const { deleteTask } = useTasksApi();
 
@@ -14,11 +17,11 @@ export function useRecentActivityCard() {
     try {
       await deleteTask(currentTaskId.value);
       await dashboardStore.loadDashboardTasks();
-    } catch (e: any) {
-      console.error("Error romoving task", e);
+    } catch (error) {
+      console.error("Error removing task", error);
       toast.add({
-        title: "Error romoving task",
-        description: e.statusMessage,
+        title: t("dashboard.taskActivity.removeError"),
+        description: t("dashboard.taskActivity.removeErrorDescription"),
         color: "warning",
       });
     } finally {
@@ -26,10 +29,12 @@ export function useRecentActivityCard() {
       isTaskRemoveModalOpen.value = false;
     }
   }
+
   function triggerTaskRemove(taskId: string) {
     currentTaskId.value = taskId;
     isTaskRemoveModalOpen.value = true;
   }
+
   return {
     onRemoveTask,
     isTaskRemoving,

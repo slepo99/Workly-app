@@ -41,7 +41,7 @@
     <DashboardSkeletonsUpcomingMeetingsCardSkeleton/>
     <DashboardSkeletonsRecentActivityCardSkeleton/> -->
     </div>
-    <div ref="tasks" id="tasks" class="my-6">
+    <div id="tasks" ref="tasks" class="my-6">
       <TasksTable :tasks="dashboardStore.tasksList" view-mode />
     </div>
   </UPage>

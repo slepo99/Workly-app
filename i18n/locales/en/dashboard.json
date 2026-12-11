@@ -1,0 +1,46 @@
+{
+  "dashboard": {
+    "viewStatDetails": "View {title} details",
+    "statCard": {
+      "totalTasks": "Total tasks",
+      "totalProjects": "Total projects",
+      "totalEmployee": "Employees",
+      "tasksComplited": "Completed tasks"
+    },
+    "taskActivity": {
+      "title": "Recent task activity",
+      "priority": {
+        "high": "High",
+        "medium": "Medium",
+        "low": "Low"
+      },
+      "actions": {
+        "viewDetails": "View details",
+        "editTask": "Edit task",
+        "deleteTask": "Delete task",
+        "more": "More task actions"
+      },
+      "removeDialog": {
+        "title": "Delete task",
+        "description": "This task will be permanently deleted.",
+        "cancel": "Cancel",
+        "confirm": "Delete"
+      },
+      "empty": "No task updates",
+      "removeError": "Failed to delete task",
+      "removeErrorDescription": "Please try again."
+    },
+    "upcomingDeadlines": {
+      "title": "Upcoming deadlines",
+      "empty": "No upcoming deadlines",
+      "viewTask": "View task"
+    },
+    "upcomingMeeting": {
+      "title": "Upcoming meeting",
+      "joinCall": "Join call",
+      "viewDetails": "View meeting",
+      "empty": "No upcoming meeting",
+      "participantAlt": "Meeting participant"
+    }
+  }
+}
