@@ -1,21 +1,51 @@
 import { useMeetingsStore } from "~/stores/meetings";
-import { useProjectStore } from "~/stores/project";
 
 export function useMeetings() {
   const meetingsStore = useMeetingsStore();
-  const projectStore = useProjectStore();
+  const route = useRoute();
+  const router = useRouter();
   const toast = useToast();
   const { isLoading: isMeetingsLoading, run } = useLatestLoading();
+
+  function getRoutePage() {
+    const page = Number(route.query.page);
+
+    return Number.isInteger(page) && page > 0 ? page : 1;
+  }
+
+  meetingsStore.page = getRoutePage();
+
+  watch(
+    () => meetingsStore.page,
+    (page) => {
+      void router.replace({
+        query: { ...route.query, page: page === 1 ? undefined : String(page) },
+      });
+    },
+  );
+
+  watch(
+    () => route.query.page,
+    () => {
+      const page = getRoutePage();
+
+      if (meetingsStore.page !== page) {
+        meetingsStore.page = page;
+        void onLoadMeetings(page);
+      }
+    },
+  );
+
   async function firstLoadMeetings() {
     try {
       await callOnce(
         "meetings",
         async () => {
-          await meetingsStore.loadMeetings();
+          await meetingsStore.loadMeetings(meetingsStore.page);
         },
         { mode: "navigation" },
       );
-    } catch (error) {
+    } catch {
       toast.add({
         title: "Error",
         description: "Error loadings meetings",
@@ -24,10 +54,10 @@ export function useMeetings() {
     }
   }
 
-  async function onLoadMeetings(page: number) {
+  async function onLoadMeetings(page = meetingsStore.page) {
     try {
       await run(() => meetingsStore.loadMeetings(page));
-    } catch (error) {
+    } catch {
       toast.add({
         title: "Error",
         description: "Error loading meetings",
