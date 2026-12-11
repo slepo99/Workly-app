@@ -69,6 +69,40 @@
               </template>
             </MeetingsEditModal>
 
+            <UModal v-model:open="isDeleteModalOpen">
+              <UButton
+                v-if="authStore.user?.id === meeting.createdBy"
+                icon="i-lucide-trash-2"
+                variant="ghost"
+                color="error"
+                aria-label="Delete meeting"
+                class="rounded-full hover:bg-accented"
+                @click.stop
+              />
+              <template #content>
+                <div class="p-5">
+                  <h2 class="text-lg font-semibold">Delete meeting?</h2>
+                  <p class="mt-2 text-sm text-muted">
+                    This action cannot be undone.
+                  </p>
+                  <div class="mt-5 flex justify-end gap-2">
+                    <UButton
+                      label="Cancel"
+                      color="neutral"
+                      variant="outline"
+                      @click="isDeleteModalOpen = false"
+                    />
+                    <UButton
+                      label="Delete"
+                      color="error"
+                      :loading="isDeleting"
+                      @click="onRemoveMeeting"
+                    />
+                  </div>
+                </div>
+              </template>
+            </UModal>
+
             <UTooltip
               v-model:open="tooltipOpen"
               :text="copied ? 'Copied!' : 'Copy link'"
@@ -190,14 +224,18 @@ const props = defineProps<{
 }>();
 
 const emit = defineEmits<{
-  meetingUpdated: void;
+  meetingUpdated: [];
 }>();
 const authStore = useAuthStore();
 const { copy, copied } = useClipboard();
 const tooltipOpen = ref(false);
-
 const meetingRef = toRef(props, "meeting");
-const { getMeetingCreator } = useCardCollapsible(meetingRef);
+const {
+  getMeetingCreator,
+  isDeleting,
+  isDeleteModalOpen,
+  onRemoveMeeting,
+} = useCardCollapsible(meetingRef, () => emit("meetingUpdated"));
 
 async function copyMeetingUrl(url: string) {
   await copy(url);
@@ -205,6 +243,7 @@ async function copyMeetingUrl(url: string) {
 }
 
 const isOpen = ref(false);
+
 </script>
 
 <style scoped></style>

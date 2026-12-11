@@ -45,9 +45,15 @@ export function useMeetingsApi() {
       body: { ...data },
     });
   };
+  const deleteMeeting = (meetingId: string) => {
+    return $api(`${API.GET_MEETINGS}/${meetingId}`, {
+      method: "DELETE",
+    });
+  };
   return {
     getMeetings,
     patchMeeting,
     postMeeting,
+    deleteMeeting,
   };
 }

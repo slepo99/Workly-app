@@ -247,3 +247,12 @@ export async function updateMeetingById(
     return updatedMeeting;
   });
 }
+
+export async function deleteMeetingById(id: string, userId: string) {
+  const [deletedMeeting] = await db
+    .delete(meetings)
+    .where(and(eq(meetings.id, id), eq(meetings.createdBy, userId)))
+    .returning({ id: meetings.id });
+
+  return deletedMeeting ?? null;
+}
