@@ -1,7 +1,7 @@
 <template>
   <div class="flex flex-wrap gap-2">
     <UButton
-      label="All"
+      :label="t('projects.filters.all')"
       :variant="!selectedStatus.length ? 'solid' : 'outline'"
       :color="!selectedStatus.length ? 'primary' : 'neutral'"
       class="rounded-full"
@@ -21,6 +21,10 @@
 </template>
 
 <script setup lang="ts">
+import { useI18n } from "#imports";
+
+const { t } = useI18n();
+
 defineProps<{
   filters: {
     label: string;

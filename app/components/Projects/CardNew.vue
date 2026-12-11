@@ -9,14 +9,18 @@
       <UIcon name="i-lucide-plus" class="size-7" />
 
       <span class="font-medium text-default select-none">
-        Add new project
+        {{ t("projects.card.addTitle") }}
       </span>
 
       <p class="max-w-56 text-sm leading-5 select-none">
-        Start a new project and invite your team members to collaborate
+        {{ t("projects.card.addDescription") }}
       </p>
     </div>
   </UCard>
 </template>
 
-<script setup lang="ts"></script>
+<script setup lang="ts">
+import { useI18n } from "#imports";
+
+const { t } = useI18n();
+</script>

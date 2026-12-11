@@ -1,14 +1,13 @@
-import type { CreateProjectModel } from "~/composables/api/useProjectsApi/types";
 import { PROJECT_STATUSES } from "~/constants/projectStatuses";
 import type { ProjectStatus } from "~/constants/projectStatuses";
 import { z } from "zod";
-import { useProjectsApi } from "#imports";
-import { useToast } from "#imports";
+import { useI18n, useProjectsApi, useToast } from "#imports";
 import { useProjectsStore } from "~/stores/projects";
 import type { EditProjectFormModel } from "../../project/useProjectEdit";
 
 export function useProjectCreate(isOpen: Ref<boolean>) {
   const projectsStore = useProjectsStore();
+  const { t } = useI18n();
 
   const isSaving = ref(false);
   const toast = useToast();
@@ -31,13 +30,15 @@ export function useProjectCreate(isOpen: Ref<boolean>) {
     Object.values(PROJECT_STATUSES) as [ProjectStatus, ...ProjectStatus[]],
   );
 
-  const schema = z.object({
+  const schema = computed(() => z.object({
     name: z
       .string()
-      .min(1, "Project name is required")
-      .max(150, "Project name is too long"),
+      .min(1, t("projects.validation.nameRequired"))
+      .max(150, t("projects.validation.nameTooLong")),
 
-    description: z.string().max(1000, "Description is too long"),
+    description: z
+      .string()
+      .max(1000, t("projects.validation.descriptionTooLong")),
 
     status: projectStatusSchema,
 
@@ -46,10 +47,10 @@ export function useProjectCreate(isOpen: Ref<boolean>) {
         value === null ||
         (typeof File !== "undefined" && value instanceof File),
       {
-        message: "Invalid image file",
+        message: t("projects.validation.invalidImage"),
       },
     ),
-  });
+  }));
 
   async function saveProject() {
     if (isSaving.value) return;
@@ -61,6 +62,7 @@ export function useProjectCreate(isOpen: Ref<boolean>) {
     let imageUrl: string | null = null;
 
     isSaving.value = true;
+
     try {
       if (form.image) {
         const uploadedImage = await uploadFile(form.image);
@@ -68,6 +70,7 @@ export function useProjectCreate(isOpen: Ref<boolean>) {
         imageUrl = uploadedImage.url;
         imagePath = uploadedImage.path;
       }
+
       await createProject({
         name: form.name,
         description: form.description,
@@ -84,8 +87,8 @@ export function useProjectCreate(isOpen: Ref<boolean>) {
       console.error("Failed to create project:", error);
 
       toast.add({
-        title: "Failed to create project",
-        description: "Please try again.",
+        title: t("projects.toast.createFailed"),
+        description: t("projects.toast.tryAgain"),
         color: "error",
       });
 
@@ -93,11 +96,12 @@ export function useProjectCreate(isOpen: Ref<boolean>) {
     } finally {
       isSaving.value = false;
     }
+
     isOpen.value = false;
 
     toast.add({
-      title: "Project created",
-      description: "Project has been successfully created.",
+      title: t("projects.toast.created"),
+      description: t("projects.toast.createSuccess"),
       color: "success",
     });
 
@@ -107,11 +111,12 @@ export function useProjectCreate(isOpen: Ref<boolean>) {
       console.error("Failed to refresh projects:", error);
 
       toast.add({
-        title: "Failed to refresh projects",
+        title: t("projects.toast.refreshFailed"),
         color: "warning",
       });
     }
   }
+
   return {
     resetForm,
     saveProject,

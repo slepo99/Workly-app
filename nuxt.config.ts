@@ -28,8 +28,16 @@ export default defineNuxtConfig({
   i18n: {
     strategy: "no_prefix",
     locales: [
-      { code: "en", name: "English", files: ["en.json", "en/dashboard.json"] },
-      { code: "uk", name: "Українська", files: ["uk.json", "uk/dashboard.json"] },
+      {
+        code: "en",
+        name: "English",
+        files: ["en.json", "en/dashboard.json", "en/projects.json"],
+      },
+      {
+        code: "uk",
+        name: "Українська",
+        files: ["uk.json", "uk/dashboard.json", "uk/projects.json"],
+      },
     ],
     defaultLocale: "en",
   },

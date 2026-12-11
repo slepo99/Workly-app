@@ -5,12 +5,14 @@
         class="flex flex-col-reverse gap-5 sm:flex-row sm:items-start sm:justify-between"
       >
         <div>
-          <h1 class="text-2xl font-semibold">Projects</h1>
+          <h1 class="text-2xl font-semibold">{{ t("projects.page.title") }}</h1>
 
-          <p class="mt-1 text-sm text-muted">Manage and track your projects</p>
+          <p class="mt-1 text-sm text-muted">
+            {{ t("projects.page.subtitle") }}
+          </p>
 
           <div class="mt-3 flex gap-4 text-sm text-muted">
-            <span>Total: {{ projectsStore.total }}</span>
+            <span>{{ t("projects.page.total", { count: projectsStore.total }) }}</span>
           </div>
         </div>
 
@@ -22,7 +24,7 @@
             icon="i-lucide-search"
             size="lg"
             variant="soft"
-            placeholder="Search project..."
+            :placeholder="t('projects.page.search')"
             class="w-full sm:w-72"
             :ui="{
               base: 'rounded-full',
@@ -35,7 +37,7 @@
                 variant="link"
                 size="sm"
                 icon="i-lucide-circle-x"
-                aria-label="Clear input"
+                :aria-label="t('projects.page.clearSearch')"
                 @click="clearSearchInput"
               />
             </template>
@@ -49,7 +51,7 @@
 
           <UButton
             v-if="canCreateProject"
-            label="New project"
+            :label="t('projects.page.newProject')"
             icon="i-lucide-plus"
             color="secondary"
             class="w-full justify-center sm:w-auto"
@@ -90,7 +92,7 @@
       v-if="!isProjectsLoading && !projectsStore.projects.length"
       class="mt-8 flex items-center justify-center"
     >
-      <span class="text-3xl">No projects found</span>
+      <span class="text-3xl">{{ t("projects.page.empty") }}</span>
     </div>
 
     <ProjectsCreateModal v-model:open="isCreateProjectPopup" />
@@ -112,8 +114,10 @@ import { useProjectsStore } from "~/stores/projects";
 import { PROJECTS_PAGINATION } from "~/constants/api";
 import { useProjects } from "~/composables/pages/useProjects";
 import { useStatuses } from "~/composables/useStatuses";
+import { useI18n } from "#imports";
 
 const projectsStore = useProjectsStore();
+const { t } = useI18n();
 
 const {
   searchProjects,

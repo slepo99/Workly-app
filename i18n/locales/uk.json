@@ -95,14 +95,6 @@
       "deleteTask": "Видалити завдання"
     }
   },
-  "projects": {
-    "statuses": {
-      "active": "Активний",
-      "completed": "Завершений",
-      "onHold": "На паузі",
-      "cancelled": "Скасований"
-    }
-  },
   "UI": {
     "datePicker": {
       "placeholder": "Виберіть дату",
