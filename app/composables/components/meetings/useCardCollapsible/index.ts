@@ -1,9 +1,11 @@
 import type { MeetingModel } from "~/composables/api/useMeetingsApi/types";
+import { useMeetingsStore } from "~/stores/meetings";
 export function useCardCollapsible(
   meeting: Ref<MeetingModel>,
   onDeleted?: () => void,
 ) {
   const toast = useToast();
+  const meetingsStore = useMeetingsStore();
   const isDeleting = ref(false);
   const isDeleteModalOpen = ref(false);
 
@@ -19,6 +21,7 @@ export function useCardCollapsible(
 
     try {
       await deleteMeeting(meeting.value.id);
+      meetingsStore.removeMeetingFromStore(meeting.value.id);
       isDeleteModalOpen.value = false;
       onDeleted?.();
     } catch (error: any) {

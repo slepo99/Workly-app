@@ -33,7 +33,6 @@
         v-for="meeting in meetingsStore.meetings"
         :key="meeting.id"
         :meeting="meeting"
-        @meeting-updated="onLoadMeetings(meetingsStore.page)"
       />
     </div>
     <div v-else class="mt-8 flex items-center justify-center">

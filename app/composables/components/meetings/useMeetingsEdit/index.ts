@@ -139,6 +139,39 @@ export function useMeetingsEdit(
     const { patchMeeting } = useMeetingsApi();
     try {
       await patchMeeting({ meetingId: meeting.value.id, data: changedFields });
+      const { assigneeIds, ...meetingFields } = changedFields;
+      const updatedAssignees = assigneeIds
+        ? assigneeIds
+            .map((assigneeId) => {
+              const projectMember = meetingsStore.projectMembers.find(
+                (member) => member.user.id === assigneeId,
+              );
+              const existingAssignee = meeting.value.assignees.find(
+                (assignee) => assignee.id === assigneeId,
+              );
+
+              if (projectMember) {
+                return {
+                  id: projectMember.user.id,
+                  name: projectMember.user.name,
+                  avatar: projectMember.user.avatar,
+                };
+              }
+
+              return existingAssignee;
+            })
+            .filter(
+              (assignee): assignee is NonNullable<typeof assignee> =>
+                assignee !== undefined,
+            )
+        : meeting.value.assignees;
+
+      meetingsStore.updateMeetingInStore({
+        ...meeting.value,
+        ...meetingFields,
+        assignees: updatedAssignees,
+        updatedAt: new Date().toISOString(),
+      });
       toast.add({
         title: "Success",
         description: "Meeting changed succesfuly",

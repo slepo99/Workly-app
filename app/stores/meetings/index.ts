@@ -81,6 +81,30 @@ export const useMeetingsStore = defineStore("meetings", {
       }
     },
 
+    updateMeetingInStore(meeting: MeetingModel) {
+      const meetingIndex = this.meetings.findIndex(
+        (currentMeeting) => currentMeeting.id === meeting.id,
+      );
+
+      if (meetingIndex !== -1) {
+        this.meetings[meetingIndex] = meeting;
+      }
+    },
+
+    removeMeetingFromStore(meetingId: string) {
+      const meetingIndex = this.meetings.findIndex(
+        (meeting) => meeting.id === meetingId,
+      );
+
+      if (meetingIndex === -1) {
+        return;
+      }
+
+      this.meetings.splice(meetingIndex, 1);
+      this.total = Math.max(0, this.total - 1);
+      this.totalPages = Math.ceil(this.total / MEETINGS_PAGINATION.LIMIT);
+    },
+
     async loadAvailableProjects() {
       const { getAvailableProjects } = useProjectsApi();
       const projects = await getAvailableProjects();
