@@ -2,8 +2,7 @@ import type {
   UserModel,
   UserUpdateFormModel,
 } from "~/composables/api/useUsersApi/types";
-import { ROLES, type ROLE } from "~/constants/roles";
-import { z } from "zod";
+import { createUserEditSchema } from "~/shared/schemas/user.schema";
 import { useToast } from "#imports";
 
 interface UserEditCallbacks {
@@ -39,31 +38,7 @@ export function useUserEdit(
     isImageRemoved.value = false;
   }
 
-  const userRoleSchema = z.enum(Object.values(ROLES) as [ROLE, ...ROLE[]]);
-
-  const schema = computed(() => z.object({
-    name: z
-      .string()
-      .min(1, t("users.detail.validation.nameRequired"))
-      .max(100, t("users.detail.validation.nameTooLong")),
-    email: z
-      .string()
-      .min(1, t("users.detail.validation.emailRequired"))
-      .max(250, t("users.detail.validation.emailTooLong")),
-
-    position: z.string().max(100, t("users.detail.validation.positionTooLong")),
-
-    role: userRoleSchema,
-
-    avatar: z.custom<File | null>(
-      (value) =>
-        value === null ||
-        (typeof File !== "undefined" && value instanceof File),
-      {
-        message: t("users.detail.validation.invalidImage"),
-      },
-    ),
-  }));
+  const schema = computed(() => createUserEditSchema(t));
 
   function removeImage() {
     isImageRemoved.value = true;

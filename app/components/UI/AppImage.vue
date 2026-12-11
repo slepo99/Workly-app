@@ -19,7 +19,7 @@
 </template>
 
 <script setup lang="ts">
-//todo: use this component
+
 withDefaults(
   defineProps<{
     src?: string | null;

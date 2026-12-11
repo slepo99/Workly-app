@@ -36,4 +36,3 @@ export function createMeetingFormSchema(t: (key: MeetingValidationKey) => string
 }
 
 export type MeetingFormData = z.infer<ReturnType<typeof createMeetingFormSchema>>;
-// todo: move all schemas to /schemas

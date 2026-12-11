@@ -71,7 +71,6 @@ export function useUsers() {
     }
   }
 
-  // todo: synchronize the initial loading order across all components
   async function onFirstLoadUsers() {
     try {
       await callOnce(

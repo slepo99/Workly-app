@@ -1,5 +1,5 @@
 import { useI18n } from "#imports";
-import { z } from "zod";
+import { loginSchema } from "~/shared/schemas/auth.schema";
 import { useAuthStore } from "~/stores/auth";
 import type { Login } from "~/composables/api/useAuthApi/types";
 
@@ -13,10 +13,7 @@ export function useLogin() {
     password: "",
   });
 
-  const schema = z.object({
-    email: z.string().email("Invalid email"),
-    password: z.string().min(6, "Password must be at least 6 characters"),
-  });
+  const schema = loginSchema;
 
   async function onLogin() {
     try {

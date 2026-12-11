@@ -1,7 +1,7 @@
 import type { ProjectModel } from "~/composables/api/useProjectsApi/types";
 import type { ProjectMemberModel } from "~/composables/api/useProjectMembersApi/types";
 import type { TaskCreateModel } from "~/composables/api/useTasksApi/types";
-import { z } from "zod";
+import { createTaskCreateSchema } from "~/shared/schemas/task.schema";
 import { getFormattedMembersForSelect } from "~/stores/project/helpers";
 
 interface CreateTaskCallbacks {
@@ -84,15 +84,7 @@ export function useTaskCreate(
     },
   });
 
-  const schema = computed(() => z.object({
-    title: z.string().min(1, t("tasks.validation.titleRequired")),
-    description: z.string().optional(),
-    status: z.string().min(1, t("tasks.validation.statusRequired")),
-    assigneeIds: z.array(z.string()),
-    startDate: z.string().optional(),
-    endDate: z.string().optional(),
-    projectId: z.string(),
-  }));
+  const schema = computed(() => createTaskCreateSchema(t));
 
   return {
     memberItems,

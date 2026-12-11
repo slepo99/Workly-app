@@ -6,19 +6,15 @@
     <div class="flex flex-col gap-3 bg-elevated p-3 sm:gap-4 sm:p-4">
       <div class="flex cursor-pointer items-center justify-between gap-3">
         <div class="flex min-w-0 items-center gap-3 sm:gap-4">
-          <img
-            v-if="groupedTasks.image"
+          <UIAppImage
             :src="groupedTasks.image"
-            :alt="t('tasks.group.projectImageAlt', { name: groupedTasks.name })"
-            class="h-12 w-16 shrink-0 rounded object-cover sm:h-14 sm:w-20"
-          >
-          <!-- todo: replace next code with <UIAppImage component -->
-          <div
-            v-else
-            class="flex h-12 w-16 shrink-0 rounded object-cover sm:h-14 sm:w-20 items-center justify-center rounded-xl border border-dashed border-neutral-300 text-muted dark:border-neutral-600"
-          >
-            <UIcon name="i-lucide-image" />
-          </div>
+            :alt="groupedTasks.name"
+            image-size="h-12 w-16 sm:h-14 sm:w-20"
+            placeholder-size="h-12 w-16 sm:h-14 sm:w-20"
+            icon-size="h-6 w-6"
+            fallback-icon="i-lucide-image"
+            shape="rounded"
+          />
 
           <div class="flex min-w-0 flex-col justify-center gap-1 sm:gap-2">
             <span class="truncate text-base font-bold sm:text-lg">
@@ -27,7 +23,11 @@
 
             <p class="whitespace-nowrap text-xs text-muted sm:text-sm">
               {{
-                t("tasks.group.progressCount", { completed: getTasksComletionRate(groupedTasks.tasks).completedTasks, total: groupedTasks.tasks.length })
+                t("tasks.group.progressCount", {
+                  completed: getTasksComletionRate(groupedTasks.tasks)
+                    .completedTasks,
+                  total: groupedTasks.tasks.length,
+                })
               }}
             </p>
           </div>
@@ -45,7 +45,9 @@
             class="hidden w-50 sm:block"
           >
             <template #status="{ percent }">
-              <div class="w-full">{{ t("tasks.group.completedPercent", { percent }) }}</div>
+              <div class="w-full">
+                {{ t("tasks.group.completedPercent", { percent }) }}
+              </div>
             </template>
           </UProgress>
 
@@ -69,7 +71,9 @@
         size="sm"
       >
         <template #status="{ percent }">
-          <div class="w-full text-xs">{{ t("tasks.group.completedPercent", { percent }) }}</div>
+          <div class="w-full text-xs">
+            {{ t("tasks.group.completedPercent", { percent }) }}
+          </div>
         </template>
       </UProgress>
     </div>
@@ -120,7 +124,11 @@
                 class="w-fit shrink-0"
                 :color="getTaskTermination(task.endDate).color"
               >
-                {{ t(`tasks.group.deadline.${getTaskTermination(task.endDate).label}`) }}
+                {{
+                  t(
+                    `tasks.group.deadline.${getTaskTermination(task.endDate).label}`,
+                  )
+                }}
               </UBadge>
             </div>
           </div>
@@ -160,7 +168,7 @@ const { getTaskStatusLabel, getTaskTermination, getTaskStatusBageColor } =
   useStatuses();
 
 const { t } = useI18n();
-const { getTasksComletionRate } = useTasksProjectGroup(); // todo: move to composable
+const { getTasksComletionRate } = useTasksProjectGroup();
 
 function openTask(taskId: string) {
   return navigateTo(`/tasks/${taskId}`);

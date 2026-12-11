@@ -1,5 +1,4 @@
-// todo => change name to useRegisterPage
-import { z } from "zod";
+import { registerSchema } from "~/shared/schemas/auth.schema";
 import type { Register } from "~/composables/api/useAuthApi/types";
 import { useAuthStore } from "~/stores/auth";
 import { useI18n } from "#imports";
@@ -15,11 +14,7 @@ export function useRegister() {
     password: "",
   });
 
-  const schema = z.object({
-    name: z.string().min(2, "Name must be at least 2 characters"),
-    email: z.string().email("Invalid email"),
-    password: z.string().min(6, "Password must be at least 6 characters"),
-  });
+  const schema = registerSchema;
 
   async function onRegister() {
     try {

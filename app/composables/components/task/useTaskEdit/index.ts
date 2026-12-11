@@ -4,7 +4,7 @@ import type {
 } from "~/composables/api/useTasksApi/types";
 import { useTaskStore } from "~/stores/task";
 
-import { z } from "zod";
+import { createTaskEditSchema } from "~/shared/schemas/task.schema";
 
 interface ProjectEditTaskCallbacks {
   onUpdated?: () => void;
@@ -29,27 +29,7 @@ export function useTaskEdit(
     startDate: "",
   });
 
-  const schema = computed(() => z.object({
-    title: z.string().trim().min(1, t("tasks.validation.titleRequired")),
-    description: z.string().optional(),
-    status: z.string().min(1, t("tasks.validation.statusRequired")),
-    assigneeIds: z.array(z.string().uuid()),
-    startDate: z.string().optional(),
-    endDate: z.string().optional(),
-  }));
-
-  // const memberItems = computed(() =>
-  //   projectMembers.value.map((member) => ({
-  //     label: member.user.name,
-  //     value: member.user.id,
-  //     avatar: member.user.avatar
-  //       ? {
-  //           src: member.user.avatar,
-  //           alt: member.user.name,
-  //         }
-  //       : undefined,
-  //   })),
-  // );
+  const schema = computed(() => createTaskEditSchema(t));
 
   const taskDates = computed({
     get() {

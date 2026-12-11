@@ -67,7 +67,6 @@ const columns = computed<TableColumn<ProjectModel>[]>(() => {
           : h(
               "div",
               {
-                // todo: move to reusable component
                 class:
                   "flex h-6 w-8 shrink-0 items-center justify-center rounded border border-dashed border-neutral-300 text-muted dark:border-neutral-600 sm:h-8 sm:w-12",
               },

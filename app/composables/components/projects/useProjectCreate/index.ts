@@ -1,6 +1,6 @@
 import { PROJECT_STATUSES } from "~/constants/projectStatuses";
 import type { ProjectStatus } from "~/constants/projectStatuses";
-import { z } from "zod";
+import { createProjectFormSchema } from "~/shared/schemas/project.schema";
 import { useI18n, useProjectsApi, useToast } from "#imports";
 import { useProjectsStore } from "~/stores/projects";
 import type { EditProjectFormModel } from "../../project/useProjectEdit";
@@ -26,31 +26,7 @@ export function useProjectCreate(isOpen: Ref<boolean>) {
     image: null,
   });
 
-  const projectStatusSchema = z.enum(
-    Object.values(PROJECT_STATUSES) as [ProjectStatus, ...ProjectStatus[]],
-  );
-
-  const schema = computed(() => z.object({
-    name: z
-      .string()
-      .min(1, t("projects.validation.nameRequired"))
-      .max(150, t("projects.validation.nameTooLong")),
-
-    description: z
-      .string()
-      .max(1000, t("projects.validation.descriptionTooLong")),
-
-    status: projectStatusSchema,
-
-    image: z.custom<File | null>(
-      (value) =>
-        value === null ||
-        (typeof File !== "undefined" && value instanceof File),
-      {
-        message: t("projects.validation.invalidImage"),
-      },
-    ),
-  }));
+  const schema = computed(() => createProjectFormSchema(t));
 
   async function saveProject() {
     if (isSaving.value) return;

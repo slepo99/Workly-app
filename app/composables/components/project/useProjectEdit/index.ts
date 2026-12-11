@@ -1,9 +1,6 @@
 import type { ProjectModel } from "~/composables/api/useProjectsApi/types";
-import {
-  type ProjectStatus,
-  PROJECT_STATUSES,
-} from "~/constants/projectStatuses";
-import { z } from "zod";
+import { type ProjectStatus } from "~/constants/projectStatuses";
+import { createProjectFormSchema } from "~/shared/schemas/project.schema";
 
 interface ProjectEditCallbacks {
   onUpdated?: () => void;
@@ -102,29 +99,7 @@ export function useProjectEdit(
     callbacks?.onUpdated?.();
   }
 
-  const projectStatusSchema = z.enum(
-    Object.values(PROJECT_STATUSES) as [ProjectStatus, ...ProjectStatus[]],
-  );
-
-  const schema = computed(() => z.object({
-    name: z
-      .string()
-      .min(1, t("project.edit.validation.nameRequired"))
-      .max(150, t("project.edit.validation.nameTooLong")),
-
-    description: z.string().max(1000, t("project.edit.validation.descriptionTooLong")),
-
-    status: projectStatusSchema,
-
-    image: z.custom<File | null>(
-      (value) =>
-        value === null ||
-        (typeof File !== "undefined" && value instanceof File),
-      {
-        message: t("project.edit.validation.invalidImage"),
-      },
-    ),
-  }));
+  const schema = computed(() => createProjectFormSchema(t, "project.edit"));
 
   return {
     isOpen,

@@ -1,4 +1,3 @@
-// todo: remove passwordHash from response
 import type {
   ProjectMemberModel,
   ProjectMemberPostModel,
