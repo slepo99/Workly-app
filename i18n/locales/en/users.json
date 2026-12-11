@@ -1,0 +1,49 @@
+{
+  "users": {
+    "page": {
+      "title": "Users",
+      "subtitle": "Manage employees, roles and access",
+      "search": "Search users...",
+      "clearSearch": "Clear search",
+      "empty": "No users found"
+    },
+    "stats": {
+      "totalUsers": "Total users",
+      "admins": "Admins",
+      "managers": "Managers",
+      "workers": "Workers"
+    },
+    "roles": {
+      "superadmin": "Superadmin",
+      "admin": "Admin",
+      "manager": "Manager",
+      "worker": "Worker"
+    },
+    "table": {
+      "avatar": "Avatar",
+      "name": "Name",
+      "email": "Email",
+      "position": "Position",
+      "role": "Role",
+      "joinedAt": "Joined at",
+      "id": "ID",
+      "actions": "Actions",
+      "view": "View user",
+      "remove": "Remove user",
+      "noAvatar": "No avatar for {name}"
+    },
+    "remove": {
+      "title": "Remove user",
+      "description": "Are you sure you want to remove this user?",
+      "cancel": "Cancel",
+      "confirm": "Remove"
+    },
+    "toast": {
+      "loadFailed": "Error loading users",
+      "loadFailedDescription": "Failed to load users data",
+      "deleteFailed": "Failed to delete user",
+      "userDeleted": "User deleted",
+      "statsRefreshFailed": "Failed to refresh users statistics"
+    }
+  }
+}

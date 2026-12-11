@@ -12,9 +12,14 @@ import type { UserModel } from "~/composables/api/useUsersApi/types";
 import type { TableColumn } from "@nuxt/ui";
 import type { Column, SortingState } from "@tanstack/vue-table";
 import { usePermissions } from "~/composables/usePermissions";
+import { ROLES } from "~/constants/roles";
+
+const { t } = useI18n();
+
 defineProps<{
   users: UserModel[];
 }>();
+
 const emit = defineEmits<{
   remove: [userId: string];
 }>();
@@ -26,10 +31,10 @@ const UAvatar = resolveComponent("UAvatar");
 const UTooltip = resolveComponent("UTooltip");
 const UButton = resolveComponent("UButton");
 
-const columns: TableColumn<UserModel>[] = [
+const columns = computed<TableColumn<UserModel>[]>(() => [
   {
     accessorKey: "avatar",
-    header: "Avatar",
+    header: t("users.table.avatar"),
     enableSorting: false,
 
     cell: ({ row }) => {
@@ -40,7 +45,7 @@ const columns: TableColumn<UserModel>[] = [
           class:
             "size-10 shrink-0 rounded-full bg-neutral-200 dark:bg-neutral-700",
           role: "img",
-          "aria-label": `No avatar for ${user.name}`,
+          "aria-label": t("users.table.noAvatar", { name: user.name }),
         });
       }
 
@@ -56,7 +61,7 @@ const columns: TableColumn<UserModel>[] = [
 
     accessorFn: (row) => row.name,
 
-    header: ({ column }) => getHeader(column, "Name"),
+    header: ({ column }) => getHeader(column, t("users.table.name")),
 
     cell: ({ row }) =>
       h(
@@ -73,7 +78,7 @@ const columns: TableColumn<UserModel>[] = [
 
     accessorFn: (row) => row.email,
 
-    header: ({ column }) => getHeader(column, "Email"),
+    header: ({ column }) => getHeader(column, t("users.table.email")),
 
     cell: ({ row }) =>
       h(
@@ -91,40 +96,38 @@ const columns: TableColumn<UserModel>[] = [
 
     accessorFn: (row) => row.position,
 
-    header: ({ column }) => getHeader(column, "Position"),
+    header: ({ column }) => getHeader(column, t("users.table.position")),
 
     cell: ({ row }) =>
       h(
         "div",
         {
           class: "max-w-48 truncate",
-          title: row.original.position || undefined,
+          title: row.original.position || "-",
         },
-        row.original.position || "—",
+        row.original.position || "-",
       ),
   },
   {
     accessorKey: "role",
 
-    header: ({ column }) => getHeader(column, "Role"),
+    header: ({ column }) => getHeader(column, t("users.table.role")),
 
     cell: ({ row }) => {
-      const status = row.original.role;
-
       return h(
         "div",
         {
           class: "max-w-48 truncate",
-          title: row.original.role || undefined,
+          title: row.original.role ? t(`users.roles.${roleKey(row.original.role)}`) : "-",
         },
-        row.original.role || "—",
+        row.original.role ? t(`users.roles.${roleKey(row.original.role)}`) : "-",
       );
     },
   },
   {
     accessorKey: "createdAt",
 
-    header: ({ column }) => getHeader(column, "Joined at"),
+    header: ({ column }) => getHeader(column, t("users.table.joinedAt")),
 
     cell: ({ row }) => formatDate(row.original.createdAt),
   },
@@ -133,7 +136,7 @@ const columns: TableColumn<UserModel>[] = [
 
     accessorFn: (row) => row.id,
 
-    header: ({ column }) => getHeader(column, "ID"),
+    header: ({ column }) => getHeader(column, t("users.table.id")),
 
     cell: ({ row }) =>
       h(
@@ -151,7 +154,7 @@ const columns: TableColumn<UserModel>[] = [
   },
   {
     id: "actions",
-    header: "Actions",
+    header: t("users.table.actions"),
     enableSorting: false,
 
     cell: ({ row }) => {
@@ -161,7 +164,7 @@ const columns: TableColumn<UserModel>[] = [
           color: "neutral",
           variant: "ghost",
           size: "sm",
-          "aria-label": "View user",
+          "aria-label": t("users.table.view"),
 
           onClick: () => {
             navigateTo(`/users/${row.original.id}`);
@@ -175,7 +178,7 @@ const columns: TableColumn<UserModel>[] = [
                 color: "error",
                 variant: "ghost",
                 size: "sm",
-                "aria-label": "Remove user",
+                "aria-label": t("users.table.remove"),
 
                 onClick: () => {
                   emit("remove", row.original.id);
@@ -194,7 +197,11 @@ const columns: TableColumn<UserModel>[] = [
       );
     },
   },
-];
+]);
+
+function roleKey(role: UserModel["role"]) {
+  return role === ROLES.SUPERADMIN ? "superadmin" : role;
+}
 
 function getHeader(column: Column<UserModel>, label: string) {
   const isSorted = column.getIsSorted();

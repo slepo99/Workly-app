@@ -37,6 +37,7 @@ export default defineNuxtConfig({
           "en/projects.json",
           "en/project.json",
           "en/tasks.json",
+          "en/users.json",
         ],
       },
       {
@@ -48,6 +49,7 @@ export default defineNuxtConfig({
           "uk/projects.json",
           "uk/project.json",
           "uk/tasks.json",
+          "uk/users.json",
         ],
       },
     ],

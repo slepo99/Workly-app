@@ -2,10 +2,10 @@
   <UPage>
     <div class="flex items-center justify-between gap-2">
       <div>
-        <h1 class="text-2xl font-semibold">Users</h1>
+        <h1 class="text-2xl font-semibold">{{ t("users.page.title") }}</h1>
 
         <p class="mt-1 text-sm text-muted">
-          Manage employees, roles and access
+          {{ t("users.page.subtitle") }}
         </p>
       </div>
       <UInput
@@ -13,7 +13,7 @@
         icon="i-lucide-search"
         size="lg"
         variant="soft"
-        placeholder="Search project..."
+        :placeholder="t('users.page.search')"
         class="w-full sm:w-72"
         :ui="{
           base: 'rounded-full',
@@ -26,7 +26,7 @@
             variant="link"
             size="sm"
             icon="i-lucide-circle-x"
-            aria-label="Clear input"
+            :aria-label="t('users.page.clearSearch')"
             @click="clearSearchInput"
           />
         </template>
@@ -53,7 +53,7 @@
       v-else-if="!isUsersLoading && !usersStore.users.length"
       class="mt-8 flex items-center justify-center"
     >
-      <span class="text-3xl">No users found</span>
+      <span class="text-3xl">{{ t("users.page.empty") }}</span>
     </div>
 
     <UsersTable
@@ -64,15 +64,15 @@
     />
     <UModal
       v-model:open="isUserRemoveModalOpen"
-      title="Remove task"
-      description="Are you sure you want to remove user ?"
+      :title="t('users.remove.title')"
+      :description="t('users.remove.description')"
       :close="false"
       :dismissible="!isUserRemoving"
     >
       <template #body="{ close }">
         <div class="flex items-center justify-between">
           <UButton
-            label="Cancel"
+            :label="t('users.remove.cancel')"
             color="neutral"
             variant="outline"
             :disabled="isUserRemoving"
@@ -80,7 +80,7 @@
           />
           <UButton
             :loading="isUserRemoving"
-            label="Remove"
+            :label="t('users.remove.confirm')"
             color="neutral"
             @click="onRemoveUser"
           />
@@ -105,6 +105,8 @@
 import { useUsers } from "~/composables/pages/useUsers";
 import { useUsersStore } from "~/stores/users";
 import { USERS_PAGINATION } from "~/constants/api";
+
+const { t } = useI18n();
 // definePageMeta({
 //   middleware: ["management"],
 // });

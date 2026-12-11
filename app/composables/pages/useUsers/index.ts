@@ -7,6 +7,7 @@ export function useUsers() {
   const route = useRoute();
   const router = useRouter();
   const toast = useToast();
+  const { t } = useI18n();
   const selectedUserId = ref("");
   const isUserRemoveModalOpen = ref(false);
   const isUserRemoving = ref(false);
@@ -63,8 +64,8 @@ export function useUsers() {
       await run(() => usersStore.loadAllUsers(page));
     } catch {
       toast.add({
-        title: "Error loading users",
-        description: "Failed to load users data",
+        title: t("users.toast.loadFailed"),
+        description: t("users.toast.loadFailedDescription"),
         color: "error",
       });
     }
@@ -85,8 +86,8 @@ export function useUsers() {
       );
     } catch {
       toast.add({
-        title: "Error loading users",
-        description: "Failed to load users data",
+        title: t("users.toast.loadFailed"),
+        description: t("users.toast.loadFailedDescription"),
         color: "error",
       });
     }
@@ -114,9 +115,9 @@ export function useUsers() {
         await deleteUser(selectedUserId.value);
       } catch (error) {
         toast.add({
-          title: "Failed to delete user",
+          title: t("users.toast.deleteFailed"),
           description:
-            error instanceof Error ? error.message : "Failed to delete user",
+            error instanceof Error ? error.message : t("users.toast.deleteFailed"),
           color: "error",
         });
 
@@ -129,8 +130,8 @@ export function useUsers() {
         await usersStore.loadUsersStats();
       } catch {
         toast.add({
-          title: "User deleted",
-          description: "Failed to refresh users statistics",
+          title: t("users.toast.userDeleted"),
+          description: t("users.toast.statsRefreshFailed"),
           color: "warning",
         });
       }
