@@ -1,6 +1,5 @@
 import { useProjectStore } from "~/stores/project";
 
-
 export function useProject(projectId: Ref<string>) {
   const projectStore = useProjectStore();
   const toast = useToast();
@@ -37,8 +36,6 @@ export function useProject(projectId: Ref<string>) {
       });
     }
   }
-
-
 
   return {
     onFirstLoadProject,

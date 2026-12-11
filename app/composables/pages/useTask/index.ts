@@ -26,7 +26,7 @@ export function useTask(taskId: Ref<string>) {
 
     try {
       await taskStore.loadTaskById(taskId.value);
-      await taskStore.loadTaskLogs(taskId.value)
+      await taskStore.loadTaskLogs(taskId.value);
     } catch {
       toast.add({
         title: "Task status updated",

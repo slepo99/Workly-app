@@ -30,7 +30,7 @@ export function useUser(userId: Ref<string>) {
 
   async function updateUserTasks(page: number, userId: string) {
     try {
-      await run(() => userStore.loadUserGroupedTasks(userId, page))
+      await run(() => userStore.loadUserGroupedTasks(userId, page));
     } catch {
       toast.add({
         title: "Error loading user tasks",
@@ -61,6 +61,6 @@ export function useUser(userId: Ref<string>) {
     updateUserTasks,
     updateUser,
     navigateToUsers,
-    isTasksLoading
+    isTasksLoading,
   };
 }

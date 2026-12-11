@@ -1,12 +1,10 @@
-
 import { useProjectStore } from "~/stores/project";
 
 export function useProjectMembers(projectId: Ref<string>) {
   const projectStore = useProjectStore();
   const toast = useToast();
 
-  const { updateMemberRole, deleteProjectMember } =
-    useProjectMembersApi();
+  const { updateMemberRole, deleteProjectMember } = useProjectMembersApi();
 
   const isMmeberUpdating = ref(false);
   const isMemberRemoving = ref(false);
@@ -55,11 +53,7 @@ export function useProjectMembers(projectId: Ref<string>) {
     isMmeberUpdating.value = true;
 
     try {
-      await updateMemberRole(
-        data.projectId,
-        data.userId,
-        data.role,
-      );
+      await updateMemberRole(data.projectId, data.userId, data.role);
     } catch (error) {
       console.error("Error updating member role:", error);
 

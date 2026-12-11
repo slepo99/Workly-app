@@ -39,6 +39,6 @@ export function useMeetings() {
   return {
     firstLoadMeetings,
     onLoadMeetings,
-    isMeetingsLoading
+    isMeetingsLoading,
   };
 }

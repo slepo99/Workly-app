@@ -29,7 +29,7 @@ import { useMeetingsEdit } from "~/composables/components/meetings/useMeetingsEd
 import { useStatuses } from "~/composables/useStatuses";
 import { useMeetingsStore } from "~/stores/meetings";
 
-const meetingsStore = useMeetingsStore()
+const meetingsStore = useMeetingsStore();
 const { getMeetingStatuses } = useStatuses();
 
 const props = defineProps<{

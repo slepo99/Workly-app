@@ -81,26 +81,25 @@ const emits = defineEmits<{
 
 const userRef = computed(() => props.user);
 
-const {
-  isUserRemoveModalOpen,
-  isUserRemoving,
-  onRemoveUser,
-} = useUserInfo(userRef, {
-  onUpdated: () => emits("deleted"),
-});
+const { isUserRemoveModalOpen, isUserRemoving, onRemoveUser } = useUserInfo(
+  userRef,
+  {
+    onUpdated: () => emits("deleted"),
+  },
+);
 
-  const dropDownMenuItems = computed<DropdownMenuItem[][]>(() => [
-    [
-      {
-        label: "Delete user",
-        icon: "i-lucide-trash-2",
-        color: "error" as const,
-        onSelect: () => {
-          isUserRemoveModalOpen.value = true;
-        },
+const dropDownMenuItems = computed<DropdownMenuItem[][]>(() => [
+  [
+    {
+      label: "Delete user",
+      icon: "i-lucide-trash-2",
+      color: "error" as const,
+      onSelect: () => {
+        isUserRemoveModalOpen.value = true;
       },
-    ],
-  ]);
+    },
+  ],
+]);
 </script>
 
 <style scoped></style>

@@ -9,7 +9,6 @@ export function useLatestLoading() {
     try {
       return await fn();
     } finally {
-  
       if (id === currentId) isLoading.value = false;
     }
   }

@@ -3,11 +3,7 @@
     v-if="src"
     :src="src"
     :alt="alt"
-    :class="[
-      imageSize,
-      shapeClasses[shape],
-      'shrink-0 object-cover',
-    ]"
+    :class="[imageSize, shapeClasses[shape], 'shrink-0 object-cover']"
   />
 
   <div
@@ -23,7 +19,6 @@
 </template>
 
 <script setup lang="ts">
-
 //todo: use this component
 withDefaults(
   defineProps<{

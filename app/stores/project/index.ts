@@ -33,8 +33,8 @@ export const useProjectStore = defineStore("project", {
       );
     },
     getMembersForSelect(state) {
-      return getFormattedMembersForSelect(state.projectMembers)
-    }
+      return getFormattedMembersForSelect(state.projectMembers);
+    },
   },
 
   actions: {

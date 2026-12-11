@@ -1,7 +1,6 @@
 import { useProjectsStore } from "~/stores/projects";
 import { useDebouncedFn } from "~/composables/useDebounce";
 
-
 export function useProjects() {
   const projectsStore = useProjectsStore();
   const toast = useToast();
@@ -18,7 +17,7 @@ export function useProjects() {
         description: "Error loading projects",
         color: "error",
       });
-    } 
+    }
   }
 
   const updateProjectsPage = (page: number) => load(page);

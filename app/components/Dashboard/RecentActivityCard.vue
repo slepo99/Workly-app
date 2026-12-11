@@ -22,7 +22,10 @@
       />
     </template>
     <template #default>
-      <div v-if="tasks.length" class="flex flex-row gap-4 max-sm:flex-col h-full">
+      <div
+        v-if="tasks.length"
+        class="flex flex-row gap-4 max-sm:flex-col h-full"
+      >
         <DashboardTaskCard
           v-for="task in tasks"
           :key="task.id"

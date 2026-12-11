@@ -60,7 +60,6 @@ export function useMeetingsCreate(
     form.projectId = "";
   }
 
-
   async function loadMeetingMembers(projectId: string) {
     form.assigneeIds = [];
     try {

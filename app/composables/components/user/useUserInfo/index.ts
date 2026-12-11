@@ -1,7 +1,6 @@
 import type { UserModel } from "~/composables/api/useUsersApi/types";
 import { useToast } from "#imports";
 
-
 interface UserInfoCallbacks {
   onUpdated?: () => void;
   onError?: (error: unknown) => void;
@@ -32,7 +31,6 @@ export function useUserInfo(
       isUserRemoveModalOpen.value = false;
     }
   }
-
 
   return {
     isUserRemoveModalOpen,

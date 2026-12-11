@@ -29,7 +29,7 @@ export const useMeetingsStore = defineStore("meetings", {
 
   getters: {
     getMembersForSelect(state) {
-      return getFormattedMembersForSelect(state.projectMembers)
+      return getFormattedMembersForSelect(state.projectMembers);
     },
   },
 

@@ -8,8 +8,10 @@
     }"
   >
     <template #header>
-      <div class="flex items-start justify-between w-full gap-2 ">
-        <span class="text-sm whitespace-nowrap truncate"> {{ task.title }} </span>
+      <div class="flex items-start justify-between w-full gap-2">
+        <span class="text-sm whitespace-nowrap truncate">
+          {{ task.title }}
+        </span>
         <UBadge
           :class="getTaskStatusColors(task.status)"
           class="whitespace-nowrap"
@@ -20,19 +22,19 @@
     <template #default>
       <div class="flex flex-col justify-between h-[stretch]">
         <div class="mt-2 text-sm text-neutral-500 line-clamp-6">
-        {{ task.description }}
-      </div>
-      <div class="flex items-center justify-between mt-4">
-        <div class="flex items-center gap-2">
-          <UIcon name="i-lucide-calendar-clock" class="mr-1" />
-          <span class="text-sm">{{ formatDate(String(task.endDate)) }}</span>
+          {{ task.description }}
         </div>
-        <UBadge
-          v-if="task.status !== TASK_STATUSES.COMPLETED"
-          :color="getTaskTermination(task.endDate).color"
-          >{{ getTaskTermination(task.endDate).label }}</UBadge
-        >
-      </div>
+        <div class="flex items-center justify-between mt-4">
+          <div class="flex items-center gap-2">
+            <UIcon name="i-lucide-calendar-clock" class="mr-1" />
+            <span class="text-sm">{{ formatDate(String(task.endDate)) }}</span>
+          </div>
+          <UBadge
+            v-if="task.status !== TASK_STATUSES.COMPLETED"
+            :color="getTaskTermination(task.endDate).color"
+            >{{ getTaskTermination(task.endDate).label }}</UBadge
+          >
+        </div>
       </div>
     </template>
     <template #footer>

@@ -1,5 +1,7 @@
 <template>
-  <div class="flex items-center gap-3 bg-elevated p-3 sm:gap-4 sm:p-4 rounded-lg">
+  <div
+    class="flex items-center gap-3 bg-elevated p-3 sm:gap-4 sm:p-4 rounded-lg"
+  >
     <USkeleton class="size-3 shrink-0 rounded-full bg-accented" />
 
     <div

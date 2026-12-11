@@ -64,7 +64,7 @@ export const useUserStore = defineStore("user", {
           userId,
           page,
           limit: USER_GROUPED_TASKS_PAGINATION.LIMIT,
-          signal: controller.signal
+          signal: controller.signal,
         });
         if (
           controller.signal.aborted ||

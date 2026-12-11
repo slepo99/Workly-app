@@ -63,8 +63,8 @@
 </template>
 
 <script setup lang="ts">
-import type { ZodType } from 'zod';
-import type { EditProjectFormModel } from '~/composables/components/project/useProjectEdit';
+import type { ZodType } from "zod";
+import type { EditProjectFormModel } from "~/composables/components/project/useProjectEdit";
 
 const props = defineProps<{
   form: EditProjectFormModel;

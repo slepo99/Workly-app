@@ -16,7 +16,7 @@ export function useMeetingsEdit(
   isOpen: Ref<boolean>,
   callbacks?: MeetingEditCallbacks,
 ) {
-  const meetingsStore = useMeetingsStore()
+  const meetingsStore = useMeetingsStore();
   const toast = useToast();
   const isSaving = ref(false);
 
@@ -161,7 +161,7 @@ export function useMeetingsEdit(
     form,
     meetingDates,
     isSaving,
-   // memberItems,
+    // memberItems,
     onEnterForm,
     editMeeting,
   };

@@ -104,6 +104,6 @@ export function useUsers() {
     triggerUserRemove,
     isUserRemoveModalOpen,
     isUserRemoving,
-    isUsersLoading
+    isUsersLoading,
   };
 }

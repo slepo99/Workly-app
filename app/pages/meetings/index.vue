@@ -39,7 +39,13 @@
     <div v-else class="mt-8 flex items-center justify-center">
       <span class="text-3xl">No upcoming meetings</span>
     </div>
-    <div v-if="meetingsStore.meetings.length && meetingsStore.total > MEETINGS_PAGINATION.LIMIT " class="w-full flex items-center justify-center mt-8">
+    <div
+      v-if="
+        meetingsStore.meetings.length &&
+        meetingsStore.total > MEETINGS_PAGINATION.LIMIT
+      "
+      class="w-full flex items-center justify-center mt-8"
+    >
       <UPagination
         v-model:page="meetingsStore.page"
         :items-per-page="MEETINGS_PAGINATION.LIMIT"

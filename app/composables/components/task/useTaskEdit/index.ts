@@ -101,7 +101,7 @@ export function useTaskEdit(
     fillForm(selectedTask);
   }
 
-   async function editTask() {
+  async function editTask() {
     const { updateTask } = useTasksApi();
     const selectedTask = task.value;
 

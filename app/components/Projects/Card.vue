@@ -24,34 +24,34 @@
         </div>
       </div>
     </template>
-    <template #default >
+    <template #default>
       <div class="flex flex-col justify-between h-[stretch]">
         <div class="flex items-center justify-between">
-        <span class="text-lg font-semibold truncate">{{ project.name }}</span>
-        <UBadge :color="getProjectStatusColor(project.status)">{{
-          getProjectStatusLabel(project.status)
-        }}</UBadge>
-      </div>
-      <div class="mt-2 text-sm text-neutral-500 line-clamp-2">
-        {{ project.description }}
-      </div>
-      <div class="mt-2 flex items-center justify-between">
-        <div class="flex items-center gap-2">
-          <UIcon name="i-lucide-clipboard-check" />
-          <span class="text-sm dark:text-gray-500 text-gray-400">
-            {{ project.tasksCount }}</span
+          <span class="text-lg font-semibold truncate">{{ project.name }}</span>
+          <UBadge :color="getProjectStatusColor(project.status)">{{
+            getProjectStatusLabel(project.status)
+          }}</UBadge>
+        </div>
+        <div class="mt-2 text-sm text-neutral-500 line-clamp-2">
+          {{ project.description }}
+        </div>
+        <div class="mt-2 flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <UIcon name="i-lucide-clipboard-check" />
+            <span class="text-sm dark:text-gray-500 text-gray-400">
+              {{ project.tasksCount }}</span
+            >
+          </div>
+          <span class="text-lg font-semibold truncate"
+            >{{ project.completionPercent }}%</span
           >
         </div>
-        <span class="text-lg font-semibold truncate"
-          >{{ project.completionPercent }}%</span
-        >
-      </div>
-      <UProgress
-        :model-value="project.completionPercent"
-        :max="100"
-        :color="getProgressColor(project.completionPercent)"
-        class="mt-4"
-      />
+        <UProgress
+          :model-value="project.completionPercent"
+          :max="100"
+          :color="getProgressColor(project.completionPercent)"
+          class="mt-4"
+        />
       </div>
     </template>
   </UCard>

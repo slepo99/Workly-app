@@ -49,7 +49,7 @@
           />
         </div>
       </div>
-      <div v-else class="flex justify-center" >
+      <div v-else class="flex justify-center">
         <span class="text-sm">No upcoming deadlines</span>
       </div>
     </template>
@@ -65,8 +65,8 @@ const props = defineProps<{
 }>();
 
 const emit = defineEmits<{
-  scrollToTasks: []
-}>()
+  scrollToTasks: [];
+}>();
 
 const { t } = useI18n();
 </script>

@@ -41,12 +41,9 @@
     <DashboardSkeletonsUpcomingMeetingsCardSkeleton/>
     <DashboardSkeletonsRecentActivityCardSkeleton/> -->
     </div>
-   <div ref="tasks" id="tasks" class="my-6">
-  <TasksTable
-    :tasks="dashboardStore.tasksList"
-    view-mode
-  />
-</div>
+    <div ref="tasks" id="tasks" class="my-6">
+      <TasksTable :tasks="dashboardStore.tasksList" view-mode />
+    </div>
   </UPage>
 </template>
 
@@ -63,7 +60,6 @@ const { loadDashboard } = useDashboard();
 const tasksRef = useTemplateRef<HTMLElement>("tasks");
 
 function scrollToTasks() {
-
   tasksRef.value?.scrollIntoView({
     behavior: "smooth",
     block: "start",

@@ -88,7 +88,7 @@ onMounted(() => {
 });
 
 onUpdated(() => {
-  scrollToBottom()
+  scrollToBottom();
 });
 </script>
 

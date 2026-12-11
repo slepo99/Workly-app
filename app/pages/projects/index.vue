@@ -93,9 +93,7 @@
       <span class="text-3xl">No projects found</span>
     </div>
 
-    <ProjectsCreateModal
-      v-model:open="isCreateProjectPopup"
-    />
+    <ProjectsCreateModal v-model:open="isCreateProjectPopup" />
 
     <div class="mt-8 flex w-full items-center justify-center">
       <UPagination
@@ -128,7 +126,6 @@ const {
   triggerCreateProject,
   isCreateProjectPopup,
   isProjectsLoading,
-  
 } = useProjects();
 
 const { getProjectStatuses } = useStatuses();

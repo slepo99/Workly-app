@@ -1,6 +1,6 @@
 <template>
   <UCard
-    class="card-shadow "
+    class="card-shadow"
     :ui="{
       header: 'p-0',
       body: 'lg:p-4',

@@ -64,7 +64,7 @@ export async function getProjects(
   search: string,
   statuses: ProjectStatus[],
 ) {
- // const offset = (page - 1) * limit;
+  // const offset = (page - 1) * limit;
 
   const accessCondition = getProjectAccessCondition(userId, role);
 

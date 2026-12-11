@@ -25,9 +25,8 @@ import type { ProjectMemberModel } from "~/composables/api/useProjectMembersApi/
 import type { TasksModel } from "~/composables/api/useTasksApi/types";
 import { useTaskStore } from "~/stores/task";
 
-const taskStore = useTaskStore()
+const taskStore = useTaskStore();
 const props = defineProps<{
-
   task: TasksModel | null;
 }>();
 const emits = defineEmits<{
@@ -37,9 +36,11 @@ const isOpen = defineModel<boolean>("open", { default: false });
 const { getTaskStatuses } = useStatuses();
 const refTask = toRef(props, "task");
 
-
-const { form, isSaving, resetForm, editTask, taskDates, schema } =
-  useTaskEdit( refTask, isOpen, {
+const { form, isSaving, resetForm, editTask, taskDates, schema } = useTaskEdit(
+  refTask,
+  isOpen,
+  {
     onUpdated: () => emits("updated"),
-  });
+  },
+);
 </script>

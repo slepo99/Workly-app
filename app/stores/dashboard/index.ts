@@ -7,7 +7,7 @@ interface DashboardStateModel {
   recentTasks: TasksModel[];
   upcomingDeadlines: TasksModel[];
   tasksList: TasksModel[];
-  upcomingMeeting: MeetingModel | null
+  upcomingMeeting: MeetingModel | null;
 }
 
 export const useDashboardStore = defineStore("dashboard", {
@@ -22,7 +22,7 @@ export const useDashboardStore = defineStore("dashboard", {
       recentTasks: [],
       upcomingDeadlines: [],
       tasksList: [],
-      upcomingMeeting: null
+      upcomingMeeting: null,
     };
   },
 
@@ -46,9 +46,9 @@ export const useDashboardStore = defineStore("dashboard", {
       this.tasksList = tasks.tasks;
     },
     async loadUpcomingMeeting() {
-      const { getMeetings } = useMeetingsApi()
-      const meeting = await getMeetings({page: 1, limit: 1})
-      this.upcomingMeeting = meeting.meetings[0] ? meeting.meetings[0] : null
-    }
+      const { getMeetings } = useMeetingsApi();
+      const meeting = await getMeetings({ page: 1, limit: 1 });
+      this.upcomingMeeting = meeting.meetings[0] ? meeting.meetings[0] : null;
+    },
   },
 });
