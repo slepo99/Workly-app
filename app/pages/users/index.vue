@@ -107,6 +107,12 @@ import { useUsersStore } from "~/stores/users";
 import { USERS_PAGINATION } from "~/constants/api";
 
 const { t } = useI18n();
+
+useAppSeo({
+  title: () => t("users.page.title"),
+
+  description: () => t("users.page.subtitle"),
+});
 // definePageMeta({
 //   middleware: ["management"],
 // });

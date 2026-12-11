@@ -14,7 +14,9 @@
       <UModal
         v-model:open="isProjectDeleteModalOpen"
         :title="t('project.delete.title')"
-        :description="t('project.delete.description', { name: projectStore.project.name })"
+        :description="
+          t('project.delete.description', { name: projectStore.project.name })
+        "
         :close="false"
         :dismissible="!isProjectRemoving"
       >
@@ -110,7 +112,7 @@
       </UModal>
     </div>
     <div v-else class="mt-8 flex items-center justify-center">
-      <span class="text-3xl">{{ t('project.empty') }}</span>
+      <span class="text-3xl">{{ t("project.empty") }}</span>
     </div>
   </UPage>
 </template>
@@ -123,6 +125,12 @@ import { useProjectTasks } from "~/composables/pages/useProject/useProjectTasks"
 import type { BreadcrumbItem } from "@nuxt/ui";
 
 const { t } = useI18n();
+
+useAppSeo({
+  title: () => t("projects.page.title"),
+
+  description: () => t("projects.page.subtitle"),
+});
 
 const route = useRoute();
 const projectStore = useProjectStore();

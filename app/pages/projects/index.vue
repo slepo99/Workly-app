@@ -12,7 +12,9 @@
           </p>
 
           <div class="mt-3 flex gap-4 text-sm text-muted">
-            <span>{{ t("projects.page.total", { count: projectsStore.total }) }}</span>
+            <span>{{
+              t("projects.page.total", { count: projectsStore.total })
+            }}</span>
           </div>
         </div>
 
@@ -118,6 +120,12 @@ import { useI18n } from "#imports";
 
 const projectsStore = useProjectsStore();
 const { t } = useI18n();
+
+useAppSeo({
+  title: () => t("projects.page.title"),
+
+  description: () => t("projects.page.subtitle"),
+});
 
 const {
   searchProjects,

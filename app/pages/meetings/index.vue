@@ -61,6 +61,12 @@ import { useMeetingsStore } from "~/stores/meetings";
 import { MEETINGS_PAGINATION } from "~/constants/api";
 
 const { t } = useI18n();
+
+useAppSeo({
+  title: () => t("meetings.page.title"),
+
+  description: () => t("meetings.page.subtitle"),
+});
 const meetingsStore = useMeetingsStore();
 const { firstLoadMeetings, onLoadMeetings, isMeetingsLoading } = useMeetings();
 

@@ -14,12 +14,21 @@
       </div>
 
       <div class="grid gap-4 sm:grid-cols-2">
-        <UCard v-for="section in sections" :key="section.title" class="card-shadow">
+        <UCard
+          v-for="section in sections"
+          :key="section.title"
+          class="card-shadow"
+        >
           <div class="flex items-start gap-3">
-            <UIcon :name="section.icon" class="mt-1 size-5 shrink-0 text-primary" />
+            <UIcon
+              :name="section.icon"
+              class="mt-1 size-5 shrink-0 text-primary"
+            />
             <div>
               <h2 class="font-semibold">{{ section.title }}</h2>
-              <p class="mt-2 text-sm leading-6 text-muted">{{ section.body }}</p>
+              <p class="mt-2 text-sm leading-6 text-muted">
+                {{ section.body }}
+              </p>
             </div>
           </div>
         </UCard>
@@ -28,7 +37,10 @@
       <UCard class="mt-4">
         <p class="text-sm text-muted">
           {{ t("privacy.questions") }}
-          <NuxtLink to="/contact" class="font-medium text-primary hover:underline">
+          <NuxtLink
+            to="/contact"
+            class="font-medium text-primary hover:underline"
+          >
             {{ t("privacy.contactLink") }}
           </NuxtLink>
         </p>
@@ -41,6 +53,14 @@
 definePageMeta({ layout: "public" });
 
 const { t } = useI18n();
+
+useAppSeo({
+  title: () => t("privacy.title"),
+
+  description: () => t("privacy.intro"),
+
+  indexable: true,
+});
 
 const sections = computed(() => [
   {

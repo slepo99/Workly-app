@@ -34,7 +34,9 @@
             />
           </div>
           <div v-else class="w-full flex justify-center">
-            <span class="text-xl font-semibold">{{ t("users.detail.noTasks") }}</span>
+            <span class="text-xl font-semibold">{{
+              t("users.detail.noTasks")
+            }}</span>
           </div>
         </div>
         <div class="flex items-center justify-center mt-4">
@@ -57,6 +59,12 @@ import { USER_GROUPED_TASKS_PAGINATION } from "~/constants/api";
 import type { BreadcrumbItem } from "@nuxt/ui";
 
 const { t } = useI18n();
+
+useAppSeo({
+  title: () => t("users.detail.title"),
+
+  description: () => t("users.page.subtitle"),
+});
 const route = useRoute();
 const userStore = useUserStore();
 const userId = computed(() => route.params.id as string);

@@ -76,5 +76,11 @@ definePageMeta({
 });
 
 const { t } = useI18n();
+
+useAppSeo({
+  title: () => t("register.form.title"),
+
+  description: () => t("register.form.subTitle"),
+});
 const { state, schema, onRegister } = useRegister();
 </script>

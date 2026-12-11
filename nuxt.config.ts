@@ -12,6 +12,22 @@ export default defineNuxtConfig({
       apiBaseUrl: "/api",
     },
   },
+  app: {
+    head: {
+      title: "Project management for teams",
+      titleTemplate: "%s | Workly",
+      link: [{ rel: "icon", type: "image/png", href: "/favicon.png" }],
+      meta: [
+        {
+          name: "description",
+          content: "Workly helps teams manage projects, tasks, and meetings.",
+        },
+        { name: "robots", content: "noindex, nofollow" },
+        { name: "googlebot", content: "noindex, nofollow" },
+        { name: "theme-color", content: "#ffffff" },
+      ],
+    },
+  },
   imports: {
     dirs: [
       "~/composables",

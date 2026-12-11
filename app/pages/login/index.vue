@@ -69,5 +69,11 @@ definePageMeta({
   layout: "auth",
 });
 const { t } = useI18n();
+
+useAppSeo({
+  title: () => t("login.form.title"),
+
+  description: () => t("login.form.subTitle"),
+});
 const { state, schema, onLogin } = useLogin();
 </script>

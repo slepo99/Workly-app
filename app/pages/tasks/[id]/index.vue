@@ -92,6 +92,12 @@ import { usePermissions } from "~/composables/usePermissions";
 import type { BreadcrumbItem } from "@nuxt/ui";
 
 const { t } = useI18n();
+
+useAppSeo({
+  title: () => t("tasks.detail.breadcrumb"),
+
+  description: () => t("tasks.page.subtitle"),
+});
 const route = useRoute();
 const taskStore = useTaskStore();
 

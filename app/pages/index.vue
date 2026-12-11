@@ -53,6 +53,12 @@ import { useDashboardStore } from "~/stores/dashboard";
 import { useDashboard } from "~/composables/pages/useDashboard";
 
 const { t } = useI18n();
+
+useAppSeo({
+  title: () => t("navigation.dashboard"),
+
+  description: () => t("header.subtitle"),
+});
 const dashboardStore = useDashboardStore();
 
 const { loadDashboard } = useDashboard();

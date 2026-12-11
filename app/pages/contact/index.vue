@@ -14,14 +14,20 @@
       </div>
 
       <div class="grid gap-3 sm:grid-cols-2">
-        <UCard v-for="method in methods" :key="method.label" class="card-shadow">
+        <UCard
+          v-for="method in methods"
+          :key="method.label"
+          class="card-shadow"
+        >
           <a
             :href="method.href"
             :target="method.external ? '_blank' : undefined"
             :rel="method.external ? 'noopener noreferrer' : undefined"
             class="group flex min-w-0 items-center gap-3"
           >
-            <span class="flex size-11 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
+            <span
+              class="flex size-11 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary"
+            >
               <UIcon :name="method.icon" class="size-5" />
             </span>
             <span class="min-w-0">
@@ -46,6 +52,14 @@
 definePageMeta({ layout: "public" });
 
 const { t } = useI18n();
+
+useAppSeo({
+  title: () => t("contact.title"),
+
+  description: () => t("contact.intro"),
+
+  indexable: true,
+});
 
 const methods = computed(() => [
   {

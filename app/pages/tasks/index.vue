@@ -71,7 +71,9 @@
               <div class="flex items-center gap-1">
                 <UIcon name="i-lucide-arrow-down-up" />
 
-                <span class="whitespace-nowrap text-muted">{{ t("tasks.page.sortBy") }}</span>
+                <span class="whitespace-nowrap text-muted">{{
+                  t("tasks.page.sortBy")
+                }}</span>
               </div>
             </template>
           </USelect>
@@ -115,13 +117,18 @@
 </template>
 
 <script setup lang="ts">
-
 import { useTasks } from "~/composables/pages/useTasks";
 import { useTasksStore } from "~/stores/tasks";
 import { useStatuses } from "~/composables/useStatuses";
 import { GROUPED_TASKS_PAGINATION } from "~/constants/api";
 
 const { t } = useI18n();
+
+useAppSeo({
+  title: () => t("tasks.page.title"),
+
+  description: () => t("tasks.page.subtitle"),
+});
 const tasksStore = useTasksStore();
 
 const {

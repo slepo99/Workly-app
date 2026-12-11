@@ -14,14 +14,22 @@
       </div>
 
       <div class="space-y-4">
-        <UCard v-for="(section, index) in sections" :key="section.title" class="card-shadow">
+        <UCard
+          v-for="(section, index) in sections"
+          :key="section.title"
+          class="card-shadow"
+        >
           <div class="flex items-start gap-4">
-            <span class="flex size-8 shrink-0 items-center justify-center rounded-full bg-primary/10 text-sm font-semibold text-primary">
+            <span
+              class="flex size-8 shrink-0 items-center justify-center rounded-full bg-primary/10 text-sm font-semibold text-primary"
+            >
               {{ index + 1 }}
             </span>
             <div>
               <h2 class="font-semibold">{{ section.title }}</h2>
-              <p class="mt-2 text-sm leading-6 text-muted">{{ section.body }}</p>
+              <p class="mt-2 text-sm leading-6 text-muted">
+                {{ section.body }}
+              </p>
             </div>
           </div>
         </UCard>
@@ -30,7 +38,10 @@
       <UCard class="mt-4">
         <p class="text-sm text-muted">
           {{ t("terms.questions") }}
-          <NuxtLink to="/contact" class="font-medium text-primary hover:underline">
+          <NuxtLink
+            to="/contact"
+            class="font-medium text-primary hover:underline"
+          >
             {{ t("terms.contactLink") }}
           </NuxtLink>
         </p>
@@ -43,6 +54,14 @@
 definePageMeta({ layout: "public" });
 
 const { t } = useI18n();
+
+useAppSeo({
+  title: () => t("terms.title"),
+
+  description: () => t("terms.intro"),
+
+  indexable: true,
+});
 
 const sections = computed(() =>
   ["service", "account", "content", "conduct", "availability"].map((key) => ({
