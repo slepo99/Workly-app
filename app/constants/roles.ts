@@ -3,4 +3,5 @@ export const ROLES = {
   ADMIN: "admin",
   MANAGER: "manager",
   WORKER: "worker",
-} as const
+} as const;
+export type ROLE = (typeof ROLES)[keyof typeof ROLES];

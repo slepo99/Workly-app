@@ -11,7 +11,7 @@
           :src="project.image"
           :alt="project.name"
           class="h-full w-full object-cover"
-        />
+        >
 
         <div
           v-else
@@ -49,13 +49,46 @@
         </div>
 
         <div
+          v-if="isManagement"
           class="grid w-full grid-cols-2 gap-2 sm:flex sm:w-auto sm:flex-wrap xl:shrink-0"
         >
-          <ProjectEdit :project="props.project" />
+          <ProjectEditModal
+            :project="props.project"
+            @updated="emits('projectUpdated')"
+          >
+            <template #trigger>
+              <UButton
+                class="min-w-0 justify-center !bg-transparent !text-primary hover:!bg-primary/10"
+                variant="outline"
+                icon="i-lucide-edit-2"
+              >
+                {{ t("project.actions.edit") }}
+              </UButton>
+            </template>
+          </ProjectEditModal>
 
-          <ProjectCreateTask
+          <TaskCreateModal
             :project-members="props.members"
             :project="props.project"
+            @updated="emits('tasksUpdated')"
+          >
+            <template #trigger>
+              <UButton
+                :label="t('project.actions.createTask')"
+                icon="i-lucide-plus"
+                color="secondary"
+                class="min-w-0 cursor-pointer justify-center"
+              />
+            </template>
+          </TaskCreateModal>
+
+          <UButton
+            :label="t('project.actions.delete')"
+            icon="i-lucide-trash-2"
+            color="error"
+            variant="outline"
+            class="col-span-2 min-w-0 justify-center sm:col-span-1"
+            @click="emits('deleteProject')"
           />
         </div>
       </div>
@@ -64,59 +97,59 @@
     <USeparator />
 
     <div class="grid grid-cols-2 gap-2 sm:grid-cols-3 xl:grid-cols-6">
-      <ProjectSmallStat class="min-w-0 w-full">
+      <UISmallStat class="min-w-0 w-full">
         <template #icon>
           <UIcon name="i-lucide-calendar" class="text-xl" />
         </template>
-        <template #title>Created at</template>
+        <template #title>{{ t("project.details.createdAt") }}</template>
         <template #value>
           {{ formatDateShort(project.createdAt) }}
         </template>
-      </ProjectSmallStat>
+      </UISmallStat>
 
-      <ProjectSmallStat class="min-w-0 w-full">
+      <UISmallStat class="min-w-0 w-full">
         <template #icon>
           <UIcon name="i-lucide-clock" class="text-xl" />
         </template>
-        <template #title>Updated at</template>
+        <template #title>{{ t("project.details.updatedAt") }}</template>
         <template #value>
           {{ formatDateShort(project.updatedAt) }}
         </template>
-      </ProjectSmallStat>
+      </UISmallStat>
 
-      <ProjectSmallStat class="min-w-0 w-full">
+      <UISmallStat class="min-w-0 w-full">
         <template #icon>
           <UIcon name="i-lucide-clipboard-check" class="text-2xl" />
         </template>
-        <template #title>Total tasks</template>
+        <template #title>{{ t("project.details.totalTasks") }}</template>
         <template #value>{{ props.tasks.length }}</template>
-      </ProjectSmallStat>
+      </UISmallStat>
 
-      <ProjectSmallStat class="min-w-0 w-full">
+      <UISmallStat class="min-w-0 w-full">
         <template #icon>
           <UIcon name="i-lucide-circle-check" class="text-2xl" />
         </template>
-        <template #title>Completed tasks</template>
+        <template #title>{{ t("project.details.completedTasks") }}</template>
         <template #value>
           {{ getComplitedTasks }}
         </template>
-      </ProjectSmallStat>
+      </UISmallStat>
 
-      <ProjectSmallStat class="min-w-0 w-full">
+      <UISmallStat class="min-w-0 w-full">
         <template #icon>
           <UIRoundedProgress :percent="getTaskCompletionRate" size="24" />
         </template>
-        <template #title>Completion rate</template>
-        <template #value>{{ getTaskCompletionRate}}%</template>
-      </ProjectSmallStat>
+        <template #title>{{ t("project.details.completionRate") }}</template>
+        <template #value>{{ getTaskCompletionRate }}%</template>
+      </UISmallStat>
 
-      <ProjectSmallStat class="min-w-0 w-full">
+      <UISmallStat class="min-w-0 w-full">
         <template #icon>
           <UIcon name="i-lucide-users" class="text-2xl" />
         </template>
-        <template #title>Project members</template>
+        <template #title>{{ t("project.details.members") }}</template>
         <template #value>{{ props.members.length }}</template>
-      </ProjectSmallStat>
+      </UISmallStat>
     </div>
   </div>
 </template>
@@ -127,12 +160,22 @@ import type { ProjectMemberModel } from "~/composables/api/useProjectMembersApi/
 import { useStatuses } from "~/composables/useStatuses";
 import type { TasksModel } from "~/composables/api/useTasksApi/types";
 import { useDetails } from "~/composables/components/project/useDetails";
+
 const props = defineProps<{
   project: ProjectModel;
   members: ProjectMemberModel[];
   tasks: TasksModel[];
 }>();
+
+const { t } = useI18n();
+
+const emits = defineEmits<{
+  (e: "projectUpdated" | "tasksUpdated" | "deleteProject"): void;
+}>();
+
 const refTasks = toRef(props, "tasks");
+
+const { isManagement } = usePermissions();
 const { getProjectStatusLabel, getProjectStatusColor } = useStatuses();
 const { getComplitedTasks, getTaskCompletionRate } = useDetails(refTasks);
 </script>

@@ -3,8 +3,8 @@
     <div
       class="border-b border-default px-4 py-3 flex items-center justify-between"
     >
-      <span class="text-lg font-semibold">Project members</span>
-      <ProjectAddMembers :project-id="projectId" />
+      <span class="text-lg font-semibold">{{ t("project.members.title") }}</span>
+      <ProjectAddMembersModal v-if="isManagement" :project-id="projectId" />
     </div>
 
     <UTable
@@ -17,7 +17,7 @@
       }"
     >
       <template #empty>
-        <div class="py-6 text-center text-muted">No project members</div>
+        <div class="py-6 text-center text-muted">{{ t("project.members.empty") }}</div>
       </template>
     </UTable>
   </div>
@@ -30,10 +30,14 @@ import type { Column, SortingState } from "@tanstack/vue-table";
 import { formatDate } from "~/utils/date";
 import type { ProjectMemberModel } from "~/composables/api/useProjectMembersApi/types";
 import { PROJECT_ROLES } from "~/constants/projectRoles";
+
 defineProps<{
   members: ProjectMemberModel[];
   projectId: string;
 }>();
+
+const { isManagement } = usePermissions();
+const { t } = useI18n();
 
 const UAvatar = resolveComponent("UAvatar");
 const UButton = resolveComponent("UButton");
@@ -53,34 +57,36 @@ const emit = defineEmits<{
 }>();
 
 const sorting = ref<SortingState>([]);
-const roleItems = [
+
+const roleItems = computed(() => [
   {
-    label: "Analyst",
+    label: t("project.members.roles.analyst"),
     value: PROJECT_ROLES.ANALYST,
   },
   {
-    label: "Designer",
+    label: t("project.members.roles.designer"),
     value: PROJECT_ROLES.DESIGNER,
   },
   {
-    label: "Developer",
+    label: t("project.members.roles.developer"),
     value: PROJECT_ROLES.DEVELOPER,
   },
   {
-    label: "Manager",
+    label: t("project.members.roles.manager"),
     value: PROJECT_ROLES.MANAGER,
   },
   {
-    label: "Tester",
+    label: t("project.members.roles.tester"),
     value: PROJECT_ROLES.TESTER,
   },
-];
+]);
 
-const columns: TableColumn<ProjectMemberModel>[] = [
+const columns = computed<TableColumn<ProjectMemberModel>[]>(() => [
   {
     accessorKey: "avatar",
-    header: "Avatar",
+    header: t("project.members.table.avatar"),
     enableSorting: false,
+
     cell: ({ row }) => {
       const member = row.original;
 
@@ -89,7 +95,7 @@ const columns: TableColumn<ProjectMemberModel>[] = [
           class:
             "size-10 shrink-0 rounded-full bg-neutral-200 dark:bg-neutral-700",
           role: "img",
-          "aria-label": `No avatar for ${member.user.name}`,
+          "aria-label": t("project.members.table.noAvatar", { name: member.user.name }),
         });
       }
 
@@ -102,7 +108,11 @@ const columns: TableColumn<ProjectMemberModel>[] = [
   },
   {
     accessorKey: "name",
-    header: ({ column }) => getHeader(column, "Name"),
+
+    accessorFn: (row) => row.user.name,
+
+    header: ({ column }) => getHeader(column, t("project.members.table.name")),
+
     cell: ({ row }) =>
       h(
         "div",
@@ -115,7 +125,11 @@ const columns: TableColumn<ProjectMemberModel>[] = [
   },
   {
     accessorKey: "email",
-    header: ({ column }) => getHeader(column, "Email"),
+
+    accessorFn: (row) => row.user.email,
+
+    header: ({ column }) => getHeader(column, t("project.members.table.email")),
+
     cell: ({ row }) =>
       h(
         "a",
@@ -129,7 +143,11 @@ const columns: TableColumn<ProjectMemberModel>[] = [
   },
   {
     accessorKey: "position",
-    header: ({ column }) => getHeader(column, "Position"),
+
+    accessorFn: (row) => row.user.position,
+
+    header: ({ column }) => getHeader(column, t("project.members.table.position")),
+
     cell: ({ row }) =>
       h(
         "div",
@@ -143,14 +161,26 @@ const columns: TableColumn<ProjectMemberModel>[] = [
   {
     accessorKey: "role",
 
-    header: ({ column }) => getHeader(column, "Role"),
+    header: ({ column }) => getHeader(column, t("project.members.table.role")),
 
     cell: ({ row }) => {
       const status = row.original.role;
 
+      if (!isManagement.value) {
+        return h(
+          "span",
+          {
+            class: [
+              "inline-flex rounded-full px-3 py-1 text-xs font-medium whitespace-nowrap",
+            ],
+          },
+          status,
+        );
+      }
+
       return h(USelect, {
         modelValue: status,
-        items: roleItems,
+        items: roleItems.value,
         valueKey: "value",
         labelKey: "label",
         size: "sm",
@@ -172,13 +202,18 @@ const columns: TableColumn<ProjectMemberModel>[] = [
   },
   {
     accessorKey: "createdAt",
-    header: ({ column }) => getHeader(column, "Joined at"),
+
+    header: ({ column }) => getHeader(column, t("project.members.table.joinedAt")),
+
     cell: ({ row }) => formatDate(row.original.createdAt),
   },
   {
     id: "id",
+
     accessorFn: (row) => row.user.id,
-    header: ({ column }) => getHeader(column, "ID"),
+
+    header: ({ column }) => getHeader(column, t("project.members.table.id")),
+
     cell: ({ row }) =>
       h(
         UTooltip,
@@ -195,8 +230,9 @@ const columns: TableColumn<ProjectMemberModel>[] = [
   },
   {
     id: "actions",
-    header: "Actions",
+    header: t("project.members.table.actions"),
     enableSorting: false,
+
     cell: ({ row }) =>
       h("div", { class: "flex items-center gap-1" }, [
         h(UButton, {
@@ -204,25 +240,31 @@ const columns: TableColumn<ProjectMemberModel>[] = [
           color: "neutral",
           variant: "ghost",
           size: "sm",
-          "aria-label": "View member",
+          "aria-label": t("project.members.table.view"),
+
           onClick: () => {
             window.open(`/users/${row.original.user.id}`, "_blank");
           },
         }),
 
-        h(UButton, {
-          icon: "i-lucide-trash-2",
-          color: "error",
-          variant: "ghost",
-          size: "sm",
-          "aria-label": "Remove member",
-          onClick: () => {
-            emit("remove", row.original.id);
-          },
-        }),
+        ...(isManagement.value
+          ? [
+              h(UButton, {
+                icon: "i-lucide-trash-2",
+                color: "error",
+                variant: "ghost",
+                size: "sm",
+                "aria-label": t("project.members.table.remove"),
+
+                onClick: () => {
+                  emit("remove", row.original.id);
+                },
+              }),
+            ]
+          : []),
       ]),
   },
-];
+]);
 
 function getHeader(column: Column<ProjectMemberModel>, label: string) {
   const isSorted = column.getIsSorted();
@@ -237,6 +279,7 @@ function getHeader(column: Column<ProjectMemberModel>, label: string) {
         : "i-lucide-arrow-down"
       : "i-lucide-arrow-up-down",
     class: "-mx-2.5",
+
     onClick: () => column.toggleSorting(isSorted === "asc"),
   });
 }

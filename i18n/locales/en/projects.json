@@ -1,0 +1,51 @@
+{
+  "projects": {
+    "statuses": {
+      "active": "Active",
+      "completed": "Completed",
+      "onHold": "On hold",
+      "cancelled": "Cancelled"
+    },
+    "page": {
+      "title": "Projects",
+      "subtitle": "Manage and track your projects",
+      "total": "Total: {count}",
+      "search": "Search projects",
+      "clearSearch": "Clear search",
+      "newProject": "New project",
+      "empty": "No projects found"
+    },
+    "filters": {
+      "all": "All"
+    },
+    "card": {
+      "addTitle": "Add new project",
+      "addDescription": "Start a new project and invite your team to collaborate",
+      "taskCount": "{count} tasks"
+    },
+    "create": {
+      "title": "Create project",
+      "projectName": "Project name",
+      "description": "Description",
+      "status": "Status",
+      "image": "Project image",
+      "imageUploadLabel": "Drop project image here",
+      "imageUploadDescription": "or click to select",
+      "cancel": "Cancel",
+      "submit": "Create project"
+    },
+    "validation": {
+      "nameRequired": "Project name is required",
+      "nameTooLong": "Project name must be 150 characters or fewer",
+      "descriptionTooLong": "Description must be 1,000 characters or fewer",
+      "invalidImage": "Invalid image file"
+    },
+    "toast": {
+      "createFailed": "Failed to create project",
+      "tryAgain": "Please try again.",
+      "created": "Project created",
+      "createSuccess": "Project has been successfully created.",
+      "refreshFailed": "Failed to refresh projects"
+    }
+  }
+}

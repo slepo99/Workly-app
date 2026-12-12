@@ -1,0 +1,27 @@
+{
+  "privacy": {
+    "eyebrow": "Your information",
+    "title": "Privacy",
+    "intro": "Workly helps teams coordinate projects, tasks, and meetings. This page explains what information is used to provide those features and how it appears in your workspace.",
+    "sections": {
+      "account": {
+        "title": "Account information",
+        "body": "Your profile may include your name, email address, avatar, position, and workspace role. Workly uses these details to identify you and display your profile to people who can access the workspace."
+      },
+      "workspace": {
+        "title": "Workspace content",
+        "body": "Workly contains the information you and your team add, such as project and task details, meeting information, assignees, comments, and activity history."
+      },
+      "use": {
+        "title": "How information is used",
+        "body": "The information in your account and workspace is used to provide Workly features, connect people with their projects and tasks, and show relevant activity in the app."
+      },
+      "access": {
+        "title": "Workspace access",
+        "body": "What other members can see depends on their role and access to a project. Only share information in a workspace with people who are meant to have access to it."
+      }
+    },
+    "questions": "If you have a question about privacy or your information, contact us.",
+    "contactLink": "Get in touch"
+  }
+}

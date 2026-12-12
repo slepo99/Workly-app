@@ -5,10 +5,12 @@ import {
   timestamp,
   unique,
   pgEnum,
+  text,
 } from "drizzle-orm/pg-core";
 import { ROLES } from "../constants/roles";
 import { TASK_STATUSES } from "../constants/taskStatuses";
 import { PROJECT_STATUSES } from "../constants/projectStatuses";
+import { MEETING_STATUSES } from "../constants/meetingStatuses";
 
 export const userRoleEnum = pgEnum(
   "user_role",
@@ -24,6 +26,11 @@ export const projectStatusEnum = pgEnum(
   Object.values(PROJECT_STATUSES) as [string, ...string[]],
 );
 
+export const meetingStatusEnum = pgEnum(
+  "meeting_status",
+  Object.values(MEETING_STATUSES) as [string, ...string[]],
+);
+
 export const users = pgTable("users", {
   id: uuid("id").defaultRandom().primaryKey(),
   name: varchar("name", { length: 100 }).notNull(),
@@ -34,6 +41,7 @@ export const users = pgTable("users", {
   avatar: varchar("avatar", { length: 500 }),
   createdAt: timestamp("created_at").defaultNow().notNull(),
 });
+
 export const projects = pgTable("projects", {
   id: uuid("id").defaultRandom().primaryKey(),
   name: varchar("name", { length: 150 }).notNull(),
@@ -45,6 +53,7 @@ export const projects = pgTable("projects", {
   updatedAt: timestamp("updated_at").defaultNow().notNull(),
   image: varchar("image", { length: 500 }),
 });
+
 export const projectMembers = pgTable(
   "project_members",
   {
@@ -52,7 +61,9 @@ export const projectMembers = pgTable(
 
     userId: uuid("user_id")
       .notNull()
-      .references(() => users.id),
+      .references(() => users.id, {
+        onDelete: "cascade",
+      }),
 
     projectId: uuid("project_id")
       .notNull()
@@ -66,6 +77,7 @@ export const projectMembers = pgTable(
   },
   (table) => [unique().on(table.userId, table.projectId)],
 );
+
 export const tasks = pgTable("tasks", {
   id: uuid("id").defaultRandom().primaryKey(),
   projectId: uuid("project_id")
@@ -84,6 +96,7 @@ export const tasks = pgTable("tasks", {
   endDate: timestamp("end_date"),
   updatedAt: timestamp("updated_at").defaultNow().notNull(),
 });
+
 export const taskAssignees = pgTable(
   "task_assignees",
   {
@@ -97,9 +110,98 @@ export const taskAssignees = pgTable(
 
     userId: uuid("user_id")
       .notNull()
-      .references(() => users.id),
+      .references(() => users.id, {
+        onDelete: "cascade",
+      }),
 
     createdAt: timestamp("created_at").defaultNow().notNull(),
   },
   (table) => [unique().on(table.taskId, table.userId)],
+);
+
+export const taskComments = pgTable("task_comments", {
+  id: uuid("id").defaultRandom().primaryKey(),
+
+  taskId: uuid("task_id")
+    .notNull()
+    .references(() => tasks.id, { onDelete: "cascade" }),
+
+  userId: uuid("user_id")
+    .notNull()
+    .references(() => users.id, { onDelete: "cascade" }),
+
+  content: text("content").notNull(),
+
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+});
+
+export const taskLogs = pgTable("task_logs", {
+  id: uuid("id").defaultRandom().primaryKey(),
+
+  taskId: uuid("task_id")
+    .notNull()
+    .references(() => tasks.id, { onDelete: "cascade" }),
+
+  userId: uuid("user_id")
+    .notNull()
+    .references(() => users.id, { onDelete: "cascade" }),
+
+  action: varchar("action", { length: 100 }).notNull(),
+
+  oldValue: text("old_value"),
+  newValue: text("new_value"),
+
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+});
+
+export const meetings = pgTable("meetings", {
+  id: uuid("id").defaultRandom().primaryKey(),
+
+  projectId: uuid("project_id")
+    .notNull()
+    .references(() => projects.id, {
+      onDelete: "cascade",
+    }),
+
+  createdBy: uuid("created_by")
+    .notNull()
+    .references(() => users.id, {
+      onDelete: "cascade",
+    }),
+
+  title: varchar("title", { length: 150 }).notNull(),
+  description: text("description"),
+  meetingUrl: varchar("meeting_url", { length: 1000 }),
+
+  startAt: timestamp("start_at").notNull(),
+  endAt: timestamp("end_at").notNull(),
+
+  status: meetingStatusEnum("status")
+    .notNull()
+    .default(MEETING_STATUSES.SCHEDULED),
+
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+  updatedAt: timestamp("updated_at").defaultNow().notNull(),
+});
+
+export const meetingAssignees = pgTable(
+  "meeting_assignees",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+
+    meetingId: uuid("meeting_id")
+      .notNull()
+      .references(() => meetings.id, {
+        onDelete: "cascade",
+      }),
+
+    userId: uuid("user_id")
+      .notNull()
+      .references(() => users.id, {
+        onDelete: "cascade",
+      }),
+
+    createdAt: timestamp("created_at").defaultNow().notNull(),
+  },
+  (table) => [unique().on(table.meetingId, table.userId)],
 );

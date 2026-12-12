@@ -8,12 +8,12 @@ export function useDashboard() {
       await callOnce(
         "dashboard",
         async () => {
-          await dashboardStore.loadStats();
-          //           await Promise.all([
-          //   dashboardStore.loadStats(),
-          //   dashboardStore.loadTasks(),
-          //   dashboardStore.loadProjects(),
-          // ])
+          await Promise.all([
+            dashboardStore.loadStats(),
+            dashboardStore.loadDashboardTasks(),
+            dashboardStore.loadTasks(),
+            dashboardStore.loadUpcomingMeeting(),
+          ]);
         },
         { mode: "navigation" },
       );

@@ -4,6 +4,8 @@
     "subtitle": "A simple project management tool",
     "settings": {
       "language": "Language",
+      "profile": "Profile",
+      "logout": "Log out",
       "theme": {
         "theme": "Theme",
         "light": "Light",
@@ -19,43 +21,15 @@
     "settings": "Settings",
     "tasks": "Tasks",
     "calendar": "Calendar",
-    "teams": "Teams"
+    "meetings": "Meetings"
   },
-  "dashboard": {
-    "statCard": {
-      "totalTasks": "Total task",
-      "totalProjects": "Total project",
-      "totalEmployee": "Total employee",
-      "tasksComplited": "Tasks completed"
-    },
-    "taskActivity": {
-      "title": "Task activity",
-      "status": {
-        "complited": "Complited",
-        "underReview": "Under review",
-        "active": "Active"
-      },
-      "priority": {
-        "high": "High",
-        "medium": "Medium",
-        "low": "Low"
-      },
-      "actions": {
-        "viewDetails": "View details",
-        "editTsk": "Edit task",
-        "deleteTask": "Delete task"
-      }
-    },
-    "upcomingDeadlines": {
-      "title": "Upcoming deadlines"
-    },
-    "upcomingMeeting": {
-      "title": "Upcoming meetings",
-      "joinCall": "Join call",
-      "reschedule": "Reschedule"
-    }
+  "footer": {
+    "copyright": "© {year} Workly",
+    "tagline": "Smart project management for modern teams",
+    "privacy": "Privacy",
+    "terms": "Terms",
+    "contact": "Contact"
   },
-
   "login": {
     "form": {
       "title": "Sign in to Workly",
@@ -107,12 +81,56 @@
       }
     }
   },
-  "projects" : {
+  "tasks": {
     "statuses": {
-      "active": "Active",
+      "cancelled": "Cancelled",
       "completed": "Completed",
-      "onHold": "On hold",
-      "cancelled": "Cancelled"
+      "inProgress": "In progress",
+      "pending": "Pending"
+    },
+    "table": {
+      "title": "Tasks list",
+      "id": "ID",
+      "taskName": "Task name",
+      "status": "Status",
+      "startDate": "Start date",
+      "endDate": "End date",
+      "assignedTo": "Assigned to",
+      "createdAt": "Created at",
+      "actions": "Actions",
+      "empty": "No tasks found",
+      "viewTask": "View task",
+      "editTask": "Edit task",
+      "deleteTask": "Delete task"
+    },
+    "form": {
+      "create": "Create task",
+      "edit": "Edit task",
+      "title": "Task title",
+      "titlePlaceholder": "Task name",
+      "description": "Description",
+      "descriptionPlaceholder": "Task description",
+      "status": "Status",
+      "assignees": "Task assignees",
+      "selectAssignees": "Select assignees",
+      "dateRange": "Date range",
+      "cancel": "Cancel",
+      "save": "Save changes"
+    },
+    "validation": {
+      "titleRequired": "Task title is required",
+      "statusRequired": "Status is required"
+    },
+    "toast": {
+      "created": "Task created",
+      "createSuccess": "Task has been created successfully.",
+      "createFailed": "Error creating task",
+      "createFailedDescription": "Failed to create task",
+      "updated": "Task updated",
+      "updateSuccess": "Task has been updated successfully.",
+      "updateFailed": "Error updating task",
+      "updateFailedDescription": "Failed to update task",
+      "loadMembersFailed": "Failed to load project members"
     }
   },
   "UI": {

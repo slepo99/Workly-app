@@ -1,22 +1,35 @@
-import { SignJWT, jwtVerify } from "jose"
+import { SignJWT, jwtVerify } from "jose";
+import { createError } from "h3";
 
-const secret = new TextEncoder().encode(
-  process.env.JWT_SECRET || "dev-secret",
-)
+function getSecret() {
+  const value = process.env.JWT_SECRET;
 
-export async function createJwt(payload: {
-  userId: string
-  role: string
-}) {
+  if (!value) {
+    throw new Error("JWT_SECRET is not configured");
+  }
+
+  return new TextEncoder().encode(value);
+}
+
+export async function createJwt(payload: { userId: string; role: string }) {
   return new SignJWT(payload)
     .setProtectedHeader({ alg: "HS256" })
     .setIssuedAt()
     .setExpirationTime("7d")
-    .sign(secret)
+    .sign(getSecret());
 }
 
 export async function verifyJwt(token: string) {
-  const { payload } = await jwtVerify(token, secret)
+  const secret = getSecret();
 
-  return payload
+  try {
+    const { payload } = await jwtVerify(token, secret);
+
+    return payload;
+  } catch {
+    throw createError({
+      statusCode: 401,
+      statusMessage: "Invalid or expired token",
+    });
+  }
 }

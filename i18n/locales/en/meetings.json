@@ -1,0 +1,74 @@
+{
+  "meetings": {
+    "page": {
+      "title": "Meetings",
+      "subtitle": "Manage project meetings",
+      "create": "Create meeting",
+      "empty": "No upcoming meetings"
+    },
+    "statuses": { "scheduled": "Scheduled", "cancelled": "Canceled" },
+    "form": {
+      "createTitle": "Create meeting",
+      "editTitle": "Edit meeting",
+      "title": "Meeting title",
+      "titlePlaceholder": "Meeting title",
+      "description": "Description",
+      "descriptionPlaceholder": "Meeting description",
+      "url": "Meeting URL",
+      "dateRange": "Date range",
+      "status": "Status",
+      "project": "Project",
+      "selectProject": "Select project",
+      "assignees": "Meeting attendees",
+      "selectAssignees": "Select attendees",
+      "cancel": "Cancel",
+      "create": "Create meeting",
+      "save": "Save changes"
+    },
+    "validation": {
+      "projectRequired": "Please select a project",
+      "titleRequired": "Meeting title is required",
+      "titleTooLong": "Meeting title is too long",
+      "descriptionTooLong": "Description is too long",
+      "urlRequired": "Meeting URL is required",
+      "invalidUrl": "Enter a valid meeting URL",
+      "invalidDate": "Enter a valid date",
+      "endBeforeStart": "End date must be later than start date"
+    },
+    "card": {
+      "upcoming": "Upcoming",
+      "overdue": "Overdue",
+      "edit": "Edit meeting",
+      "delete": "Delete meeting",
+      "deleteTitle": "Delete meeting?",
+      "deleteDescription": "This action cannot be undone.",
+      "cancel": "Cancel",
+      "confirmDelete": "Delete",
+      "copied": "Copied!",
+      "copyLink": "Copy link",
+      "toggle": "Collapse meeting",
+      "description": "Description",
+      "link": "Link",
+      "creator": "Creator",
+      "project": "Project",
+      "projectImageAlt": "Project image",
+      "members": "Members"
+    },
+    "toast": {
+      "error": "Error",
+      "loadFailedTitle": "Unable to load meetings",
+      "loadFailed": "Error loading meetings",
+      "loadMembersFailed": "Error loading meeting members",
+      "loadProjectsFailed": "Error loading available projects",
+      "created": "Meeting created",
+      "createSuccess": "Meeting has been created successfully.",
+      "createFailed": "Error creating meeting",
+      "updated": "Meeting updated",
+      "updateSuccess": "Meeting has been updated successfully.",
+      "updateFailed": "Error updating meeting",
+      "deleteFailed": "Error deleting meeting",
+      "noChanges": "No changes",
+      "noChangesDescription": "No changes were made to the meeting"
+    }
+  }
+}

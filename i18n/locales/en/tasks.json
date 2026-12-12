@@ -1,0 +1,75 @@
+{
+  "tasks": {
+    "page": {
+      "title": "Tasks",
+      "subtitle": "Manage tasks across all projects",
+      "search": "Search tasks...",
+      "clearSearch": "Clear search",
+      "allStatuses": "All statuses",
+      "sortBy": "Sort:",
+      "sort": {
+        "endDate": "End date",
+        "status": "Status",
+        "title": "Title"
+      },
+      "empty": "No tasks found",
+      "toast": {
+        "error": "Error",
+        "loadFailed": "Error loading tasks"
+      }
+    },
+    "group": {
+      "projectImageAlt": "{name} project image",
+      "progressCount": "{completed} of {total}",
+      "completedPercent": "{percent}% completed",
+      "toggleProjectTasks": "Toggle project tasks",
+      "deadline": {
+        "low": "Low",
+        "medium": "Medium",
+        "high": "High"
+      }
+    },
+    "detail": {
+      "breadcrumb": "Tasks",
+      "actions": { "edit": "Edit task", "delete": "Delete task" },
+      "delete": {
+        "title": "Remove task",
+        "description": "Are you sure you want to remove this task?",
+        "cancel": "Cancel",
+        "confirm": "Remove"
+      },
+      "description": "Description",
+      "assignees": "Assignees",
+      "project": "Project",
+      "projectImageAlt": "Project image",
+      "createdAt": "Created at",
+      "startDate": "Start date",
+      "endDate": "End date",
+      "priority": { "title": "Priority", "low": "Low", "medium": "Medium", "high": "High" },
+      "activity": {
+        "heading": "Task activity",
+        "assigneeAdded": "Added assignee {assignee}",
+        "assigneeRemoved": "Removed assignee {assignee}",
+        "status": "Changed status from {oldValue} to {newValue}",
+        "titleChanged": "Changed title from \"{oldValue}\" to \"{newValue}\"",
+        "startDate": "Changed start date from {oldValue} to {newValue}",
+        "endDate": "Changed end date from {oldValue} to {newValue}",
+        "changed": "Changed {field} from {oldValue} to {newValue}",
+        "comment": "Added a comment: {content}"
+      },
+      "commentPlaceholder": "Write a comment...",
+      "toast": {
+        "updateStatusFailed": "Error updating task status",
+        "statusUpdated": "Task status updated",
+        "removeFailed": "Error removing task",
+        "loadFailed": "Error loading task",
+        "loadFailedDescription": "Failed to load task data",
+        "refreshFailed": "Failed to refresh task data",
+        "refreshFailedTitle": "Error refreshing task",
+        "refreshFailedDescription": "Failed to reload task data",
+        "refreshActivityFailed": "Error refreshing activity",
+        "postCommentFailed": "Error posting comment"
+      }
+    }
+  }
+}

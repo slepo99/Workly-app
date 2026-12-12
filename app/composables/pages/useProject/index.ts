@@ -1,99 +1,77 @@
 import { useProjectStore } from "~/stores/project";
-import type { BreadcrumbItem } from "@nuxt/ui";
+
 export function useProject(projectId: Ref<string>) {
   const projectStore = useProjectStore();
+  const router = useRouter();
   const toast = useToast();
-  const isMmeberUpdating = ref(false);
-  const isMemberRemoving = ref(false);
+  const { t } = useI18n();
+  const isProjectDeleteModalOpen = ref(false);
+  const isProjectRemoving = ref(false);
+
   async function onFirstLoadProject() {
-    await callOnce(
-      `project-${projectId.value}`,
-      async () => {
-        await projectStore.loadProjectById(projectId.value);
-      },
-      { mode: "navigation" },
-    );
-  }
-  async function onLoadProjectMembers() {
-    await callOnce(
-      `project-members-${projectId.value}`,
-      async () => {
-        await projectStore.loadProjectMembers(projectId.value);
-      },
-      { mode: "navigation" },
-    );
-  }
-  async function onLoadProjectTasks() {
-    await callOnce(
-      `project-tasks-${projectId.value}`,
-      async () => {
-        await projectStore.loadProjectTasks(projectId.value);
-      },
-      { mode: "navigation" },
-    );
-  }
-  async function onUpdateMemberRole(data: {
-    projectId: string;
-    userId: string;
-    role: string;
-  }) {
-    isMmeberUpdating.value = true;
     try {
-      await projectStore.updateProjectMemberRole(
-        data.projectId,
-        data.userId,
-        data.role,
+      await callOnce(
+        `project-${projectId.value}`,
+        async () => {
+          await projectStore.loadProjectById(projectId.value);
+        },
+        { mode: "navigation" },
       );
-      await projectStore.loadProjectMembers(projectId.value);
     } catch (error) {
-      console.error("Error updating member role:", error);
+      console.error("Failed to load project:", error);
+
       toast.add({
-        title: "Error updating member role",
-        color: "warning",
+        title: t("project.toast.error"),
+        description: t("project.toast.loadFailed"),
+        color: "error",
       });
-    } finally {
-      isMmeberUpdating.value = false;
     }
   }
 
-  async function onRemoveProjectMember(id: string) {
-    const { deleteProjectMember } = useProjectMembersApi();
-    isMemberRemoving.value = true;
+  async function reloadProject() {
     try {
-      await deleteProjectMember(id);
-      await projectStore.loadProjectMembers(projectId.value);
-    } catch (e: any) {
-      console.error("Error romoving member", e);
+      await projectStore.loadProjectById(projectId.value);
+    } catch {
       toast.add({
-        title: "Error romoving member",
-        description: e.statusMessage,
+        title: t("project.toast.refreshFailed"),
+        description: t("project.toast.refreshFailedDescription"),
         color: "warning",
       });
-    } finally {
-      isMemberRemoving.value = false;
     }
   }
 
-  function getBreadcumbs(projectId: string): BreadcrumbItem[] {
-    return [
-      {
-        label: "Projects",
-        icon: "i-lucide-folder",
-        to: "/projects",
-      },
-      {
-        label: projectStore.project?.name,
-        icon: "i-lucide-file-text",
-        to: `/projects/${projectId}`,
-      },
-    ];
+  async function onDeleteProject() {
+    isProjectRemoving.value = true;
+
+    try {
+      const { deleteProject } = useProjectsApi();
+
+      await deleteProject(projectId.value);
+    } catch (error) {
+      toast.add({
+        title: t("project.delete.failed"),
+        description: error instanceof Error ? error.message : t("project.delete.failedDescription"),
+        color: "error",
+      });
+      isProjectRemoving.value = false;
+
+      return;
+    }
+
+    isProjectRemoving.value = false;
+    isProjectDeleteModalOpen.value = false;
+    toast.add({
+      title: t("project.delete.success"),
+      color: "success",
+    });
+    await router.push("/projects");
   }
+
   return {
     onFirstLoadProject,
-    getBreadcumbs,
-    onLoadProjectMembers,
-    onLoadProjectTasks,
-    onUpdateMemberRole,
-    onRemoveProjectMember,
+    reloadProject,
+    onDeleteProject,
+    isProjectDeleteModalOpen,
+    isProjectRemoving,
   };
 }

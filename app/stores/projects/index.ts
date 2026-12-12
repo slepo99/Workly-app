@@ -1,12 +1,12 @@
 import { defineStore } from "pinia";
 import type { ProjectModel } from "~/composables/api/useProjectsApi/types";
 import { PROJECTS_PAGINATION } from "~/constants/api";
-import {
-  type ProjectStatus,
-} from "~/constants/projectStatuses";
+import type { ProjectStatus } from "~/constants/projectStatuses";
+
+const projectsControllers = new WeakMap<object, AbortController>();
+
 interface ProjectsStateModel {
   projects: ProjectModel[];
-  isLoading: boolean;
   page: number;
   total: number;
   totalPages: number;
@@ -18,7 +18,6 @@ export const useProjectsStore = defineStore("projects", {
   state: (): ProjectsStateModel => {
     return {
       projects: [],
-      isLoading: false,
       page: PROJECTS_PAGINATION.PAGE,
       total: 0,
       totalPages: 0,
@@ -30,46 +29,64 @@ export const useProjectsStore = defineStore("projects", {
   getters: {},
 
   actions: {
-    async loadAllProjects(page = PROJECTS_PAGINATION.PAGE) {
-      const { getProjects } = useProjectsApi();
-
-      this.isLoading = true;
-      try {
-        const projects = await getProjects({
-          page: page,
-          limit: PROJECTS_PAGINATION.LIMIT,
-          statuses: this.selectedStatus,
-        });
-
-        this.projects = projects.projects;
-        this.page = projects.page;
-        this.total = projects.total;
-        this.totalPages = projects.totalPages;
-      } finally {
-        this.isLoading = false;
-      }
+    resetSearch() {
+      this.search = "";
     },
-    async searchProjects(page = PROJECTS_PAGINATION.PAGE) {
-      const { getProjects } = useProjectsApi();
 
-      this.isLoading = true;
+    cancelProjectsLoad() {
+      const controller = projectsControllers.get(this.$state);
+
+      if (!controller) {
+        return;
+      }
+
+      controller.abort();
+      projectsControllers.delete(this.$state);
+    },
+
+    async loadProjects(page = PROJECTS_PAGINATION.PAGE) {
+      const { getProjects } = useProjectsApi();
+      const { isManagement } = usePermissions();
+      const { offset, limit } = getProjectsRange(page, isManagement.value);
+
+      this.cancelProjectsLoad();
+
+      const controller = new AbortController();
+
+      projectsControllers.set(this.$state, controller);
 
       try {
         const projects = await getProjects({
-          page: page,
-          limit: PROJECTS_PAGINATION.LIMIT,
+          page,
+          limit,
+          offset,
           search: this.search,
           statuses: this.selectedStatus,
+          signal: controller.signal,
         });
+
+        if (
+          controller.signal.aborted ||
+          projectsControllers.get(this.$state) !== controller
+        ) {
+          return;
+        }
 
         this.projects = projects.projects;
         this.page = projects.page;
         this.total = projects.total;
         this.totalPages = projects.totalPages;
+      } catch (error) {
+        if (controller.signal.aborted) {
+          return;
+        }
+
+        throw error;
       } finally {
-        this.isLoading = false;
+        if (projectsControllers.get(this.$state) === controller) {
+          projectsControllers.delete(this.$state);
+        }
       }
     },
-
   },
 });

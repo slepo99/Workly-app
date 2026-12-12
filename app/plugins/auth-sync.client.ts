@@ -1,17 +1,21 @@
-import { useAuthStore } from "~/stores/auth"
+import { useResetStores } from "~/composables/useResetStores";
+import { useAuthStore } from "~/stores/auth";
 
 export default defineNuxtPlugin(() => {
-  const authStore = useAuthStore()
-
-  const channel = new BroadcastChannel("auth")
+  const authStore = useAuthStore();
+  const { resetAllStores } = useResetStores();
+  const channel = new BroadcastChannel("auth");
 
   channel.addEventListener("message", async (event) => {
     if (event.data?.type !== "logout") {
-      return
+      return;
     }
 
-    authStore.clearAuth()
+    if (!authStore.isAuthenticated) {
+      return;
+    }
 
-    await navigateTo("/login")
-  })
-})
+    resetAllStores();
+    await navigateTo("/login");
+  });
+});

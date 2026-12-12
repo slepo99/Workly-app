@@ -56,6 +56,7 @@ export const openapi = {
     },
     { name: "Project members", description: "Project membership records" },
     { name: "Tasks", description: "Tasks and task assignees" },
+    { name: "Meetings", description: "Meetings and meeting participants" },
     { name: "Uploads", description: "Image upload and deletion" },
   ],
 
@@ -126,6 +127,24 @@ export const openapi = {
         security: cookieSecurity,
         responses: {
           200: jsonResponse("Dashboard statistics", ref("DashboardStats")),
+          401: responseRef("Unauthorized"),
+          403: responseRef("Forbidden"),
+        },
+      },
+    },
+    "/dashboard/tasks": {
+      get: {
+        tags: ["Dashboard", "Tasks"],
+        operationId: "getDashboardTasks",
+        summary: "Get dashboard task lists",
+        description:
+          "Returns 2 recently updated tasks and 3 tasks with deadlines within the next 7 days. Completed and cancelled tasks are excluded from upcoming deadlines. Admin/superadmin see all tasks, manager sees tasks from their projects, and worker sees assigned tasks only.",
+        security: cookieSecurity,
+        responses: {
+          200: jsonResponse(
+            "Recently updated tasks and upcoming deadlines",
+            ref("DashboardTasks"),
+          ),
           401: responseRef("Unauthorized"),
           403: responseRef("Forbidden"),
         },
@@ -259,6 +278,159 @@ export const openapi = {
           401: responseRef("Unauthorized"),
           403: responseRef("Forbidden"),
           404: responseRef("NotFound"),
+        },
+      },
+    },
+    "/users/{id}/grouped-tasks": {
+      get: {
+        tags: ["Users"],
+        summary: "Get user tasks grouped by projects",
+        description:
+          "Returns tasks assigned to the specified user, grouped by projects. Results are filtered according to the authenticated user's access permissions and support pagination.",
+        parameters: [
+          {
+            name: "id",
+            in: "path",
+            required: true,
+            schema: {
+              type: "string",
+              format: "uuid",
+            },
+            description: "ID of the target user",
+          },
+          {
+            name: "page",
+            in: "query",
+            required: false,
+            schema: {
+              type: "integer",
+              minimum: 1,
+              default: 1,
+            },
+          },
+          {
+            name: "limit",
+            in: "query",
+            required: false,
+            schema: {
+              type: "integer",
+              minimum: 1,
+              default: 10,
+            },
+          },
+        ],
+        responses: {
+          200: {
+            description: "User tasks grouped by projects",
+          },
+          401: {
+            description: "Unauthorized",
+          },
+          403: {
+            description: "Forbidden",
+          },
+          404: {
+            description: "User not found",
+          },
+        },
+      },
+    },
+
+    "/users/stats": {
+      get: {
+        tags: ["Users"],
+        summary: "Get users statistics",
+        description:
+          "Returns the total number of users grouped by administrative, manager and worker roles.",
+        security: [
+          {
+            cookieAuth: [],
+          },
+        ],
+        responses: {
+          200: {
+            description: "Users statistics retrieved successfully",
+            content: {
+              "application/json": {
+                schema: {
+                  $ref: "#/components/schemas/UsersStats",
+                },
+              },
+            },
+          },
+          401: {
+            description: "Unauthorized",
+          },
+          403: {
+            description: "Forbidden",
+          },
+        },
+      },
+    },
+
+    "/users/{id}/personal-stats": {
+      get: {
+        tags: ["Users"],
+        summary: "Get user personal statistics",
+        description: "Returns personal statistics for the specified user.",
+        parameters: [
+          {
+            name: "id",
+            in: "path",
+            required: true,
+            schema: {
+              type: "string",
+              format: "uuid",
+            },
+            description: "ID of the user",
+          },
+        ],
+        responses: {
+          200: {
+            description: "User personal statistics",
+            content: {
+              "application/json": {
+                schema: {
+                  type: "object",
+                  properties: {
+                    projectsCount: {
+                      type: "integer",
+                      example: 5,
+                    },
+                    activeTasksCount: {
+                      type: "integer",
+                      example: 3,
+                    },
+                    completedTasksCount: {
+                      type: "integer",
+                      example: 12,
+                    },
+                    pendingTasksCount: {
+                      type: "integer",
+                      example: 4,
+                    },
+                    totalTasksCount: {
+                      type: "integer",
+                      example: 19,
+                    },
+                    tasksCompletitionRate: {
+                      type: "integer",
+                      example: 63,
+                    },
+                  },
+                },
+              },
+            },
+          },
+          400: {
+            description: "User ID is required",
+          },
+          401: {
+            description: "Unauthorized",
+          },
+          403: {
+            description: "Forbidden",
+          },
         },
       },
     },
@@ -580,25 +752,70 @@ export const openapi = {
         },
       },
     },
-
+    "/projects/available": {
+      get: {
+        tags: ["Projects"],
+        operationId: "getAvailableProjects",
+        summary: "Get available projects",
+        description:
+          "Returns all projects accessible to the authenticated user. Admin/superadmin see all projects. Manager/worker see projects where they are members.",
+        security: cookieSecurity,
+        responses: {
+          200: jsonResponse("Available projects", {
+            type: "array",
+            items: ref("AvailableProject"),
+          }),
+          401: responseRef("Unauthorized"),
+          403: responseRef("Forbidden"),
+        },
+      },
+    },
     "/tasks": {
       get: {
         tags: ["Tasks"],
         operationId: "getTasks",
         summary: "Get tasks",
         description:
-          "Admin/superadmin see all tasks. Manager sees tasks from their projects. Worker sees tasks assigned to them.",
+          "Admin/superadmin see all tasks. Manager sees tasks from their projects. Worker sees tasks assigned to them. Tasks are sorted in descending order by the selected field.",
         security: cookieSecurity,
         parameters: [
           {
             name: "page",
             in: "query",
-            schema: { type: "integer", minimum: 1, default: 1 },
+            description: "Page number",
+            schema: {
+              type: "integer",
+              minimum: 1,
+              default: 1,
+            },
           },
           {
             name: "limit",
             in: "query",
-            schema: { type: "integer", minimum: 1, default: 20 },
+            description: "Number of tasks per page",
+            schema: {
+              type: "integer",
+              minimum: 1,
+              default: 20,
+            },
+          },
+          {
+            name: "sort",
+            in: "query",
+            description:
+              "Task field used for descending sorting. Invalid values fall back to updatedAt.",
+            schema: {
+              type: "string",
+              enum: [
+                "updatedAt",
+                "createdAt",
+                "startDate",
+                "endDate",
+                "title",
+                "status",
+              ],
+              default: "updatedAt",
+            },
           },
         ],
         responses: {
@@ -622,6 +839,96 @@ export const openapi = {
           401: responseRef("Unauthorized"),
           403: responseRef("Forbidden"),
           404: responseRef("NotFound"),
+          500: responseRef("ServerError"),
+        },
+      },
+    },
+
+    "/tasks/grouped": {
+      get: {
+        tags: ["Tasks"],
+        operationId: "getGroupedTasks",
+        summary: "Get tasks grouped by project",
+        description:
+          "Returns accessible tasks grouped by projects. Pagination is applied to project groups, not individual tasks.",
+        security: cookieSecurity,
+
+        parameters: [
+          {
+            name: "page",
+            in: "query",
+            schema: {
+              type: "integer",
+              minimum: 1,
+              default: 1,
+            },
+          },
+          {
+            name: "limit",
+            in: "query",
+            description: "Number of project groups per page",
+            schema: {
+              type: "integer",
+              minimum: 1,
+              default: 5,
+            },
+          },
+          {
+            name: "search",
+            in: "query",
+            description: "Case-insensitive search by task title or description",
+            schema: {
+              type: "string",
+            },
+          },
+          {
+            name: "status",
+            in: "query",
+            description:
+              "Task status filter. Can contain one or multiple status parameters.",
+            style: "form",
+            explode: true,
+            schema: {
+              type: "array",
+              items: ref("TaskStatus"),
+            },
+          },
+          {
+            name: "sort",
+            in: "query",
+            description: "Field used to sort tasks",
+            schema: {
+              type: "string",
+              enum: [
+                "updatedAt",
+                "createdAt",
+                "startDate",
+                "endDate",
+                "title",
+                "status",
+              ],
+              default: "updatedAt",
+            },
+          },
+          {
+            name: "order",
+            in: "query",
+            description: "Task sorting direction",
+            schema: {
+              type: "string",
+              enum: ["asc", "desc"],
+              default: "desc",
+            },
+          },
+        ],
+
+        responses: {
+          200: jsonResponse(
+            "Tasks grouped by projects",
+            ref("GroupedTasksPage"),
+          ),
+          401: responseRef("Unauthorized"),
+          403: responseRef("Forbidden"),
           500: responseRef("ServerError"),
         },
       },
@@ -772,6 +1079,321 @@ export const openapi = {
           },
           401: responseRef("Unauthorized"),
           403: responseRef("Forbidden"),
+        },
+      },
+    },
+    "/tasks/{taskId}/comments": {
+      get: {
+        tags: ["Tasks"],
+        summary: "Get task comments",
+        security: [{ cookieAuth: [] }],
+        parameters: [
+          {
+            name: "taskId",
+            in: "path",
+            required: true,
+            schema: {
+              type: "string",
+              format: "uuid",
+            },
+          },
+        ],
+        responses: {
+          200: {
+            description: "Comments retrieved successfully",
+            content: {
+              "application/json": {
+                schema: {
+                  type: "array",
+                  items: {
+                    $ref: "#/components/schemas/TaskComment",
+                  },
+                },
+              },
+            },
+          },
+          401: {
+            description: "Unauthorized",
+          },
+          404: {
+            description: "Task not found",
+          },
+        },
+      },
+
+      post: {
+        tags: ["Tasks"],
+        summary: "Create task comment",
+        security: [{ cookieAuth: [] }],
+        parameters: [
+          {
+            name: "taskId",
+            in: "path",
+            required: true,
+            schema: {
+              type: "string",
+              format: "uuid",
+            },
+          },
+        ],
+        requestBody: {
+          required: true,
+          content: {
+            "application/json": {
+              schema: {
+                $ref: "#/components/schemas/CreateTaskComment",
+              },
+            },
+          },
+        },
+        responses: {
+          200: {
+            description: "Comment created successfully",
+            content: {
+              "application/json": {
+                schema: {
+                  $ref: "#/components/schemas/TaskComment",
+                },
+              },
+            },
+          },
+          400: {
+            description: "Validation error",
+          },
+          401: {
+            description: "Unauthorized",
+          },
+          404: {
+            description: "Task not found",
+          },
+        },
+      },
+    },
+
+    "/tasks/{taskId}/comments/{commentId}": {
+      patch: {
+        tags: ["Tasks"],
+        summary: "Update task comment",
+        description: "Only the comment author can update their comment.",
+        security: [{ cookieAuth: [] }],
+        parameters: [
+          {
+            name: "taskId",
+            in: "path",
+            required: true,
+            schema: {
+              type: "string",
+              format: "uuid",
+            },
+          },
+          {
+            name: "commentId",
+            in: "path",
+            required: true,
+            schema: {
+              type: "string",
+              format: "uuid",
+            },
+          },
+        ],
+        requestBody: {
+          required: true,
+          content: {
+            "application/json": {
+              schema: {
+                $ref: "#/components/schemas/CreateTaskComment",
+              },
+            },
+          },
+        },
+        responses: {
+          200: {
+            description: "Comment updated successfully",
+            content: {
+              "application/json": {
+                schema: {
+                  $ref: "#/components/schemas/TaskComment",
+                },
+              },
+            },
+          },
+          400: {
+            description: "Validation error",
+          },
+          401: {
+            description: "Unauthorized",
+          },
+          404: {
+            description: "Task or comment not found",
+          },
+        },
+      },
+
+      delete: {
+        tags: ["Tasks"],
+        summary: "Delete task comment",
+        description: "Only the comment author can delete their comment.",
+        security: [{ cookieAuth: [] }],
+        parameters: [
+          {
+            name: "taskId",
+            in: "path",
+            required: true,
+            schema: {
+              type: "string",
+              format: "uuid",
+            },
+          },
+          {
+            name: "commentId",
+            in: "path",
+            required: true,
+            schema: {
+              type: "string",
+              format: "uuid",
+            },
+          },
+        ],
+        responses: {
+          200: {
+            description: "Comment deleted successfully",
+            content: {
+              "application/json": {
+                schema: {
+                  type: "object",
+                  properties: {
+                    success: {
+                      type: "boolean",
+                      example: true,
+                    },
+                  },
+                  required: ["success"],
+                },
+              },
+            },
+          },
+          401: {
+            description: "Unauthorized",
+          },
+          404: {
+            description: "Task or comment not found",
+          },
+        },
+      },
+    },
+    "/tasks/{id}/logs": {
+      get: {
+        tags: ["Tasks"],
+        operationId: "getTaskLogs",
+        summary: "Get task activity logs",
+        description:
+          "Returns the activity history of a task, ordered by creation date in ascending order. All authenticated roles can access logs if they have permission to view the task.",
+        security: cookieSecurity,
+        parameters: [
+          {
+            name: "id",
+            in: "path",
+            required: true,
+            description: "Task ID",
+            schema: {
+              type: "string",
+              format: "uuid",
+            },
+          },
+        ],
+        responses: {
+          200: jsonResponse("Task activity logs", {
+            type: "array",
+            items: ref("TaskLog"),
+          }),
+          400: responseRef("ValidationError"),
+          401: responseRef("Unauthorized"),
+          403: responseRef("Forbidden"),
+          404: responseRef("NotFound"),
+          500: responseRef("ServerError"),
+        },
+      },
+    },
+
+    "/meetings": {
+      post: {
+        tags: ["Meetings"],
+        operationId: "createMeeting",
+        summary: "Create meeting",
+        description:
+          "Any authenticated user can create meetings. Manager/worker must belong to the project. Admin/superadmin can create meetings in any project. assigneeIds must contain project members. The creator is automatically added as a participant.",
+        security: cookieSecurity,
+        requestBody: jsonRequest(ref("CreateMeetingRequest")),
+        responses: {
+          200: jsonResponse("Created meeting", ref("Meeting")),
+          400: responseRef("ValidationError"),
+          401: responseRef("Unauthorized"),
+          403: responseRef("Forbidden"),
+          404: responseRef("NotFound"),
+          500: responseRef("ServerError"),
+        },
+      },
+
+      get: {
+        tags: ["Meetings"],
+        operationId: "getMeetings",
+        summary: "Get meetings",
+        description:
+          "Returns meetings where the current user is the creator or a participant.",
+        security: cookieSecurity,
+        parameters: [
+          {
+            name: "page",
+            in: "query",
+            description: "Page number",
+            schema: {
+              type: "integer",
+              minimum: 1,
+              default: 1,
+            },
+          },
+          {
+            name: "limit",
+            in: "query",
+            description: "Number of meetings per page",
+            schema: {
+              type: "integer",
+              minimum: 1,
+              maximum: 100,
+              default: 12,
+            },
+          },
+        ],
+        responses: {
+          200: jsonResponse("Paginated meetings", ref("MeetingsPage")),
+          401: responseRef("Unauthorized"),
+        },
+      },
+    },
+    "/meetings/{id}": {
+      patch: {
+        tags: ["Meetings"],
+        operationId: "updateMeeting",
+        summary: "Update meeting",
+        description: "Only the meeting creator can update the meeting.",
+        security: cookieSecurity,
+        parameters: [
+          {
+            name: "id",
+            in: "path",
+            required: true,
+            schema: {
+              type: "string",
+              format: "uuid",
+            },
+          },
+        ],
+        requestBody: jsonRequest(ref("UpdateMeetingRequest")),
+        responses: {
+          200: jsonResponse("Updated meeting", ref("Meeting")),
+          400: responseRef("ValidationError"),
+          401: responseRef("Unauthorized"),
+          404: responseRef("NotFound"),
         },
       },
     },
@@ -1180,12 +1802,10 @@ export const openapi = {
             type: "string",
             format: "uuid",
           },
-
           userId: {
             type: "string",
             format: "uuid",
           },
-
           role: {
             type: "string",
             minLength: 1,
@@ -1198,7 +1818,6 @@ export const openapi = {
           role: "worker",
         },
       },
-
       TaskAssignee: {
         type: "object",
         required: ["id", "name"],
@@ -1270,6 +1889,147 @@ export const openapi = {
           tasks: {
             type: "array",
             items: ref("Task"),
+          },
+        },
+      },
+      TaskComment: {
+        type: "object",
+        properties: {
+          id: {
+            type: "string",
+            format: "uuid",
+          },
+          content: {
+            type: "string",
+            example: "We need to update this task.",
+          },
+          createdAt: {
+            type: "string",
+            format: "date-time",
+          },
+          user: {
+            type: "object",
+            properties: {
+              id: {
+                type: "string",
+                format: "uuid",
+              },
+              name: {
+                type: "string",
+              },
+              avatar: {
+                type: ["string", "null"],
+              },
+            },
+            required: ["id", "name", "avatar"],
+          },
+        },
+        required: ["id", "content", "createdAt", "user"],
+      },
+      TaskLog: {
+        type: "object",
+        required: ["id", "action", "oldValue", "newValue", "createdAt", "user"],
+        properties: {
+          id: {
+            type: "string",
+            format: "uuid",
+          },
+          action: {
+            type: "string",
+            example: "status",
+          },
+          oldValue: {
+            type: "string",
+            nullable: true,
+            example: "pending",
+          },
+          newValue: {
+            type: "string",
+            nullable: true,
+            example: "in_progress",
+          },
+          createdAt: {
+            type: "string",
+            format: "date-time",
+          },
+          user: {
+            type: "object",
+            required: ["id", "name", "avatar"],
+            properties: {
+              id: {
+                type: "string",
+                format: "uuid",
+              },
+              name: {
+                type: "string",
+              },
+              avatar: {
+                type: "string",
+                format: "uri",
+                nullable: true,
+              },
+            },
+          },
+        },
+      },
+
+      CreateTaskComment: {
+        type: "object",
+        properties: {
+          content: {
+            type: "string",
+            minLength: 1,
+            maxLength: 2000,
+            example: "Test comment",
+          },
+        },
+        required: ["content"],
+      },
+
+      GroupedTaskProject: {
+        allOf: [
+          ref("Project"),
+          {
+            type: "object",
+            required: ["tasks"],
+            properties: {
+              tasks: {
+                type: "array",
+                items: ref("Task"),
+              },
+            },
+          },
+        ],
+      },
+
+      GroupedTasksPage: {
+        type: "object",
+        required: ["page", "limit", "total", "totalPages", "projects"],
+        properties: {
+          page: {
+            type: "integer",
+            minimum: 1,
+            example: 1,
+          },
+          limit: {
+            type: "integer",
+            minimum: 1,
+            example: 5,
+          },
+          total: {
+            type: "integer",
+            minimum: 0,
+            description: "Number of project groups containing matching tasks",
+            example: 12,
+          },
+          totalPages: {
+            type: "integer",
+            minimum: 0,
+            example: 3,
+          },
+          projects: {
+            type: "array",
+            items: ref("GroupedTaskProject"),
           },
         },
       },
@@ -1368,6 +2128,130 @@ export const openapi = {
         },
       },
 
+      MeetingStatus: {
+        type: "string",
+        enum: ["scheduled", "cancelled"],
+      },
+
+      CreateMeetingRequest: {
+        type: "object",
+        required: ["projectId", "title", "startAt", "endAt"],
+        properties: {
+          projectId: { type: "string", format: "uuid" },
+          title: { type: "string", minLength: 1, maxLength: 150 },
+          description: { type: "string", maxLength: 1000 },
+          meetingUrl: {
+            type: "string",
+            format: "uri",
+            maxLength: 1000,
+            nullable: true,
+          },
+          startAt: { type: "string", format: "date-time" },
+          endAt: { type: "string", format: "date-time" },
+          assigneeIds: {
+            type: "array",
+            items: { type: "string", format: "uuid" },
+          },
+        },
+      },
+
+      Meeting: {
+        type: "object",
+        required: [
+          "id",
+          "projectId",
+          "createdBy",
+          "title",
+          "startAt",
+          "endAt",
+          "status",
+          "createdAt",
+          "updatedAt",
+        ],
+        properties: {
+          id: { type: "string", format: "uuid" },
+          projectId: { type: "string", format: "uuid" },
+          createdBy: { type: "string", format: "uuid" },
+          title: { type: "string", maxLength: 150 },
+          description: { type: "string", nullable: true },
+          meetingUrl: {
+            type: "string",
+            format: "uri",
+            nullable: true,
+          },
+          startAt: { type: "string", format: "date-time" },
+          endAt: { type: "string", format: "date-time" },
+          status: ref("MeetingStatus"),
+          createdAt: { type: "string", format: "date-time" },
+          updatedAt: { type: "string", format: "date-time" },
+        },
+      },
+
+      MeetingAssignee: {
+        type: "object",
+        required: ["id", "name"],
+        properties: {
+          id: { type: "string", format: "uuid" },
+          name: { type: "string" },
+          avatar: { type: "string", nullable: true },
+        },
+      },
+
+      MeetingListItem: {
+        allOf: [
+          ref("Meeting"),
+          {
+            type: "object",
+            required: ["projectName", "assignees"],
+            properties: {
+              projectName: { type: "string" },
+              assignees: {
+                type: "array",
+                items: ref("MeetingAssignee"),
+              },
+            },
+          },
+        ],
+      },
+
+      MeetingsPage: {
+        type: "object",
+        required: ["page", "limit", "total", "totalPages", "meetings"],
+        properties: {
+          page: { type: "integer" },
+          limit: { type: "integer" },
+          total: { type: "integer" },
+          totalPages: { type: "integer" },
+          meetings: {
+            type: "array",
+            items: ref("MeetingListItem"),
+          },
+        },
+      },
+
+      UpdateMeetingRequest: {
+        type: "object",
+        minProperties: 1,
+        properties: {
+          title: { type: "string", minLength: 1, maxLength: 150 },
+          description: { type: "string", maxLength: 1000 },
+          meetingUrl: {
+            type: "string",
+            format: "uri",
+            maxLength: 1000,
+            nullable: true,
+          },
+          startAt: { type: "string", format: "date-time" },
+          endAt: { type: "string", format: "date-time" },
+          assigneeIds: {
+            type: "array",
+            items: { type: "string", format: "uuid" },
+            description:
+              "Replaces the entire list of meeting participants. The creator is always included.",
+          },
+        },
+      },
+
       UploadImageResponse: {
         type: "object",
         required: ["url", "path"],
@@ -1387,6 +2271,34 @@ export const openapi = {
           path: {
             type: "string",
             example: "08e18f96-a9ab-45c8-8b9f-731d8272e573.webp",
+          },
+        },
+      },
+      UsersStats: {
+        type: "object",
+        required: [
+          "totalUsers",
+          "totalAdmins",
+          "totalManagers",
+          "totalWorkers",
+        ],
+        properties: {
+          totalUsers: {
+            type: "integer",
+            example: 24,
+          },
+          totalAdmins: {
+            type: "integer",
+            example: 3,
+            description: "Combined number of admins and superadmins",
+          },
+          totalManagers: {
+            type: "integer",
+            example: 5,
+          },
+          totalWorkers: {
+            type: "integer",
+            example: 16,
           },
         },
       },

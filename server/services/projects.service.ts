@@ -6,12 +6,27 @@ import {
   tasks,
   taskAssignees,
 } from "~~/server/db/schema";
-import { eq, and, count, desc, ilike, inArray, isNull } from "drizzle-orm";
+import {
+  eq,
+  and,
+  count,
+  desc,
+  ilike,
+  inArray,
+  isNull,
+  asc,
+  sql,
+} from "drizzle-orm";
 import { ROLES, type Role } from "~~/server/constants/roles";
-import { getTaskAssignees } from "./task-assignees.service";
+import { getTaskAssigneesByTaskIds } from "./task-assignees.service";
 import { TASK_STATUSES } from "~~/server/constants/taskStatuses";
 import { deleteImageByUrl } from "~~/server/services/uploads.service";
 import type { ProjectStatus } from "~~/server/constants/projectStatuses";
+import {
+  getProjectAccessCondition,
+  hasProjectAccess,
+} from "../policies/project.policy";
+import { getTaskAccessCondition } from "../policies/task.policy";
 
 export async function createProject(
   userId: string,
@@ -45,13 +60,13 @@ export async function getProjects(
   role: Role,
   page: number,
   limit: number,
+  offset: number,
   search: string,
   statuses: ProjectStatus[],
 ) {
-  const offset = (page - 1) * limit;
+  // const offset = (page - 1) * limit;
 
-  let projectList;
-  let total = 0;
+  const accessCondition = getProjectAccessCondition(userId, role);
 
   const searchCondition = search
     ? ilike(projects.name, `%${search}%`)
@@ -61,41 +76,17 @@ export async function getProjects(
     ? inArray(projects.status, statuses)
     : undefined;
 
-  if (role === ROLES.SUPERADMIN || role === ROLES.ADMIN) {
-    const totalResult = await db
+  const whereCondition = and(accessCondition, searchCondition, statusCondition);
+
+  const [totalResult, projectList] = await Promise.all([
+    db
       .select({
         count: count(),
       })
       .from(projects)
-      .where(and(searchCondition, statusCondition));
+      .where(whereCondition),
 
-    total = totalResult[0]?.count ?? 0;
-
-    projectList = await db
-      .select()
-      .from(projects)
-      .where(and(searchCondition, statusCondition))
-      .orderBy(desc(projects.updatedAt))
-      .limit(limit)
-      .offset(offset);
-  } else {
-    const totalResult = await db
-      .select({
-        count: count(),
-      })
-      .from(projects)
-      .innerJoin(projectMembers, eq(projectMembers.projectId, projects.id))
-      .where(
-        and(
-          eq(projectMembers.userId, userId),
-          searchCondition,
-          statusCondition,
-        ),
-      );
-
-    total = totalResult[0]?.count ?? 0;
-
-    projectList = await db
+    db
       .select({
         id: projects.id,
         name: projects.name,
@@ -106,54 +97,66 @@ export async function getProjects(
         updatedAt: projects.updatedAt,
       })
       .from(projects)
-      .innerJoin(projectMembers, eq(projectMembers.projectId, projects.id))
-      .where(
-        and(
-          eq(projectMembers.userId, userId),
-          searchCondition,
-          statusCondition,
-        ),
-      )
-      .orderBy(desc(projects.updatedAt))
+      .where(whereCondition)
+      .orderBy(desc(projects.updatedAt), desc(projects.id))
       .limit(limit)
-      .offset(offset);
+      .offset(offset),
+  ]);
+
+  const total = totalResult[0]?.count ?? 0;
+
+  if (!projectList.length) {
+    return {
+      page,
+      limit,
+      total,
+      totalPages: Math.ceil(total / limit),
+      projects: [],
+    };
   }
 
-  const projectsWithStats = await Promise.all(
-    projectList.map(async (project) => {
-      const allTasksResult = await db
-        .select({
-          count: count(),
-        })
-        .from(tasks)
-        .where(eq(tasks.projectId, project.id));
+  const projectIds = projectList.map((project) => project.id);
 
-      const completedTasksResult = await db
-        .select({
-          count: count(),
-        })
-        .from(tasks)
-        .where(
-          and(
-            eq(tasks.projectId, project.id),
-            eq(tasks.status, TASK_STATUSES.COMPLETED),
-          ),
-        );
+  const statsList = await db
+    .select({
+      projectId: tasks.projectId,
 
-      const tasksCount = allTasksResult[0]?.count ?? 0;
+      tasksCount: sql<number>`
+        cast(count(*) as integer)
+      `,
 
-      const completedCount = completedTasksResult[0]?.count ?? 0;
+      completedCount: sql<number>`
+        cast(
+          count(*) filter (
+            where ${tasks.status} = ${TASK_STATUSES.COMPLETED}
+          )
+          as integer
+        )
+      `,
+    })
+    .from(tasks)
+    .where(inArray(tasks.projectId, projectIds))
+    .groupBy(tasks.projectId);
 
-      const completionPercent =
-        tasksCount === 0 ? 0 : Math.round((completedCount / tasksCount) * 100);
-
-      return {
-        ...project,
-        tasksCount,
-        completionPercent,
-      };
-    }),
+  const statsByProjectId = new Map(
+    statsList.map((stats) => [stats.projectId, stats]),
   );
+
+  const projectsWithStats = projectList.map((project) => {
+    const stats = statsByProjectId.get(project.id);
+
+    const tasksCount = stats?.tasksCount ?? 0;
+    const completedCount = stats?.completedCount ?? 0;
+
+    const completionPercent =
+      tasksCount === 0 ? 0 : Math.round((completedCount / tasksCount) * 100);
+
+    return {
+      ...project,
+      tasksCount,
+      completionPercent,
+    };
+  });
 
   return {
     page,
@@ -165,52 +168,45 @@ export async function getProjects(
 }
 
 export async function getProjectById(id: string, userId: string, role: Role) {
-  let project;
+  const accessCondition = getProjectAccessCondition(userId, role);
 
-  if (role === ROLES.SUPERADMIN || role === ROLES.ADMIN) {
-    const result = await db.select().from(projects).where(eq(projects.id, id));
-
-    project = result[0];
-  } else {
-    const result = await db
-      .select({
-        id: projects.id,
-        name: projects.name,
-        description: projects.description,
-        status: projects.status,
-        image: projects.image,
-        createdAt: projects.createdAt,
-        updatedAt: projects.updatedAt,
-      })
-      .from(projects)
-      .innerJoin(projectMembers, eq(projectMembers.projectId, projects.id))
-      .where(and(eq(projects.id, id), eq(projectMembers.userId, userId)));
-
-    project = result[0];
-  }
+  const [project] = await db
+    .select({
+      id: projects.id,
+      name: projects.name,
+      description: projects.description,
+      status: projects.status,
+      image: projects.image,
+      createdAt: projects.createdAt,
+      updatedAt: projects.updatedAt,
+    })
+    .from(projects)
+    .where(and(eq(projects.id, id), accessCondition));
 
   if (!project) {
     return undefined;
   }
 
-  const allTasksResult = await db
-    .select({
-      count: count(),
-    })
-    .from(tasks)
-    .where(eq(tasks.projectId, project.id));
+  const [allTasksResult, completedTasksResult] = await Promise.all([
+    db
+      .select({
+        count: count(),
+      })
+      .from(tasks)
+      .where(eq(tasks.projectId, project.id)),
 
-  const completedTasksResult = await db
-    .select({
-      count: count(),
-    })
-    .from(tasks)
-    .where(
-      and(
-        eq(tasks.projectId, project.id),
-        eq(tasks.status, TASK_STATUSES.COMPLETED),
+    db
+      .select({
+        count: count(),
+      })
+      .from(tasks)
+      .where(
+        and(
+          eq(tasks.projectId, project.id),
+          eq(tasks.status, TASK_STATUSES.COMPLETED),
+        ),
       ),
-    );
+  ]);
 
   const tasksCount = allTasksResult[0]?.count ?? 0;
   const completedCount = completedTasksResult[0]?.count ?? 0;
@@ -227,17 +223,24 @@ export async function getProjectById(id: string, userId: string, role: Role) {
 
 export async function updateProjectById(
   id: string,
+  userId: string,
+  role: Role,
   data: {
     name?: string;
     description?: string;
     status?: string;
-    image?: string;
+    image?: string | null;
   },
 ) {
   const [oldProject] = await db
     .select()
     .from(projects)
-    .where(eq(projects.id, id));
+    .where(
+      and(
+        eq(projects.id, id),
+        getProjectAccessCondition(userId, role),
+      ),
+    );
 
   if (!oldProject) {
     return undefined;
@@ -249,7 +252,12 @@ export async function updateProjectById(
       ...data,
       updatedAt: new Date(),
     })
-    .where(eq(projects.id, id))
+    .where(
+      and(
+        eq(projects.id, id),
+        getProjectAccessCondition(userId, role),
+      ),
+    )
     .returning();
 
   if ("image" in data && oldProject.image && data.image !== oldProject.image) {
@@ -259,10 +267,19 @@ export async function updateProjectById(
   return updatedProject;
 }
 
-export async function deleteProjectById(id: string) {
+export async function deleteProjectById(
+  id: string,
+  userId: string,
+  role: Role,
+) {
   const [deletedProject] = await db
     .delete(projects)
-    .where(eq(projects.id, id))
+    .where(
+      and(
+        eq(projects.id, id),
+        getProjectAccessCondition(userId, role),
+      ),
+    )
     .returning();
 
   if (!deletedProject) {
@@ -281,66 +298,32 @@ export async function getMembersByProjectId(
   userId: string,
   role: Role,
 ) {
-  if (ROLES.ADMIN === role || ROLES.SUPERADMIN === role) {
-    const rows = await db
-      .select({
-        role: projectMembers.role,
-        user: {
-          id: users.id,
-          name: users.name,
-          email: users.email,
-          role: users.role,
-          position: users.position,
-          avatar: users.avatar,
-          createdAt: users.createdAt,
-        },
-        projectId: projectMembers.projectId,
-        id: projectMembers.id,
-        createdAt: projectMembers.createdAt
-      })
-      .from(projectMembers)
-      .innerJoin(users, eq(users.id, projectMembers.userId))
-      .where(eq(projectMembers.projectId, projectId));
+  const hasAccess = await hasProjectAccess(projectId, userId, role);
 
-    return rows;
+  if (!hasAccess) {
+    return null;
   }
-  if (ROLES.MANAGER === role || ROLES.WORKER === role) {
-    const [membership] = await db
-      .select()
-      .from(projectMembers)
-      .where(
-        and(
-          eq(projectMembers.projectId, projectId),
-          eq(projectMembers.userId, userId),
-        ),
-      );
 
-    if (!membership) {
-      return null;
-    }
-    const rows = await db
-      .select({
-        role: projectMembers.role,
-        user: {
-          id: users.id,
-          name: users.name,
-          email: users.email,
-          role: users.role,
-          position: users.position,
-          avatar: users.avatar,
-          createdAt: users.createdAt,
-        },
-        projectId: projectMembers.projectId,
-        id: projectMembers.id,
-        createdAt: projectMembers.createdAt
-      })
-      .from(projectMembers)
-      .innerJoin(users, eq(users.id, projectMembers.userId))
-      .where(eq(projectMembers.projectId, projectId));
-
-    return rows;
-  }
-  return null;
+  return await db
+    .select({
+      role: projectMembers.role,
+      user: {
+        id: users.id,
+        name: users.name,
+        email: users.email,
+        role: users.role,
+        position: users.position,
+        avatar: users.avatar,
+        createdAt: users.createdAt,
+      },
+      projectId: projectMembers.projectId,
+      id: projectMembers.id,
+      createdAt: projectMembers.createdAt,
+    })
+    .from(projectMembers)
+    .innerJoin(users, eq(users.id, projectMembers.userId))
+    .where(eq(projectMembers.projectId, projectId))
+    .orderBy(asc(projectMembers.createdAt), asc(projectMembers.id));
 }
 
 export async function getTasksByProjectId(
@@ -352,39 +335,19 @@ export async function getTasksByProjectId(
 ) {
   const offset = (page - 1) * limit;
 
-  let tasksList;
-  let total = 0;
+  const accessCondition = getTaskAccessCondition(userId, role);
 
-  if (role === ROLES.ADMIN || role === ROLES.SUPERADMIN) {
-    const totalResult = await db
+  const whereCondition = and(eq(tasks.projectId, projectId), accessCondition);
+
+  const [totalResult, tasksList] = await Promise.all([
+    db
       .select({
         count: count(),
       })
       .from(tasks)
-      .where(eq(tasks.projectId, projectId));
+      .where(whereCondition),
 
-    total = totalResult[0]?.count ?? 0;
-
-    tasksList = await db
-      .select()
-      .from(tasks)
-      .where(eq(tasks.projectId, projectId))
-      .limit(limit)
-      .offset(offset);
-  } else if (role === ROLES.MANAGER) {
-    const totalResult = await db
-      .select({
-        count: count(),
-      })
-      .from(tasks)
-      .innerJoin(projectMembers, eq(projectMembers.projectId, tasks.projectId))
-      .where(
-        and(eq(tasks.projectId, projectId), eq(projectMembers.userId, userId)),
-      );
-
-    total = totalResult[0]?.count ?? 0;
-
-    tasksList = await db
+    db
       .select({
         id: tasks.id,
         projectId: tasks.projectId,
@@ -394,53 +357,24 @@ export async function getTasksByProjectId(
         startDate: tasks.startDate,
         endDate: tasks.endDate,
         createdAt: tasks.createdAt,
+        updatedAt: tasks.updatedAt,
       })
       .from(tasks)
-      .innerJoin(projectMembers, eq(projectMembers.projectId, tasks.projectId))
-      .where(
-        and(eq(tasks.projectId, projectId), eq(projectMembers.userId, userId)),
-      )
+      .where(whereCondition)
+      .orderBy(asc(tasks.createdAt), asc(tasks.id))
       .limit(limit)
-      .offset(offset);
-  } else {
-    const totalResult = await db
-      .select({
-        count: count(),
-      })
-      .from(tasks)
-      .innerJoin(taskAssignees, eq(taskAssignees.taskId, tasks.id))
-      .where(
-        and(eq(taskAssignees.userId, userId), eq(tasks.projectId, projectId)),
-      );
+      .offset(offset),
+  ]);
 
-    total = totalResult[0]?.count ?? 0;
+  const total = totalResult[0]?.count ?? 0;
 
-    tasksList = await db
-      .select({
-        id: tasks.id,
-        projectId: tasks.projectId,
-        title: tasks.title,
-        description: tasks.description,
-        status: tasks.status,
-        startDate: tasks.startDate,
-        endDate: tasks.endDate,
-        createdAt: tasks.createdAt,
-      })
-      .from(tasks)
-      .innerJoin(taskAssignees, eq(taskAssignees.taskId, tasks.id))
-      .where(
-        and(eq(taskAssignees.userId, userId), eq(tasks.projectId, projectId)),
-      )
-      .limit(limit)
-      .offset(offset);
-  }
-
-  const tasksWithAssignees = await Promise.all(
-    tasksList.map(async (task) => ({
-      ...task,
-      assignees: await getTaskAssignees(task.id),
-    })),
+  const assigneesByTaskId = await getTaskAssigneesByTaskIds(
+    tasksList.map((task) => task.id),
   );
+  const tasksWithAssignees = tasksList.map((task) => ({
+    ...task,
+    assignees: assigneesByTaskId.get(task.id) ?? [],
+  }));
 
   return {
     page,
@@ -451,11 +385,20 @@ export async function getTasksByProjectId(
   };
 }
 
-export async function getAvailableUsersByProjectId(projectId: string) {
+export async function getAvailableUsersByProjectId(
+  projectId: string,
+  userId: string,
+  role: Role,
+) {
   const [currentProject] = await db
     .select()
     .from(projects)
-    .where(eq(projects.id, projectId));
+    .where(
+      and(
+        eq(projects.id, projectId),
+        getProjectAccessCondition(userId, role),
+      ),
+    );
 
   if (!currentProject) {
     throw createError({
@@ -463,6 +406,7 @@ export async function getAvailableUsersByProjectId(projectId: string) {
       statusMessage: "Project not found",
     });
   }
+
   const availableUsers = await db
     .select({
       id: users.id,
@@ -484,4 +428,17 @@ export async function getAvailableUsersByProjectId(projectId: string) {
     .where(isNull(projectMembers.id));
 
   return availableUsers;
+}
+
+export async function getAvailableProjects(userId: string, role: Role) {
+  const accessCondition = getProjectAccessCondition(userId, role);
+
+  return await db
+    .select({
+      id: projects.id,
+      name: projects.name,
+    })
+    .from(projects)
+    .where(accessCondition)
+    .orderBy(asc(projects.name));
 }

@@ -1,0 +1,47 @@
+{
+  "dashboard": {
+    "viewStatDetails": "Переглянути деталі: {title}",
+    "statCard": {
+      "totalTasks": "Усього завдань",
+      "totalProjects": "Усього проєктів",
+      "totalEmployee": "Працівники",
+      "tasksComplited": "Виконані завдання"
+    },
+    "taskActivity": {
+      "noDueDate": "Без терміну",
+      "title": "Остання активність завдань",
+      "priority": {
+        "high": "Високий",
+        "medium": "Середній",
+        "low": "Низький"
+      },
+      "actions": {
+        "viewDetails": "Переглянути деталі",
+        "editTask": "Редагувати завдання",
+        "deleteTask": "Видалити завдання",
+        "more": "Інші дії із завданням"
+      },
+      "removeDialog": {
+        "title": "Видалити завдання",
+        "description": "Завдання буде видалено без можливості відновлення.",
+        "cancel": "Скасувати",
+        "confirm": "Видалити"
+      },
+      "empty": "Немає оновлень завдань",
+      "removeError": "Не вдалося видалити завдання",
+      "removeErrorDescription": "Спробуйте ще раз."
+    },
+    "upcomingDeadlines": {
+      "title": "Найближчі дедлайни",
+      "empty": "Немає найближчих дедлайнів",
+      "viewTask": "Переглянути завдання"
+    },
+    "upcomingMeeting": {
+      "title": "Найближча зустріч",
+      "joinCall": "Приєднатися до дзвінка",
+      "viewDetails": "Переглянути зустріч",
+      "empty": "Немає найближчих зустрічей",
+      "participantAlt": "Учасник зустрічі"
+    }
+  }
+}

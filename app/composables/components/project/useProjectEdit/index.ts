@@ -1,24 +1,31 @@
 import type { ProjectModel } from "~/composables/api/useProjectsApi/types";
-import {
-  type ProjectStatus,
-  PROJECT_STATUSES,
-} from "~/constants/projectStatuses";
-import { useProjectStore } from "~/stores/project";
-import { z } from "zod";
+import { type ProjectStatus } from "~/constants/projectStatuses";
+import { createProjectFormSchema } from "~/shared/schemas/project.schema";
 
-export function useProjectEdit(project: Ref<ProjectModel>) {
-  const projectStore = useProjectStore();
+interface ProjectEditCallbacks {
+  onUpdated?: () => void;
+  onError?: (error: unknown) => void;
+  onClose?: () => void;
+}
 
+// move interface to separeted file
+export interface EditProjectFormModel {
+  name: string;
+  description: string;
+  status: ProjectStatus;
+  image: File | null;
+}
+export function useProjectEdit(
+  project: Ref<ProjectModel>,
+  callbacks?: ProjectEditCallbacks,
+) {
   const isOpen = ref(false);
   const isSaving = ref(false);
   const isImageRemoved = ref(false);
   const toast = useToast();
-  const form = reactive<{
-    name: string;
-    description: string;
-    status: ProjectStatus;
-    image: File | null;
-  }>({
+  const { t } = useI18n();
+
+  const form = reactive<EditProjectFormModel>({
     name: project.value.name,
     description: project.value.description,
     status: project.value.status as ProjectStatus,
@@ -34,14 +41,17 @@ export function useProjectEdit(project: Ref<ProjectModel>) {
   }
 
   async function saveProject() {
+    if (isSaving.value) return;
+
     const { updateProject } = useProjectsApi();
     const { uploadFile, deleteFile } = useUploadsApi();
 
+    const projectId = project.value.id;
     let uploadedImagePath: string | null = null;
 
-    try {
-      isSaving.value = true;
+    isSaving.value = true;
 
+    try {
       let imageUrl: string | null = project.value.image;
 
       if (form.image) {
@@ -53,63 +63,44 @@ export function useProjectEdit(project: Ref<ProjectModel>) {
         imageUrl = null;
       }
 
-      await updateProject(project.value.id, {
+      await updateProject(projectId, {
         name: form.name,
         description: form.description,
         status: form.status,
         image: imageUrl,
       });
-
-      await projectStore.loadProjectById(project.value.id);
-
-      toast.add({
-        title: "Project updated",
-        description: "Project has been successfully updated.",
-        color: "success",
-      });
-      isOpen.value = false;
     } catch (error) {
       if (uploadedImagePath) {
-        try {
-          await deleteFile(uploadedImagePath);
-        } catch (deleteError) {
+        await deleteFile(uploadedImagePath).catch((deleteError) => {
           console.error("Failed to delete uploaded image:", deleteError);
-        }
+        });
       }
 
       console.error("Failed to update project:", error);
 
       toast.add({
-        title: "Failed to update project",
-        description: "Please try again.",
+        title: t("project.edit.toast.failed"),
+        description: t("project.edit.toast.tryAgain"),
         color: "error",
       });
+
+      return;
     } finally {
       isSaving.value = false;
     }
+
+    isOpen.value = false;
+
+    toast.add({
+      title: t("project.edit.toast.updated"),
+      description: t("project.edit.toast.success"),
+      color: "success",
+    });
+    callbacks?.onUpdated?.();
   }
-  const projectStatusSchema = z.enum(
-    Object.values(PROJECT_STATUSES) as [ProjectStatus, ...ProjectStatus[]],
-  );
-  const schema = z.object({
-    name: z
-      .string()
-      .min(1, "Project name is required")
-      .max(150, "Project name is too long"),
 
-    description: z.string().max(1000, "Description is too long"),
+  const schema = computed(() => createProjectFormSchema(t, "project.edit"));
 
-    status: projectStatusSchema,
-
-    image: z.custom<File | null>(
-      (value) =>
-        value === null ||
-        (typeof File !== "undefined" && value instanceof File),
-      {
-        message: "Invalid image file",
-      },
-    ),
-  });
   return {
     isOpen,
     isSaving,

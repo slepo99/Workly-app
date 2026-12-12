@@ -69,7 +69,6 @@
 <script setup lang="ts">
 import type { DropdownMenuItem } from "@nuxt/ui";
 import { useI18n } from "vue-i18n";
-import { toUpperCase } from "zod";
 import { useAuthStore } from "~/stores/auth";
 
 const authStore = useAuthStore();
@@ -81,11 +80,11 @@ const items = computed<DropdownMenuItem[][]>(() => {
   const menu: DropdownMenuItem[][] = [
     [
       {
-        label: "Theme",
+        label: t("header.settings.theme.theme"),
         slot: "theme" as const,
       },
       {
-        label: "Language",
+        label: t("header.settings.language"),
         slot: "language" as const,
       },
     ],
@@ -94,10 +93,11 @@ const items = computed<DropdownMenuItem[][]>(() => {
   if (authStore.isAuthenticated) {
     menu.push([
       {
-        label: "Logout",
+        label: t("header.settings.logout"),
         icon: "i-lucide-log-out",
         color: "error",
         kbds: ["shift", "meta", "q"],
+
         onSelect: async () => {
           await authStore.logout();
           await navigateTo("/login");
@@ -106,7 +106,10 @@ const items = computed<DropdownMenuItem[][]>(() => {
     ]);
     menu.unshift([
       {
-        label: authStore.user?.name,
+        label: authStore.user?.name || t("header.settings.profile"),
+
+        onSelect: () => navigateTo(`/users/${authStore.user?.id}`),
+
         avatar: {
           src: authStore.user?.avatar ? authStore.user?.avatar : undefined,
           loading: "lazy",
@@ -115,12 +118,13 @@ const items = computed<DropdownMenuItem[][]>(() => {
             inset: true,
           },
         },
-        type: "label",
       },
     ]);
   }
+
   return menu;
 });
+
 const currentTheme = computed(() => {
   return t(`header.settings.theme.${colorMode.preference}`);
 });
