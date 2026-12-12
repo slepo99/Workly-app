@@ -12,7 +12,15 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "lint": "eslint .",
-    "lint:fix": "eslint . --fix"
+    "lint:fix": "eslint . --fix",
+    "test": "vitest",
+    "test:run": "vitest run",
+    "test:coverage": "vitest run --coverage",
+    "test:all": "npm run db:test:up && npm run test:run -- --reporter=verbose",
+    "db:test:up": "docker compose -f docker-compose.test.yml up -d --wait",
+    "db:test:down": "docker compose -f docker-compose.test.yml down",
+    "test:unit": "vitest run --project unit",
+    "test:integration": "vitest run --project integration"
   },
   "dependencies": {
     "@nuxt/eslint": "^1.17.0",
@@ -34,12 +42,17 @@
     "zod": "^4.6.2"
   },
   "devDependencies": {
+    "@nuxt/test-utils": "^4.5.0",
     "@stylistic/eslint-plugin": "^5.10.0",
     "@types/node": "^22.20.2",
     "@types/pg": "^8.23.1",
+    "@vitest/coverage-v8": "^5.1.2",
+    "@vue/test-utils": "^2.6.0",
     "drizzle-kit": "^0.31.10",
     "eslint": "^10.12.0",
+    "happy-dom": "^21.0.4",
     "prettier": "^3.9.10",
-    "typescript": "^6.0.3"
+    "typescript": "^6.0.3",
+    "vitest": "^5.1.2"
   }
 }

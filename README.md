@@ -17,9 +17,10 @@ Workly brings project planning and team activity into one place. Teams can organ
 - [Environment configuration](#environment-configuration)
 - [Database migrations](#database-migrations)
 - [API documentation](#api-documentation)
+- [Tests](#tests)
 - [Test accounts](#test-accounts)
 - [Project structure](#project-structure)
-- [Development checks](#development-checks)
+- [NPM scripts](#npm-scripts)
 
 ## Highlights
 
@@ -137,41 +138,59 @@ The frontend communicates with server endpoints under `/api`. Server routes vali
 
 ## Getting started
 
+These steps set up the **development** database and app on a new device. The test database is separate; see [Tests](#tests).
+
 ### Prerequisites
 
 - Node.js 22.19 or later and npm (matching the current Nuxt engine requirement).
 - Docker Desktop or another Docker Compose-compatible runtime for local PostgreSQL.
 - A Supabase project with Storage enabled for image upload features.
 
-### 1. Install dependencies
+### 1. Get the project and install dependencies
 
 ```bash
+git clone <repository-url>
+cd Workly
 npm install
 ```
 
-### 2. Start PostgreSQL
+`npm install` also runs the Nuxt `postinstall` preparation hook.
 
-The included Compose file starts a local PostgreSQL 17 database:
+### 2. Configure the development environment
+
+Create `.env` in the project root. Use the local development database URL and your own Supabase project values:
+
+```dotenv
+DATABASE_URL=postgresql://workly:workly@localhost:5432/workly
+JWT_SECRET=replace-with-a-long-random-development-secret
+SUPABASE_URL=https://your-project.supabase.co
+SUPABASE_SECRET_KEY=your-server-side-secret-key
+SUPABASE_STORAGE_BUCKET=your-image-bucket
+```
+
+Keep `.env` private; it is ignored by Git. More details are in [Environment configuration](#environment-configuration).
+
+### 3. Start the development database
+
+With Docker running, start the local PostgreSQL 17 database:
 
 ```bash
 docker compose up -d postgres
 ```
 
-Default local connection string:
+This uses port `5432` and persists development data in the `workly-postgres-data` Docker volume. Its connection string must match `DATABASE_URL` in `.env`:
 
 ```text
 postgresql://workly:workly@localhost:5432/workly
 ```
-
-### 3. Configure environment variables
-
-Create a `.env` file in the project root. See [Environment configuration](#environment-configuration) for the required values.
 
 ### 4. Apply database migrations
 
 ```bash
 npx drizzle-kit migrate
 ```
+
+To add the sample local accounts, run `npm run db:seed:test-users` after the migrations.
 
 ### 5. Start the development server
 
@@ -227,6 +246,38 @@ Review generated SQL before applying it to a shared or production database. Back
 
 When the application is running, open [http://localhost:3000/docs](http://localhost:3000/docs) for the Swagger UI. The OpenAPI document is available at `/api-docs/openapi.json`.
 
+## Tests
+
+The project has Vitest unit and integration tests. Unit tests cover validation, utilities, and isolated server behavior. Integration tests send HTTP requests through the server handlers and use a dedicated PostgreSQL test database.
+
+The development and test databases are separate:
+
+| Database    | Compose file              | Port   | Data                                                                                  |
+| ----------- | ------------------------- | ------ | ------------------------------------------------------------------------------------- |
+| Development | `docker-compose.yml`      | `5432` | Persistent Docker volume; configured by `.env` `DATABASE_URL`.                        |
+| Tests       | `docker-compose.test.yml` | `5433` | Temporary container storage; Vitest applies migrations and clears rows between tests. |
+
+On a new device, run the complete test suite with:
+
+```bash
+npm run test:all
+```
+
+This command starts the PostgreSQL test container, waits for it to become healthy, then runs all configured Vitest projects. It does not need the development database or its migrations, and it does not use `.env` `DATABASE_URL`. Docker must be running. The test container stays running after the tests; stop it with `npm run db:test:down` when finished. Starting it again later recreates its temporary database, and Vitest reapplies the migrations.
+
+You can also run unit and integration tests separately. Integration tests require the test database to be running first:
+
+```bash
+npm run test:unit
+npm run db:test:up
+npm run test:integration
+npm run db:test:down
+```
+
+`test:unit` needs no database. The `db:test:up` and `db:test:down` commands start and stop only the isolated test container. `test:integration` and `test:coverage` require that container to be running. `npm run test:run` runs all Vitest projects without starting Docker, and `npm test` starts Vitest in watch mode.
+
+Do not point `TEST_DATABASE_URL` at the development database. Integration setup refuses database names that do not end in `_test`; the default is `workly_test` on port `5433`. In Windows PowerShell, if `npm` is blocked by the script execution policy, use `npm.cmd` in the same commands (for example, `npm.cmd run test:all`).
+
 ## Test accounts
 
 The repository includes a local-only seed command that creates these test accounts in the database configured by `DATABASE_URL`. Run it after applying the migrations:
@@ -270,14 +321,32 @@ public/                Static files such as favicon and robots.txt
 RBAC.md                Detailed role and permission rules
 ```
 
-## Development checks
+## NPM scripts
 
-```bash
-npm run lint
-npm run build
-```
+The commands below are defined in `package.json`. JSON does not allow inline comments, so each command's purpose is listed alongside it here.
 
-There is no automated test command currently defined in `package.json`.
+| Command                       | What it does                                                                                                                      |
+| ----------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
+| `npm install` / `postinstall` | Installs dependencies; the `postinstall` hook prepares Nuxt automatically.                                                        |
+| `npm run dev`                 | Starts the Nuxt development server.                                                                                               |
+| `npm run build`               | Builds the app for production.                                                                                                    |
+| `npm run generate`            | Generates a static version of the app.                                                                                            |
+| `npm run preview`             | Serves the production build locally for preview.                                                                                  |
+| `npm run lint`                | Checks the project with ESLint.                                                                                                   |
+| `npm run lint:fix`            | Applies automatic ESLint fixes.                                                                                                   |
+| `npm run format`              | Formats project files with Prettier.                                                                                              |
+| `npm run format:check`        | Checks formatting without changing files.                                                                                         |
+| `npm test`                    | Starts Vitest in watch mode; integration tests require the test database to be running.                                           |
+| `npm run test:run`            | Runs all configured Vitest projects once; it does not start Docker, so integration tests require the test database to be running. |
+| `npm run test:unit`           | Runs only unit tests; no database or Docker is needed.                                                                            |
+| `npm run test:integration`    | Runs HTTP integration tests against PostgreSQL; start the test database first.                                                    |
+| `npm run test:coverage`       | Runs all Vitest projects and prints code coverage; start the test database first.                                                 |
+| `npm run test:all`            | Starts the test database, waits for readiness, and runs every configured test project with verbose output.                        |
+| `npm run db:test:up`          | Starts the isolated PostgreSQL test container and waits until it is healthy.                                                      |
+| `npm run db:test:down`        | Stops and removes the PostgreSQL test container.                                                                                  |
+| `npm run db:seed:test-users`  | Seeds local demo users into the database from `.env`; blocked when `NODE_ENV=production`.                                         |
+| `npx drizzle-kit generate`    | Generates a database migration from schema changes.                                                                               |
+| `npx drizzle-kit migrate`     | Applies pending migrations to `DATABASE_URL`.                                                                                     |
 
 ## License
 
