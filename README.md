@@ -139,7 +139,7 @@ The frontend communicates with server endpoints under `/api`. Server routes vali
 
 ### Prerequisites
 
-- Node.js 20 or later and npm.
+- Node.js 22.19 or later and npm (matching the current Nuxt engine requirement).
 - Docker Desktop or another Docker Compose-compatible runtime for local PostgreSQL.
 - A Supabase project with Storage enabled for image upload features.
 
@@ -229,7 +229,13 @@ When the application is running, open [http://localhost:3000/docs](http://localh
 
 ## Test accounts
 
-The following credentials are provided for testing in an environment where these accounts have already been created:
+The repository includes a local-only seed command that creates these test accounts in the database configured by `DATABASE_URL`. Run it after applying the migrations:
+
+```bash
+npm run db:seed:test-users
+```
+
+The command reads the root `.env`, hashes the passwords, creates only accounts that do not already exist, and refuses to run when `NODE_ENV=production`. Existing accounts are left unchanged. These credentials are for local development and testing only; never use them for production accounts.
 
 | Role       | Email                     | Password        |
 | ---------- | ------------------------- | --------------- |
@@ -237,8 +243,6 @@ The following credentials are provided for testing in an environment where these
 | Superadmin | `superadmin123@gmail.com` | `superadmin123` |
 | Manager    | `manager123@gmail.com`    | `manager123`    |
 | Worker     | `worker123@gmail.com`     | `worker123`     |
-
-The repository does not include a seed script that creates these accounts. Do not use these credentials for production accounts.
 
 ## Project structure
 
@@ -260,6 +264,8 @@ server/
   validation/         Server request schemas
   db/                 Drizzle schema and PostgreSQL migrations
   routes/             Swagger UI and OpenAPI endpoints
+scripts/
+  seed-test-users.mjs Creates local test accounts (blocked in production)
 public/                Static files such as favicon and robots.txt
 RBAC.md                Detailed role and permission rules
 ```
