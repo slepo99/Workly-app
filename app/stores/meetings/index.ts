@@ -67,7 +67,7 @@ export const useMeetingsStore = defineStore("meetings", {
         }
         this.meetings = response.meetings;
         this.page = response.page;
-        this.totalPages = response.page;
+        this.totalPages = response.totalPages;
         this.total = response.total;
       } catch (error) {
         if (controller.signal.aborted) {
