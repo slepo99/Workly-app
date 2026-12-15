@@ -152,8 +152,9 @@
     "description": "Something went wrong while processing your request. Please try again later."
   },
   "actions": {
-    "home": "Back to dashboard",
-    "contact": "Contact support"
-  }
+  "home": "Back to dashboard",
+  "login": "Sign in",
+  "contact": "Contact support"
+}
 }
 }

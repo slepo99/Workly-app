@@ -1,104 +1,107 @@
+<template>
+  <UApp :toaster="{ position: 'top-right' }" :locale="uiLocale">
+    <div class="flex min-h-screen flex-col">
+      <LayoutAppHeader v-if="authStore.isAuthenticated" />
+      <LayoutAppLoginHeader v-else />
+
+      <main class="flex flex-1 items-center justify-center px-4 py-8">
+        <UCard class="card-shadow  max-w-xl">
+          <div class="flex flex-col items-center py-6 text-center sm:py-10">
+            <div class="relative mb-6 flex items-center justify-center">
+              <span
+                class="select-none text-[8rem] leading-none font-black text-primary/10 sm:text-[11rem]"
+              >
+                {{ statusCode }}
+              </span>
+              <span
+                class="absolute flex size-20 items-center justify-center rounded-2xl bg-primary/10 text-primary"
+              >
+                <UIcon :name="icon" class="size-10" />
+              </span>
+            </div>
+
+            <UBadge color="primary" variant="subtle" class="mb-3">
+              {{ t(`errorPage.${contentKey}.badge`) }}
+            </UBadge>
+
+            <h1 class="text-2xl font-semibold sm:text-3xl">
+              {{ t(`errorPage.${contentKey}.title`) }}
+            </h1>
+
+            <p class="mt-3 max-w-md text-muted">
+              {{ t(`errorPage.${contentKey}.description`) }}
+            </p>
+
+            <code
+              v-if="isNotFound"
+              class="mt-4 max-w-full rounded-md bg-elevated px-2 py-1 text-xs break-all text-muted"
+            >
+              {{ route.path }}
+            </code>
+
+            <div class="mt-8 flex flex-wrap items-center justify-center gap-3">
+              <UButton
+                :icon="authStore.isAuthenticated ? 'i-lucide-layout-dashboard' : 'i-lucide-log-in'"
+                class="cursor-pointer"
+                @click="goTo(homeTarget)"
+              >
+                {{
+                  authStore.isAuthenticated
+                    ? t("errorPage.actions.home")
+                    : t("errorPage.actions.login")
+                }}
+              </UButton>
+
+              <UButton
+                icon="i-lucide-mail"
+                color="neutral"
+                variant="outline"
+                class="cursor-pointer"
+                @click="goTo('/contact')"
+              >
+                {{ t("errorPage.actions.contact") }}
+              </UButton>
+            </div>
+          </div>
+        </UCard>
+      </main>
+
+      <LayoutAppFooter />
+    </div>
+  </UApp>
+</template>
+
 <script setup lang="ts">
 import type { NuxtError } from "#app";
+import { en, uk } from "@nuxt/ui/locale";
+import { LOCALES } from "~/constants/locale";
 import { useAuthStore } from "~/stores/auth";
 
 const props = defineProps<{
   error: NuxtError;
 }>();
 
+const { t, locale } = useI18n();
+const route = useRoute();
 const authStore = useAuthStore();
-const { t } = useI18n();
 
-const isNotFound = computed(() => props.error.statusCode === 404);
+const uiLocale = computed(() => (locale.value === LOCALES.UK ? uk : en));
 
-const layoutName = computed(() =>
-  authStore.user ? "default" : "public",
+const statusCode = computed(() => props.error.statusCode ?? 500);
+const isNotFound = computed(() => statusCode.value === 404);
+const contentKey = computed(() => (isNotFound.value ? "notFound" : "generic"));
+const icon = computed(() =>
+  isNotFound.value ? "i-lucide-search-x" : "i-lucide-triangle-alert",
 );
 
-const pageTitle = computed(() =>
-  isNotFound.value
-    ? t("errorPage.notFound.title")
-    : t("errorPage.generic.title"),
-);
-
-const pageDescription = computed(() =>
-  isNotFound.value
-    ? t("errorPage.notFound.description")
-    : t("errorPage.generic.description"),
-);
+const homeTarget = computed(() => (authStore.isAuthenticated ? "/" : "/login"));
 
 useAppSeo({
-  title: pageTitle,
-  description: pageDescription,
+  title: () => t(`errorPage.${contentKey.value}.title`),
+  description: () => t(`errorPage.${contentKey.value}.description`),
 });
 
-function goHome() {
-  clearError({ redirect: "/" });
-}
-
-function goToContact() {
-  clearError({ redirect: "/contact" });
+function goTo(path: string) {
+  clearError({ redirect: path });
 }
 </script>
-
-<template>
-  <NuxtLayout :name="layoutName">
-    <div class="flex flex-1 items-center justify-center">
-      <UCard class="card-shadow w-full max-w-2xl">
-        <div
-          class="flex flex-col items-center px-4 py-12 text-center sm:px-8 sm:py-16"
-        >
-          <div
-            class="mb-6 flex size-16 items-center justify-center rounded-2xl bg-primary/10 text-primary"
-          >
-            <UIcon name="i-lucide-folder-search" class="size-8" />
-          </div>
-
-          <UBadge color="primary" variant="subtle">
-            {{
-              isNotFound
-                ? t("errorPage.notFound.badge")
-                : t("errorPage.generic.badge")
-            }}
-          </UBadge>
-
-          <p
-            class="mt-4 text-8xl leading-none font-bold tracking-tighter text-primary sm:text-9xl"
-            aria-hidden="true"
-          >
-            {{ error.statusCode || 500 }}
-          </p>
-
-          <h1 class="mt-6 text-2xl font-semibold sm:text-3xl">
-            {{ pageTitle }}
-          </h1>
-
-          <p class="mt-3 max-w-md text-sm leading-6 text-muted sm:text-base">
-            {{ pageDescription }}
-          </p>
-
-          <div
-            class="mt-8 flex w-full flex-col justify-center gap-3 sm:w-auto sm:flex-row"
-          >
-            <UButton
-              :label="t('errorPage.actions.home')"
-              icon="i-lucide-house"
-              color="primary"
-              class="justify-center"
-              @click="goHome"
-            />
-
-            <UButton
-              :label="t('errorPage.actions.contact')"
-              icon="i-lucide-message-circle"
-              color="neutral"
-              variant="outline"
-              class="justify-center"
-              @click="goToContact"
-            />
-          </div>
-        </div>
-      </UCard>
-    </div>
-  </NuxtLayout>
-</template>
