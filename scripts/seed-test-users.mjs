@@ -30,8 +30,13 @@ const testUsers = [
   },
 ];
 
-if (process.env.NODE_ENV === "production") {
-  console.error("Refusing to seed test users in a production environment.");
+const isProduction = process.env.NODE_ENV === "production";
+const allowedInProduction = process.env.ALLOW_SEED_TEST_USERS === "true";
+
+if (isProduction && !allowedInProduction) {
+  console.error(
+    "Refusing to seed test users in production (set ALLOW_SEED_TEST_USERS=true to allow it for a demo).",
+  );
   process.exitCode = 1;
 } else if (!process.env.DATABASE_URL) {
   console.error("DATABASE_URL is required. Set it in the root .env file.");

@@ -21,7 +21,9 @@
     "db:test:down": "docker compose -f docker-compose.test.yml down",
     "test:unit": "vitest run --project unit",
     "test:integration": "vitest run --project integration",
-    "test:client": "vitest run --project nuxt"
+    "test:client": "vitest run --project nuxt",
+    "db:migrate": "node scripts/migrate.mjs",
+    "deploy:prepare": "node scripts/migrate.mjs && node scripts/seed-test-users.mjs"
   },
   "dependencies": {
     "@nuxt/eslint": "^1.17.0",
