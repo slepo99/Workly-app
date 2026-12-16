@@ -115,9 +115,7 @@ describe("HeaderSettings", () => {
 
     expect(wrapper.find(".dropdown-stub").exists()).toBe(true);
 
-    expect(
-      wrapper.find('[data-icon="i-lucide-settings"]').exists(),
-    ).toBe(true);
+    expect(wrapper.find('[data-icon="i-lucide-settings"]').exists()).toBe(true);
   });
 
   it("renders current theme", () => {
@@ -138,9 +136,7 @@ describe("HeaderSettings", () => {
     ).toBe("ghost");
 
     expect(
-      wrapper
-        .find('[data-icon="i-lucide-monitor"]')
-        .attributes("data-variant"),
+      wrapper.find('[data-icon="i-lucide-monitor"]').attributes("data-variant"),
     ).toBe("solid");
   });
 
@@ -182,9 +178,10 @@ describe("HeaderSettings", () => {
   it("sets Ukrainian locale when UA button is clicked", async () => {
     const wrapper = mountComponent();
 
-    await wrapper.findAll("button").find(
-      (button) => button.text() === "UA",
-    )!.trigger("click");
+    await wrapper
+      .findAll("button")
+      .find((button) => button.text() === "UA")!
+      .trigger("click");
 
     expect(mocks.setLocale).toHaveBeenCalledWith("uk");
   });
@@ -192,9 +189,10 @@ describe("HeaderSettings", () => {
   it("sets English locale when EN button is clicked", async () => {
     const wrapper = mountComponent();
 
-    await wrapper.findAll("button").find(
-      (button) => button.text() === "EN",
-    )!.trigger("click");
+    await wrapper
+      .findAll("button")
+      .find((button) => button.text() === "EN")!
+      .trigger("click");
 
     expect(mocks.setLocale).toHaveBeenCalledWith("en");
   });
@@ -202,7 +200,9 @@ describe("HeaderSettings", () => {
   it("does not render profile and logout items for unauthenticated users", () => {
     const wrapper = mountComponent();
 
-    const items = wrapper.findComponent(UDropdownMenuStub).props("items") as any[][];
+    const items = wrapper
+      .findComponent(UDropdownMenuStub)
+      .props("items") as any[][];
 
     const labels = items.flat().map((item) => item.label);
 
@@ -223,7 +223,9 @@ describe("HeaderSettings", () => {
 
     const wrapper = mountComponent();
 
-    const items = wrapper.findComponent(UDropdownMenuStub).props("items") as any[][];
+    const items = wrapper
+      .findComponent(UDropdownMenuStub)
+      .props("items") as any[][];
 
     const profileItem = items[0][0];
     const logoutItem = items[2][0];
@@ -245,7 +247,9 @@ describe("HeaderSettings", () => {
 
     const wrapper = mountComponent();
 
-    const items = wrapper.findComponent(UDropdownMenuStub).props("items") as any[][];
+    const items = wrapper
+      .findComponent(UDropdownMenuStub)
+      .props("items") as any[][];
 
     expect(items[0][0].label).toBe("header.settings.profile");
     expect(items[0][0].avatar.src).toBeUndefined();
@@ -261,7 +265,9 @@ describe("HeaderSettings", () => {
 
     const wrapper = mountComponent();
 
-    const items = wrapper.findComponent(UDropdownMenuStub).props("items") as any[][];
+    const items = wrapper
+      .findComponent(UDropdownMenuStub)
+      .props("items") as any[][];
 
     items[0][0].onSelect();
 
@@ -280,7 +286,9 @@ describe("HeaderSettings", () => {
 
     const wrapper = mountComponent();
 
-    const items = wrapper.findComponent(UDropdownMenuStub).props("items") as any[][];
+    const items = wrapper
+      .findComponent(UDropdownMenuStub)
+      .props("items") as any[][];
 
     await items[2][0].onSelect();
 

@@ -182,11 +182,13 @@ describe("Meetings/EditForm", () => {
     { label: "Jane", value: "user-2" },
   ];
 
-  const mountComponent = (options: {
-    form?: MeetingUpdateModel;
-    dates?: { start: string; end: string };
-    isSaving?: boolean;
-  } = {}) => {
+  const mountComponent = (
+    options: {
+      form?: MeetingUpdateModel;
+      dates?: { start: string; end: string };
+      isSaving?: boolean;
+    } = {},
+  ) => {
     const form = reactive(options.form ?? createForm());
 
     const wrapper = mount(EditForm, {
@@ -225,9 +227,9 @@ describe("Meetings/EditForm", () => {
     const { wrapper } = mountComponent();
 
     expect(
-      wrapper.findAll(".form-field-stub").map((field) =>
-        field.attributes("data-name"),
-      ),
+      wrapper
+        .findAll(".form-field-stub")
+        .map((field) => field.attributes("data-name")),
     ).toEqual([
       "title",
       "description",
@@ -269,9 +271,7 @@ describe("Meetings/EditForm", () => {
     const inputs = wrapper.findAll("input");
 
     expect(inputs[0].element.value).toBe("Weekly planning");
-    expect(inputs[1].element.value).toBe(
-      "https://meet.example.com/weekly",
-    );
+    expect(inputs[1].element.value).toBe("https://meet.example.com/weekly");
 
     expect(wrapper.find("textarea").element.value).toBe(
       "Discuss project progress",
@@ -299,17 +299,13 @@ describe("Meetings/EditForm", () => {
   it("enables autoresize for description textarea", () => {
     const { wrapper } = mountComponent();
 
-    expect(
-      wrapper.find("textarea").attributes("data-autoresize"),
-    ).toBe("true");
+    expect(wrapper.find("textarea").attributes("data-autoresize")).toBe("true");
   });
 
   it("updates meeting URL when input changes", async () => {
     const { wrapper, form } = mountComponent();
 
-    await wrapper.findAll("input")[1].setValue(
-      "https://meet.example.com/new",
-    );
+    await wrapper.findAll("input")[1].setValue("https://meet.example.com/new");
 
     expect(form.meetingUrl).toBe("https://meet.example.com/new");
   });
@@ -376,9 +372,7 @@ describe("Meetings/EditForm", () => {
       .findComponent(UIRangeDatePickerStub)
       .vm.$emit("update:modelValue", updatedDates);
 
-    expect(wrapper.emitted("update:meetingDates")).toEqual([
-      [updatedDates],
-    ]);
+    expect(wrapper.emitted("update:meetingDates")).toEqual([[updatedDates]]);
   });
 
   it("emits closeModal when cancel button is clicked", async () => {

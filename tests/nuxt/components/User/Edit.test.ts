@@ -83,9 +83,7 @@ const UserFormStub = defineComponent({
 });
 
 describe("User/Edit", () => {
-  const createUser = (
-    overrides: Partial<UserModel> = {},
-  ): UserModel => ({
+  const createUser = (overrides: Partial<UserModel> = {}): UserModel => ({
     id: "user-1",
     name: "John Doe",
     email: "john@example.com",
@@ -176,13 +174,13 @@ describe("User/Edit", () => {
       isOpen: true,
     });
 
-    expect(
-      closed.wrapper.find(".modal-stub").attributes("data-open"),
-    ).toBe("false");
+    expect(closed.wrapper.find(".modal-stub").attributes("data-open")).toBe(
+      "false",
+    );
 
-    expect(
-      opened.wrapper.find(".modal-stub").attributes("data-open"),
-    ).toBe("true");
+    expect(opened.wrapper.find(".modal-stub").attributes("data-open")).toBe(
+      "true",
+    );
   });
 
   it("passes user reference and updated callback to useUserEdit", () => {
@@ -216,9 +214,7 @@ describe("User/Edit", () => {
   it("renders UserForm inside modal body", () => {
     const { wrapper } = mountComponent();
 
-    expect(
-      wrapper.find(".modal-body .user-form-stub").exists(),
-    ).toBe(true);
+    expect(wrapper.find(".modal-body .user-form-stub").exists()).toBe(true);
   });
 
   it("passes user and form data to UserForm", () => {
@@ -237,9 +233,9 @@ describe("User/Edit", () => {
       isImageRemoved: true,
     });
 
-    expect(
-      wrapper.findComponent(UserFormStub).props("isImageRemoved"),
-    ).toBe(true);
+    expect(wrapper.findComponent(UserFormStub).props("isImageRemoved")).toBe(
+      true,
+    );
   });
 
   it("passes saving state to UserForm", () => {
@@ -247,9 +243,7 @@ describe("User/Edit", () => {
       isSaving: true,
     });
 
-    expect(
-      wrapper.findComponent(UserFormStub).props("isSaving"),
-    ).toBe(true);
+    expect(wrapper.findComponent(UserFormStub).props("isSaving")).toBe(true);
   });
 
   it("calls resetForm when modal is entered", async () => {
@@ -263,9 +257,7 @@ describe("User/Edit", () => {
   it("calls removeImage when UserForm emits removeImage", async () => {
     const { wrapper, state } = mountComponent();
 
-    await wrapper
-      .findComponent(UserFormStub)
-      .vm.$emit("removeImage");
+    await wrapper.findComponent(UserFormStub).vm.$emit("removeImage");
 
     expect(state.removeImage).toHaveBeenCalledOnce();
   });
@@ -273,35 +265,23 @@ describe("User/Edit", () => {
   it("calls saveUser when UserForm emits editUser", async () => {
     const { wrapper, state } = mountComponent();
 
-    await wrapper
-      .findComponent(UserFormStub)
-      .vm.$emit("editUser");
+    await wrapper.findComponent(UserFormStub).vm.$emit("editUser");
 
     expect(state.saveUser).toHaveBeenCalledOnce();
   });
 
   it("closes modal when UserForm emits closeModal", async () => {
-    const { wrapper, state } = mountComponent(
-      createUser(),
-      { isOpen: true },
-    );
+    const { wrapper, state } = mountComponent(createUser(), { isOpen: true });
 
-    await wrapper
-      .findComponent(UserFormStub)
-      .vm.$emit("closeModal");
+    await wrapper.findComponent(UserFormStub).vm.$emit("closeModal");
 
     expect(state.isOpen.value).toBe(false);
   });
 
   it("updates open state when modal emits update:open", async () => {
-    const { wrapper, state } = mountComponent(
-      createUser(),
-      { isOpen: true },
-    );
+    const { wrapper, state } = mountComponent(createUser(), { isOpen: true });
 
-    await wrapper
-      .findComponent(UModalStub)
-      .vm.$emit("update:open", false);
+    await wrapper.findComponent(UModalStub).vm.$emit("update:open", false);
 
     expect(state.isOpen.value).toBe(false);
   });

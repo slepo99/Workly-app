@@ -87,11 +87,7 @@ const MeetingsEditFormStub = {
     selectMembersItems: Array,
     isSaving: Boolean,
   },
-  emits: [
-    "update:meetingDates",
-    "editMeeting",
-    "closeModal",
-  ],
+  emits: ["update:meetingDates", "editMeeting", "closeModal"],
   template: `
     <div
       class="edit-form-stub"
@@ -151,10 +147,7 @@ describe("Meetings/EditModal", () => {
     ...overrides,
   });
 
-  const createComposableState = (
-    meeting: MeetingModel,
-    isSaving = false,
-  ) => ({
+  const createComposableState = (meeting: MeetingModel, isSaving = false) => ({
     form: reactive({
       title: meeting.title,
       description: meeting.description,
@@ -180,10 +173,7 @@ describe("Meetings/EditModal", () => {
       isSaving?: boolean;
     } = {},
   ) => {
-    const state = createComposableState(
-      meeting,
-      options.isSaving ?? false,
-    );
+    const state = createComposableState(meeting, options.isSaving ?? false);
 
     let composableArgs: any[] = [];
 
@@ -277,9 +267,7 @@ describe("Meetings/EditModal", () => {
   it("renders MeetingsEditForm inside modal body", () => {
     const { wrapper } = mountComponent();
 
-    expect(
-      wrapper.find(".modal-body .edit-form-stub").exists(),
-    ).toBe(true);
+    expect(wrapper.find(".modal-body .edit-form-stub").exists()).toBe(true);
   });
 
   it("passes form data and schema to MeetingsEditForm", () => {
@@ -296,9 +284,7 @@ describe("Meetings/EditModal", () => {
 
     const form = wrapper.findComponent(MeetingsEditFormStub);
 
-    expect(form.props("selectStatusItems")).toEqual(
-      mocks.meetingStatuses,
-    );
+    expect(form.props("selectStatusItems")).toEqual(mocks.meetingStatuses);
   });
 
   it("passes members to MeetingsEditForm", () => {

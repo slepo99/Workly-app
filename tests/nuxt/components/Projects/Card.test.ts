@@ -114,9 +114,7 @@ describe("Projects/Card", () => {
     const wrapper = mountComponent();
 
     expect(wrapper.text()).toContain("Workly");
-    expect(wrapper.text()).toContain(
-      "Project management application",
-    );
+    expect(wrapper.text()).toContain("Project management application");
   });
 
   it("renders project image when image is provided", () => {
@@ -139,9 +137,7 @@ describe("Projects/Card", () => {
     expect(wrapper.find(".card-header img").exists()).toBe(false);
 
     expect(
-      wrapper
-        .find(".card-header .icon-stub")
-        .attributes("data-name"),
+      wrapper.find(".card-header .icon-stub").attributes("data-name"),
     ).toBe("i-lucide-image");
   });
 

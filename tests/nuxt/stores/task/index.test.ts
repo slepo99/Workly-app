@@ -1,4 +1,3 @@
-
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { createPinia, setActivePinia } from "pinia";
 import { mockNuxtImport } from "@nuxt/test-utils/runtime";
@@ -7,7 +6,11 @@ import { useTaskStore } from "~/stores/task";
 import { ROLES } from "~/constants/roles";
 import { TASK_STATUSES } from "~/constants/taskStatuses";
 
-import type { TasksModel, TaskLogModel, TaskCommentModel } from "~/composables/api/useTasksApi/types";
+import type {
+  TasksModel,
+  TaskLogModel,
+  TaskCommentModel,
+} from "~/composables/api/useTasksApi/types";
 import type { ProjectModel } from "~/composables/api/useProjectsApi/types";
 import type { ProjectMemberModel } from "~/composables/api/useProjectMembersApi/types";
 

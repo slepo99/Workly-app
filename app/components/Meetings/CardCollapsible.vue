@@ -6,7 +6,11 @@
     <div class="flex gap-3 items-center bg-elevated p-3 sm:gap-4 sm:p-4">
       <UIIndicator
         :indicator="!isDateExpired(meeting.endAt)"
-        :tooltip="!isDateExpired(meeting.endAt) ? t('meetings.card.upcoming') : t('meetings.card.overdue')"
+        :tooltip="
+          !isDateExpired(meeting.endAt)
+            ? t('meetings.card.upcoming')
+            : t('meetings.card.overdue')
+        "
       />
 
       <div
@@ -85,7 +89,9 @@
               />
               <template #content>
                 <div class="p-5">
-                  <h2 class="text-lg font-semibold">{{ t("meetings.card.deleteTitle") }}</h2>
+                  <h2 class="text-lg font-semibold">
+                    {{ t("meetings.card.deleteTitle") }}
+                  </h2>
                   <p class="mt-2 text-sm text-muted">
                     {{ t("meetings.card.deleteDescription") }}
                   </p>
@@ -109,7 +115,9 @@
 
             <UTooltip
               v-model:open="tooltipOpen"
-              :text="copied ? t('meetings.card.copied') : t('meetings.card.copyLink')"
+              :text="
+                copied ? t('meetings.card.copied') : t('meetings.card.copyLink')
+              "
               :delay-duration="0"
             >
               <UButton
@@ -238,12 +246,8 @@ const { copy, copied } = useClipboard();
 const tooltipOpen = ref(false);
 const meetingRef = toRef(props, "meeting");
 
-const {
-  getMeetingCreator,
-  isDeleting,
-  isDeleteModalOpen,
-  onRemoveMeeting,
-} = useCardCollapsible(meetingRef, () => emit("meetingUpdated"));
+const { getMeetingCreator, isDeleting, isDeleteModalOpen, onRemoveMeeting } =
+  useCardCollapsible(meetingRef, () => emit("meetingUpdated"));
 
 async function copyMeetingUrl(url: string) {
   await copy(url);
@@ -251,7 +255,6 @@ async function copyMeetingUrl(url: string) {
 }
 
 const isOpen = ref(false);
-
 </script>
 
 <style scoped></style>

@@ -200,9 +200,7 @@ describe("Project/MembersTable", () => {
 
     expect(result.type).toBe("div");
     expect(result.props.role).toBe("img");
-    expect(result.props["aria-label"]).toBe(
-      "project.members.table.noAvatar",
-    );
+    expect(result.props["aria-label"]).toBe("project.members.table.noAvatar");
   });
 
   it("renders member name", () => {
@@ -390,15 +388,15 @@ describe("Project/MembersTable", () => {
     expect(result.type).toBe("div");
     expect(result.children).toHaveLength(2);
 
-    expect(
-      (result.children[0].type as { __name?: string }).__name,
-    ).toBe("UButton");
+    expect((result.children[0].type as { __name?: string }).__name).toBe(
+      "UButton",
+    );
 
     expect(result.children[0].props.icon).toBe("i-lucide-eye");
 
-    expect(
-      (result.children[1].type as { __name?: string }).__name,
-    ).toBe("UButton");
+    expect((result.children[1].type as { __name?: string }).__name).toBe(
+      "UButton",
+    );
 
     expect(result.children[1].props.icon).toBe("i-lucide-trash-2");
   });

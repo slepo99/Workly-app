@@ -150,9 +150,7 @@ const UIconStub = defineComponent({
 });
 
 describe("Tasks/ProjectGroup", () => {
-  const createTask = (
-    overrides: Partial<TasksModel> = {},
-  ): TasksModel => ({
+  const createTask = (overrides: Partial<TasksModel> = {}): TasksModel => ({
     id: "task-1",
     projectId: "project-1",
     title: "Implement dashboard",
@@ -217,9 +215,7 @@ describe("Tasks/ProjectGroup", () => {
   beforeEach(() => {
     vi.clearAllMocks();
 
-    mocks.getTaskStatusLabel.mockImplementation(
-      (status) => `status:${status}`,
-    );
+    mocks.getTaskStatusLabel.mockImplementation((status) => `status:${status}`);
 
     mocks.getTaskStatusBageColor.mockImplementation(
       (status) => `color:${status}`,
@@ -393,9 +389,9 @@ describe("Tasks/ProjectGroup", () => {
       "false",
     );
 
-    expect(
-      wrapper.find('[data-icon="i-lucide-chevron-down"]').exists(),
-    ).toBe(true);
+    expect(wrapper.find('[data-icon="i-lucide-chevron-down"]').exists()).toBe(
+      true,
+    );
   });
 
   it("navigates to task when task row is clicked", async () => {
@@ -409,8 +405,8 @@ describe("Tasks/ProjectGroup", () => {
   it("renders deadline icon when task has an end date", () => {
     const wrapper = mountComponent();
 
-    expect(
-      wrapper.find('[data-name="i-lucide-calendar-clock"]').exists(),
-    ).toBe(true);
+    expect(wrapper.find('[data-name="i-lucide-calendar-clock"]').exists()).toBe(
+      true,
+    );
   });
 });

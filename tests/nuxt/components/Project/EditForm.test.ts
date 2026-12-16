@@ -164,12 +164,14 @@ describe("Project/EditForm", () => {
     { label: "Cancelled", value: "cancelled" },
   ];
 
-  const mountComponent = (options: {
-    form?: EditProjectFormModel;
-    projectImage?: string | null;
-    isImageRemoved?: boolean;
-    isSaving?: boolean;
-  } = {}) => {
+  const mountComponent = (
+    options: {
+      form?: EditProjectFormModel;
+      projectImage?: string | null;
+      isImageRemoved?: boolean;
+      isSaving?: boolean;
+    } = {},
+  ) => {
     const form = reactive(options.form ?? createForm());
 
     const wrapper = mount(EditForm, {
@@ -208,9 +210,9 @@ describe("Project/EditForm", () => {
     const { wrapper } = mountComponent();
 
     expect(
-      wrapper.findAll(".form-field-stub").map((field) =>
-        field.attributes("data-name"),
-      ),
+      wrapper
+        .findAll(".form-field-stub")
+        .map((field) => field.attributes("data-name")),
     ).toEqual(["name", "description", "status", "image"]);
   });
 
@@ -265,9 +267,7 @@ describe("Project/EditForm", () => {
   it("enables autoresize for description textarea", () => {
     const { wrapper } = mountComponent();
 
-    expect(
-      wrapper.find("textarea").attributes("data-autoresize"),
-    ).toBe("true");
+    expect(wrapper.find("textarea").attributes("data-autoresize")).toBe("true");
   });
 
   it("passes project statuses to select", () => {
@@ -342,9 +342,7 @@ describe("Project/EditForm", () => {
       type: "image/png",
     });
 
-    wrapper
-      .findComponent(UFileUploadStub)
-      .vm.$emit("update:modelValue", file);
+    wrapper.findComponent(UFileUploadStub).vm.$emit("update:modelValue", file);
 
     expect(toRaw(form.image)).toBe(file);
   });
@@ -360,9 +358,7 @@ describe("Project/EditForm", () => {
 
     expect(removeButton).toBeDefined();
 
-    expect(removeButton!.attributes("data-icon")).toBe(
-      "i-lucide-trash-2",
-    );
+    expect(removeButton!.attributes("data-icon")).toBe("i-lucide-trash-2");
 
     await removeButton!.trigger("click");
 

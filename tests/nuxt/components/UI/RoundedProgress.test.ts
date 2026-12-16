@@ -53,9 +53,9 @@ describe("RoundedProgress", () => {
     const progressCircle = wrapper.findAll("circle")[1];
     const circumference = 2 * Math.PI * 39;
 
-    expect(
-      Number(progressCircle.attributes("stroke-dashoffset")),
-    ).toBeCloseTo(circumference / 2);
+    expect(Number(progressCircle.attributes("stroke-dashoffset"))).toBeCloseTo(
+      circumference / 2,
+    );
   });
 
   it("sets offset to full circumference for zero percent", () => {
@@ -68,9 +68,9 @@ describe("RoundedProgress", () => {
     const progressCircle = wrapper.findAll("circle")[1];
     const circumference = 2 * Math.PI * 39;
 
-    expect(
-      Number(progressCircle.attributes("stroke-dashoffset")),
-    ).toBeCloseTo(circumference);
+    expect(Number(progressCircle.attributes("stroke-dashoffset"))).toBeCloseTo(
+      circumference,
+    );
   });
 
   it("sets offset to zero for 100 percent", () => {
@@ -82,9 +82,9 @@ describe("RoundedProgress", () => {
 
     const progressCircle = wrapper.findAll("circle")[1];
 
-    expect(
-      Number(progressCircle.attributes("stroke-dashoffset")),
-    ).toBeCloseTo(0);
+    expect(Number(progressCircle.attributes("stroke-dashoffset"))).toBeCloseTo(
+      0,
+    );
   });
 
   it("clamps progress below zero", () => {
@@ -97,9 +97,9 @@ describe("RoundedProgress", () => {
     const progressCircle = wrapper.findAll("circle")[1];
     const circumference = 2 * Math.PI * 39;
 
-    expect(
-      Number(progressCircle.attributes("stroke-dashoffset")),
-    ).toBeCloseTo(circumference);
+    expect(Number(progressCircle.attributes("stroke-dashoffset"))).toBeCloseTo(
+      circumference,
+    );
 
     expect(progressCircle.classes()).toContain("text-error");
   });
@@ -113,9 +113,9 @@ describe("RoundedProgress", () => {
 
     const progressCircle = wrapper.findAll("circle")[1];
 
-    expect(
-      Number(progressCircle.attributes("stroke-dashoffset")),
-    ).toBeCloseTo(0);
+    expect(Number(progressCircle.attributes("stroke-dashoffset"))).toBeCloseTo(
+      0,
+    );
 
     expect(progressCircle.classes()).toContain("text-success");
   });

@@ -2,7 +2,11 @@ import { createApp, createRouter, toNodeListener } from "h3";
 import { createServer, type Server } from "node:http";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { createJwt } from "~~/server/utils/jwt";
-import { addProjectMember, assignTask, createTestUser } from "./helpers/factories";
+import {
+  addProjectMember,
+  assignTask,
+  createTestUser,
+} from "./helpers/factories";
 import docs from "~~/server/routes/docs.get";
 import openapiJson from "~~/server/routes/api-docs/openapi.json";
 
@@ -10,7 +14,10 @@ import openapiJson from "~~/server/routes/api-docs/openapi.json";
 // tests exercise HTTP parsing, route params, auth, services, and PostgreSQL.
 const handlers = (
   import.meta as unknown as {
-    glob: (pattern: string, options: { eager: true }) => Record<string, unknown>;
+    glob: (
+      pattern: string,
+      options: { eager: true },
+    ) => Record<string, unknown>;
   }
 ).glob("../../server/api/**/*.ts", { eager: true });
 const router = createRouter();
@@ -41,7 +48,8 @@ beforeAll(async () => {
   server = createServer(toNodeListener(app));
   await new Promise<void>((resolve) => server.listen(0, "127.0.0.1", resolve));
   const address = server.address();
-  if (!address || typeof address === "string") throw new Error("No server address");
+  if (!address || typeof address === "string")
+    throw new Error("No server address");
   baseUrl = `http://127.0.0.1:${address.port}`;
 });
 
@@ -51,7 +59,12 @@ afterAll(async () => {
   );
 });
 
-async function request(path: string, method = "GET", cookie?: string, body?: unknown) {
+async function request(
+  path: string,
+  method = "GET",
+  cookie?: string,
+  body?: unknown,
+) {
   return fetch(`${baseUrl}${path}`, {
     method,
     headers: {
@@ -78,49 +91,94 @@ describe("API route coverage", () => {
 
   it("discovers and mounts the complete server API", () => {
     expect(routes.length).toBeGreaterThanOrEqual(40);
-    expect(new Set(routes.map(({ method, path }) => `${method} ${path}`)).size)
-      .toBe(routes.length);
+    expect(
+      new Set(routes.map(({ method, path }) => `${method} ${path}`)).size,
+    ).toBe(routes.length);
   });
 
   it.each(
-    routes.filter(({ path, method }) =>
-      !["/api/auth/register", "/api/auth/login", "/api/auth/logout"].includes(path) || method !== "POST",
+    routes.filter(
+      ({ path, method }) =>
+        !["/api/auth/register", "/api/auth/login", "/api/auth/logout"].includes(
+          path,
+        ) || method !== "POST",
     ),
   )("$method $path requires authentication", async ({ method, path }) => {
-    const response = await request(path.replace(/:[^/]+/g, "00000000-0000-0000-0000-000000000001"), method);
+    const response = await request(
+      path.replace(/:[^/]+/g, "00000000-0000-0000-0000-000000000001"),
+      method,
+    );
     expect(response.status).toBe(401);
   });
 
   it("enforces role restrictions and permits authorized project and task CRUD", async () => {
     const worker = await createTestUser({ role: "worker" });
     const manager = await createTestUser({ role: "manager" });
-    const workerToken = await createJwt({ userId: worker.id, role: worker.role });
-    const managerToken = await createJwt({ userId: manager.id, role: manager.role });
+    const workerToken = await createJwt({
+      userId: worker.id,
+      role: worker.role,
+    });
+    const managerToken = await createJwt({
+      userId: manager.id,
+      role: manager.role,
+    });
 
-    const forbidden = await request("/api/projects", "POST", `auth_token=${workerToken}`, { name: "Forbidden" });
+    const forbidden = await request(
+      "/api/projects",
+      "POST",
+      `auth_token=${workerToken}`,
+      { name: "Forbidden" },
+    );
     expect(forbidden.status).toBe(403);
 
-    const createdProject = await request("/api/projects", "POST", `auth_token=${managerToken}`, {
-      name: "Integration project", description: "Created over HTTP",
-    });
+    const createdProject = await request(
+      "/api/projects",
+      "POST",
+      `auth_token=${managerToken}`,
+      {
+        name: "Integration project",
+        description: "Created over HTTP",
+      },
+    );
     expect(createdProject.status).toBe(200);
     const project = await createdProject.json();
     await addProjectMember(project.id, worker.id);
 
-    const createdTask = await request("/api/tasks", "POST", `auth_token=${managerToken}`, {
-      title: "Integration task", projectId: project.id,
-    });
+    const createdTask = await request(
+      "/api/tasks",
+      "POST",
+      `auth_token=${managerToken}`,
+      {
+        title: "Integration task",
+        projectId: project.id,
+      },
+    );
     expect(createdTask.status).toBe(200);
     const task = await createdTask.json();
     await assignTask(task.id, worker.id);
 
-    const fetchedTask = await request(`/api/tasks/${task.id}`, "GET", `auth_token=${workerToken}`);
+    const fetchedTask = await request(
+      `/api/tasks/${task.id}`,
+      "GET",
+      `auth_token=${workerToken}`,
+    );
     expect(fetchedTask.status).toBe(200);
-    expect(await fetchedTask.json()).toMatchObject({ id: task.id, title: "Integration task" });
+    expect(await fetchedTask.json()).toMatchObject({
+      id: task.id,
+      title: "Integration task",
+    });
 
-    const deletedTask = await request(`/api/tasks/${task.id}`, "DELETE", `auth_token=${managerToken}`);
+    const deletedTask = await request(
+      `/api/tasks/${task.id}`,
+      "DELETE",
+      `auth_token=${managerToken}`,
+    );
     expect(deletedTask.status).toBe(200);
-    const deletedProject = await request(`/api/projects/${project.id}`, "DELETE", `auth_token=${managerToken}`);
+    const deletedProject = await request(
+      `/api/projects/${project.id}`,
+      "DELETE",
+      `auth_token=${managerToken}`,
+    );
     expect(deletedProject.status).toBe(200);
   });
 
@@ -129,9 +187,23 @@ describe("API route coverage", () => {
     const token = await createJwt({ userId: user.id, role: user.role });
     const cookie = `auth_token=${token}`;
 
-    for (const path of ["/api/roles", "/api/users", "/api/users/stats", "/api/projects", "/api/projects/available", "/api/tasks", "/api/tasks/grouped", "/api/meetings", "/api/project-members", "/api/dashboard/stats", "/api/dashboard/tasks"]) {
+    for (const path of [
+      "/api/roles",
+      "/api/users",
+      "/api/users/stats",
+      "/api/projects",
+      "/api/projects/available",
+      "/api/tasks",
+      "/api/tasks/grouped",
+      "/api/meetings",
+      "/api/project-members",
+      "/api/dashboard/stats",
+      "/api/dashboard/tasks",
+    ]) {
       const response = await request(path, "GET", cookie);
-      expect(response.status, `${path} returned ${await response.text()}`).toBe(200);
+      expect(response.status, `${path} returned ${await response.text()}`).toBe(
+        200,
+      );
     }
   });
 
@@ -150,17 +222,29 @@ describe("API route coverage", () => {
     const task = await taskResponse.json();
 
     const commentResponse = await request(
-      `/api/tasks/${task.id}/comments`, "POST", cookie, { content: "  First comment  " },
+      `/api/tasks/${task.id}/comments`,
+      "POST",
+      cookie,
+      { content: "  First comment  " },
     );
     expect(commentResponse.status).toBe(200);
     const comment = await commentResponse.json();
     expect(comment.content).toBe("First comment");
 
-    const commentsResponse = await request(`/api/tasks/${task.id}/comments`, "GET", cookie);
-    expect(await commentsResponse.json()).toEqual([expect.objectContaining({ id: comment.id })]);
+    const commentsResponse = await request(
+      `/api/tasks/${task.id}/comments`,
+      "GET",
+      cookie,
+    );
+    expect(await commentsResponse.json()).toEqual([
+      expect.objectContaining({ id: comment.id }),
+    ]);
 
     const editComment = await request(
-      `/api/tasks/${task.id}/comments/${comment.id}`, "PATCH", cookie, { content: "Edited" },
+      `/api/tasks/${task.id}/comments/${comment.id}`,
+      "PATCH",
+      cookie,
+      { content: "Edited" },
     );
     expect(editComment.status).toBe(200);
     expect(await editComment.json()).toMatchObject({ content: "Edited" });
@@ -174,16 +258,29 @@ describe("API route coverage", () => {
     expect(meetingResponse.status).toBe(200);
     const meeting = await meetingResponse.json();
 
-    const updateMeeting = await request(`/api/meetings/${meeting.id}`, "PATCH", cookie, {
+    const updateMeeting = await request(
+      `/api/meetings/${meeting.id}`,
+      "PATCH",
+      cookie,
+      {
+        title: "Updated planning",
+      },
+    );
+    expect(updateMeeting.status).toBe(200);
+    expect(await updateMeeting.json()).toMatchObject({
       title: "Updated planning",
     });
-    expect(updateMeeting.status).toBe(200);
-    expect(await updateMeeting.json()).toMatchObject({ title: "Updated planning" });
 
     const deleteComment = await request(
-      `/api/tasks/${task.id}/comments/${comment.id}`, "DELETE", cookie,
+      `/api/tasks/${task.id}/comments/${comment.id}`,
+      "DELETE",
+      cookie,
     );
-    const deleteMeeting = await request(`/api/meetings/${meeting.id}`, "DELETE", cookie);
+    const deleteMeeting = await request(
+      `/api/meetings/${meeting.id}`,
+      "DELETE",
+      cookie,
+    );
     expect(deleteComment.status).toBe(200);
     expect(deleteMeeting.status).toBe(200);
   });
@@ -202,7 +299,10 @@ describe("API route coverage", () => {
     const created = await createdResponse.json();
 
     const fetched = await request(`/api/users/${created.id}`, "GET", cookie);
-    expect(await fetched.json()).toMatchObject({ name: "Managed user", position: "Designer" });
+    expect(await fetched.json()).toMatchObject({
+      name: "Managed user",
+      position: "Designer",
+    });
 
     const updated = await request(`/api/users/${created.id}`, "PATCH", cookie, {
       name: "Updated user",
@@ -218,16 +318,31 @@ describe("API route coverage", () => {
   it("covers project membership, nested project resources, task assignment, updates, and logs", async () => {
     const manager = await createTestUser({ role: "manager" });
     const worker = await createTestUser({ role: "worker" });
-    const managerToken = await createJwt({ userId: manager.id, role: manager.role });
-    const workerToken = await createJwt({ userId: worker.id, role: worker.role });
+    const managerToken = await createJwt({
+      userId: manager.id,
+      role: manager.role,
+    });
+    const workerToken = await createJwt({
+      userId: worker.id,
+      role: worker.role,
+    });
     const managerCookie = `auth_token=${managerToken}`;
     const workerCookie = `auth_token=${workerToken}`;
 
-    const projectResponse = await request("/api/projects", "POST", managerCookie, {
-      name: "Membership project",
-    });
+    const projectResponse = await request(
+      "/api/projects",
+      "POST",
+      managerCookie,
+      {
+        name: "Membership project",
+      },
+    );
     const project = await projectResponse.json();
-    const projectDetails = await request(`/api/projects/${project.id}`, "GET", managerCookie);
+    const projectDetails = await request(
+      `/api/projects/${project.id}`,
+      "GET",
+      managerCookie,
+    );
     expect(projectDetails.status).toBe(200);
     expect(await projectDetails.json()).toMatchObject({ id: project.id });
     const added = await request("/api/project-members", "POST", managerCookie, {
@@ -237,120 +352,240 @@ describe("API route coverage", () => {
     expect(added.status).toBe(200);
     const membership = (await added.json())[0];
 
-    const datedTaskResponse = await request("/api/tasks", "POST", managerCookie, {
-      projectId: project.id,
-      title: "Task with initial assignee",
-      assigneeIds: [worker.id],
-      startDate: "2026-12-01T00:00:00.000Z",
-      endDate: "2026-12-10T00:00:00.000Z",
-    });
+    const datedTaskResponse = await request(
+      "/api/tasks",
+      "POST",
+      managerCookie,
+      {
+        projectId: project.id,
+        title: "Task with initial assignee",
+        assigneeIds: [worker.id],
+        startDate: "2026-12-01T00:00:00.000Z",
+        endDate: "2026-12-10T00:00:00.000Z",
+      },
+    );
     expect(datedTaskResponse.status).toBe(200);
     const datedTask = await datedTaskResponse.json();
-    expect(datedTask.assignees).toEqual(expect.arrayContaining([
-      expect.objectContaining({ id: worker.id }),
-    ]));
+    expect(datedTask.assignees).toEqual(
+      expect.arrayContaining([expect.objectContaining({ id: worker.id })]),
+    );
 
     const outsider = await createTestUser({ role: "worker" });
-    const invalidAssigneeTask = await request("/api/tasks", "POST", managerCookie, {
-      projectId: project.id,
-      title: "Invalid assignee",
-      assigneeIds: [outsider.id],
-    });
+    const invalidAssigneeTask = await request(
+      "/api/tasks",
+      "POST",
+      managerCookie,
+      {
+        projectId: project.id,
+        title: "Invalid assignee",
+        assigneeIds: [outsider.id],
+      },
+    );
     expect(invalidAssigneeTask.status).toBe(400);
 
-    const memberList = await request(`/api/projects/${project.id}/members`, "GET", managerCookie);
+    const memberList = await request(
+      `/api/projects/${project.id}/members`,
+      "GET",
+      managerCookie,
+    );
     expect(memberList.status).toBe(200);
     const projectMemberRows = await memberList.json();
-    expect(projectMemberRows).toEqual(expect.arrayContaining([
-      expect.objectContaining({ user: expect.objectContaining({ id: worker.id }) }),
-    ]));
+    expect(projectMemberRows).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({
+          user: expect.objectContaining({ id: worker.id }),
+        }),
+      ]),
+    );
 
-    const availableUsers = await request(`/api/projects/${project.id}/available-users`, "GET", managerCookie);
+    const availableUsers = await request(
+      `/api/projects/${project.id}/available-users`,
+      "GET",
+      managerCookie,
+    );
     expect(availableUsers.status).toBe(200);
     const availableUserRows = await availableUsers.json();
-    expect(availableUserRows.some((row: { id: string }) => row.id === worker.id)).toBe(false);
+    expect(
+      availableUserRows.some((row: { id: string }) => row.id === worker.id),
+    ).toBe(false);
 
-    const projectUpdated = await request(`/api/projects/${project.id}`, "PATCH", managerCookie, {
+    const projectUpdated = await request(
+      `/api/projects/${project.id}`,
+      "PATCH",
+      managerCookie,
+      {
+        description: "Updated through HTTP",
+      },
+    );
+    expect(projectUpdated.status).toBe(200);
+    expect(await projectUpdated.json()).toMatchObject({
       description: "Updated through HTTP",
     });
-    expect(projectUpdated.status).toBe(200);
-    expect(await projectUpdated.json()).toMatchObject({ description: "Updated through HTTP" });
 
     const taskResponse = await request("/api/tasks", "POST", managerCookie, {
-      projectId: project.id, title: "Assigned task",
+      projectId: project.id,
+      title: "Assigned task",
     });
     const task = await taskResponse.json();
-    const assign = await request(`/api/tasks/${task.id}/assignees`, "POST", managerCookie, {
-      userId: worker.id,
-    });
+    const assign = await request(
+      `/api/tasks/${task.id}/assignees`,
+      "POST",
+      managerCookie,
+      {
+        userId: worker.id,
+      },
+    );
     expect(assign.status).toBe(200);
 
-    const assignees = await request(`/api/tasks/${task.id}/assignees`, "GET", workerCookie);
-    expect(await assignees.json()).toEqual(expect.arrayContaining([
-      expect.objectContaining({ id: worker.id }),
-    ]));
+    const assignees = await request(
+      `/api/tasks/${task.id}/assignees`,
+      "GET",
+      workerCookie,
+    );
+    expect(await assignees.json()).toEqual(
+      expect.arrayContaining([expect.objectContaining({ id: worker.id })]),
+    );
 
-    const workerUpdate = await request(`/api/tasks/${task.id}`, "PATCH", workerCookie, {
-      status: "in_progress",
-    });
+    const workerUpdate = await request(
+      `/api/tasks/${task.id}`,
+      "PATCH",
+      workerCookie,
+      {
+        status: "in_progress",
+      },
+    );
     expect(workerUpdate.status).toBe(200);
 
-    const managerUpdate = await request(`/api/tasks/${task.id}`, "PATCH", managerCookie, {
-      title: "Renamed task",
-      assigneeIds: [],
-    });
+    const managerUpdate = await request(
+      `/api/tasks/${task.id}`,
+      "PATCH",
+      managerCookie,
+      {
+        title: "Renamed task",
+        assigneeIds: [],
+      },
+    );
     expect(managerUpdate.status).toBe(200);
     expect(await managerUpdate.json()).toMatchObject({ title: "Renamed task" });
 
-    const projectTasks = await request(`/api/projects/${project.id}/tasks`, "GET", managerCookie);
+    const projectTasks = await request(
+      `/api/projects/${project.id}/tasks`,
+      "GET",
+      managerCookie,
+    );
     expect(projectTasks.status).toBe(200);
-    const workerProjects = await request("/api/projects/available", "GET", workerCookie);
+    const workerProjects = await request(
+      "/api/projects/available",
+      "GET",
+      workerCookie,
+    );
     expect(workerProjects.status).toBe(200);
-    expect((await workerProjects.json()).some((row: { id: string }) => row.id === project.id)).toBe(true);
-    const logs = await request(`/api/tasks/${task.id}/logs`, "GET", managerCookie);
+    expect(
+      (await workerProjects.json()).some(
+        (row: { id: string }) => row.id === project.id,
+      ),
+    ).toBe(true);
+    const logs = await request(
+      `/api/tasks/${task.id}/logs`,
+      "GET",
+      managerCookie,
+    );
     expect(logs.status).toBe(200);
     expect((await logs.json()).length).toBeGreaterThan(0);
-    const grouped = await request(`/api/users/${worker.id}/grouped-tasks`, "GET", managerCookie);
+    const grouped = await request(
+      `/api/users/${worker.id}/grouped-tasks`,
+      "GET",
+      managerCookie,
+    );
     expect(grouped.status).toBe(200);
-    const workerGrouped = await request("/api/tasks/grouped", "GET", workerCookie);
+    const workerGrouped = await request(
+      "/api/tasks/grouped",
+      "GET",
+      workerCookie,
+    );
     expect(workerGrouped.status).toBe(200);
     const workerTaskList = await request("/api/tasks", "GET", workerCookie);
     expect(workerTaskList.status).toBe(200);
-    expect((await workerTaskList.json()).tasks).toEqual(expect.arrayContaining([
-      expect.objectContaining({ id: datedTask.id }),
-    ]));
-    const personalStats = await request(`/api/users/${worker.id}/personal-stats`, "GET", managerCookie);
+    expect((await workerTaskList.json()).tasks).toEqual(
+      expect.arrayContaining([expect.objectContaining({ id: datedTask.id })]),
+    );
+    const personalStats = await request(
+      `/api/users/${worker.id}/personal-stats`,
+      "GET",
+      managerCookie,
+    );
     expect(personalStats.status).toBe(200);
-    const workerDashboard = await request("/api/dashboard/stats", "GET", workerCookie);
+    const workerDashboard = await request(
+      "/api/dashboard/stats",
+      "GET",
+      workerCookie,
+    );
     expect(workerDashboard.status).toBe(200);
-    const managerDashboardTasks = await request("/api/dashboard/tasks", "GET", managerCookie);
+    const managerDashboardTasks = await request(
+      "/api/dashboard/tasks",
+      "GET",
+      managerCookie,
+    );
     expect(managerDashboardTasks.status).toBe(200);
 
     await request(`/api/tasks/${task.id}/assignees`, "POST", managerCookie, {
       userId: worker.id,
     });
     const removeAssignment = await request(
-      `/api/tasks/${task.id}/assignees/${worker.id}`, "DELETE", managerCookie,
+      `/api/tasks/${task.id}/assignees/${worker.id}`,
+      "DELETE",
+      managerCookie,
     );
     expect(removeAssignment.status).toBe(200);
-    const noLongerAssigned = await request(`/api/tasks/${task.id}`, "GET", workerCookie);
+    const noLongerAssigned = await request(
+      `/api/tasks/${task.id}`,
+      "GET",
+      workerCookie,
+    );
     expect(noLongerAssigned.status).toBe(404);
-    const secondProjectResponse = await request("/api/projects", "POST", managerCookie, {
-      name: "Destination project",
-    });
+    const secondProjectResponse = await request(
+      "/api/projects",
+      "POST",
+      managerCookie,
+      {
+        name: "Destination project",
+      },
+    );
     const secondProject = await secondProjectResponse.json();
-    const moveTask = await request(`/api/tasks/${task.id}`, "PATCH", managerCookie, {
+    const moveTask = await request(
+      `/api/tasks/${task.id}`,
+      "PATCH",
+      managerCookie,
+      {
+        projectId: secondProject.id,
+      },
+    );
+    expect(moveTask.status).toBe(200);
+    expect(await moveTask.json()).toMatchObject({
       projectId: secondProject.id,
     });
-    expect(moveTask.status).toBe(200);
-    expect(await moveTask.json()).toMatchObject({ projectId: secondProject.id });
-    const roleUpdate = await request("/api/project-members/role", "PATCH", managerCookie, {
-      projectId: project.id, userId: worker.id, role: "tester",
-    });
+    const roleUpdate = await request(
+      "/api/project-members/role",
+      "PATCH",
+      managerCookie,
+      {
+        projectId: project.id,
+        userId: worker.id,
+        role: "tester",
+      },
+    );
     expect(roleUpdate.status).toBe(200);
-    const removeMember = await request(`/api/project-members/${membership.id}`, "DELETE", managerCookie);
+    const removeMember = await request(
+      `/api/project-members/${membership.id}`,
+      "DELETE",
+      managerCookie,
+    );
     expect(removeMember.status).toBe(200);
-    const removeDatedTask = await request(`/api/tasks/${datedTask.id}`, "DELETE", managerCookie);
+    const removeDatedTask = await request(
+      `/api/tasks/${datedTask.id}`,
+      "DELETE",
+      managerCookie,
+    );
     expect(removeDatedTask.status).toBe(200);
   });
 
@@ -359,24 +594,49 @@ describe("API route coverage", () => {
     const worker = await createTestUser({ role: "worker" });
     const manager = await createTestUser({ role: "manager" });
     const adminToken = await createJwt({ userId: admin.id, role: admin.role });
-    const managerToken = await createJwt({ userId: manager.id, role: manager.role });
-
-    const changed = await request(`/api/users/${worker.id}/role`, "PATCH", `auth_token=${adminToken}`, {
-      role: "manager",
+    const managerToken = await createJwt({
+      userId: manager.id,
+      role: manager.role,
     });
+
+    const changed = await request(
+      `/api/users/${worker.id}/role`,
+      "PATCH",
+      `auth_token=${adminToken}`,
+      {
+        role: "manager",
+      },
+    );
     expect(changed.status).toBe(200);
     expect(await changed.json()).toMatchObject({ role: "manager" });
 
-    const forbidden = await request(`/api/users/${worker.id}`, "PATCH", `auth_token=${managerToken}`, {
-      name: "Should not work",
-    });
+    const forbidden = await request(
+      `/api/users/${worker.id}`,
+      "PATCH",
+      `auth_token=${managerToken}`,
+      {
+        name: "Should not work",
+      },
+    );
     expect(forbidden.status).toBe(403);
 
-    const stats = await request("/api/users/stats", "GET", `auth_token=${adminToken}`);
+    const stats = await request(
+      "/api/users/stats",
+      "GET",
+      `auth_token=${adminToken}`,
+    );
     expect(stats.status).toBe(200);
-    const dashboardStats = await request("/api/dashboard/stats", "GET", `auth_token=${adminToken}`);
+    const dashboardStats = await request(
+      "/api/dashboard/stats",
+      "GET",
+      `auth_token=${adminToken}`,
+    );
     expect(dashboardStats.status).toBe(200);
-    const dashboardTasks = await request("/api/dashboard/tasks", "GET", `auth_token=${adminToken}`);
+    const dashboardTasks = await request(
+      "/api/dashboard/tasks",
+      "GET",
+      `auth_token=${adminToken}`,
+    );
     expect(dashboardTasks.status).toBe(200);
   });
 

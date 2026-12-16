@@ -70,9 +70,7 @@ describe("UIRangeDatePicker", () => {
     end: "2025-03-12T17:45:00.000Z",
   };
 
-  const mountComponent = (
-    modelValue = { start: "", end: "" },
-  ) =>
+  const mountComponent = (modelValue = { start: "", end: "" }) =>
     mount(UIRangeDatePicker, {
       props: {
         modelValue,
@@ -121,12 +119,8 @@ describe("UIRangeDatePicker", () => {
     const calendar = wrapper.findComponent(UCalendarStub);
 
     expect(calendar.props("range")).toBe(true);
-    expect(calendar.props("modelValue")?.start?.toString()).toBe(
-      "2025-03-10",
-    );
-    expect(calendar.props("modelValue")?.end?.toString()).toBe(
-      "2025-03-12",
-    );
+    expect(calendar.props("modelValue")?.start?.toString()).toBe("2025-03-10");
+    expect(calendar.props("modelValue")?.end?.toString()).toBe("2025-03-12");
   });
 
   it("provides 24 hour options and 60 minute options", () => {

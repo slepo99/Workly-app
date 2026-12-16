@@ -1,5 +1,9 @@
 <template>
-  <UModal v-model:open="isOpen" :title="t('tasks.form.create')" @after:leave="resetForm">
+  <UModal
+    v-model:open="isOpen"
+    :title="t('tasks.form.create')"
+    @after:leave="resetForm"
+  >
     <slot name="trigger" />
 
     <template #body>
@@ -18,7 +22,6 @@
 </template>
 
 <script setup lang="ts">
-
 import { useStatuses } from "~/composables/useStatuses";
 import { useTaskCreate } from "~/composables/components/task/useTaskCreate";
 import type { ProjectMemberModel } from "~/composables/api/useProjectMembersApi/types";

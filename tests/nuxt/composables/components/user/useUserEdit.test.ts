@@ -1,11 +1,4 @@
-
-import {
-  beforeEach,
-  describe,
-  expect,
-  it,
-  vi,
-} from "vitest";
+import { beforeEach, describe, expect, it, vi } from "vitest";
 import { ref } from "vue";
 import { mockNuxtImport } from "@nuxt/test-utils/runtime";
 
@@ -27,9 +20,7 @@ mockNuxtImport("useUploadsApi", () => mocks.useUploadsApi);
 mockNuxtImport("useToast", () => mocks.useToast);
 mockNuxtImport("useI18n", () => mocks.useI18n);
 
-function createUser(
-  overrides: Partial<UserModel> = {},
-): UserModel {
+function createUser(overrides: Partial<UserModel> = {}): UserModel {
   return {
     id: "user-1",
     name: "Anna",
@@ -75,12 +66,7 @@ describe("useUserEdit", () => {
 
   describe("initial state", () => {
     it("initializes form using user data", () => {
-      const {
-        form,
-        isOpen,
-        isSaving,
-        isImageRemoved,
-      } = setup();
+      const { form, isOpen, isSaving, isImageRemoved } = setup();
 
       expect(form).toEqual({
         name: "Anna",
@@ -96,9 +82,7 @@ describe("useUserEdit", () => {
     });
 
     it("uses an empty position when user position is null", () => {
-      const { form } = setup(
-        createUser({ position: null }),
-      );
+      const { form } = setup(createUser({ position: null }));
 
       expect(form.position).toBe("");
     });
@@ -146,12 +130,7 @@ describe("useUserEdit", () => {
 
   describe("resetForm", () => {
     it("restores form values from current user", () => {
-      const {
-        form,
-        user,
-        resetForm,
-        isImageRemoved,
-      } = setup();
+      const { form, user, resetForm, isImageRemoved } = setup();
 
       form.name = "Updated Anna";
       form.email = "updated@example.com";
@@ -185,10 +164,7 @@ describe("useUserEdit", () => {
 
   describe("removeImage", () => {
     it("marks the current avatar for removal", () => {
-      const {
-        isImageRemoved,
-        removeImage,
-      } = setup();
+      const { isImageRemoved, removeImage } = setup();
 
       expect(isImageRemoved.value).toBe(false);
 
@@ -200,10 +176,7 @@ describe("useUserEdit", () => {
 
   describe("saveUser", () => {
     it("closes the modal without API requests when nothing changed", async () => {
-      const {
-        isOpen,
-        saveUser,
-      } = setup();
+      const { isOpen, saveUser } = setup();
 
       isOpen.value = true;
 
@@ -216,12 +189,7 @@ describe("useUserEdit", () => {
     });
 
     it("updates profile without changing user role", async () => {
-      const {
-        form,
-        isOpen,
-        saveUser,
-        callbacks,
-      } = setup();
+      const { form, isOpen, saveUser, callbacks } = setup();
 
       form.name = "Updated Anna";
 
@@ -264,11 +232,7 @@ describe("useUserEdit", () => {
     });
 
     it("updates user role without updating profile", async () => {
-      const {
-        form,
-        saveUser,
-        callbacks,
-      } = setup();
+      const { form, saveUser, callbacks } = setup();
 
       form.role = ROLES.MANAGER;
 
@@ -287,10 +251,7 @@ describe("useUserEdit", () => {
 
       await saveUser();
 
-      expect(updateUserRole).toHaveBeenCalledWith(
-        "user-1",
-        ROLES.MANAGER,
-      );
+      expect(updateUserRole).toHaveBeenCalledWith("user-1", ROLES.MANAGER);
 
       expect(updateUser).not.toHaveBeenCalled();
 
@@ -298,11 +259,7 @@ describe("useUserEdit", () => {
     });
 
     it("uploads avatar and updates profile with uploaded URL", async () => {
-      const {
-        form,
-        saveUser,
-        callbacks,
-      } = setup();
+      const { form, saveUser, callbacks } = setup();
 
       const file = new File(["image"], "new-avatar.png", {
         type: "image/png",
@@ -339,9 +296,7 @@ describe("useUserEdit", () => {
         avatar: "https://example.com/new-avatar.png",
       });
 
-      expect(
-        uploadFile.mock.invocationCallOrder[0],
-      ).toBeLessThan(
+      expect(uploadFile.mock.invocationCallOrder[0]).toBeLessThan(
         updateUser.mock.invocationCallOrder[0],
       );
 
@@ -351,10 +306,7 @@ describe("useUserEdit", () => {
     });
 
     it("sets avatar to null when image is removed", async () => {
-      const {
-        removeImage,
-        saveUser,
-      } = setup();
+      const { removeImage, saveUser } = setup();
 
       removeImage();
 
@@ -381,10 +333,7 @@ describe("useUserEdit", () => {
     });
 
     it("updates role before uploading avatar and updating profile", async () => {
-      const {
-        form,
-        saveUser,
-      } = setup();
+      const { form, saveUser } = setup();
 
       form.role = ROLES.MANAGER;
       form.avatar = new File(["image"], "avatar.png");
@@ -424,13 +373,7 @@ describe("useUserEdit", () => {
     });
 
     it("deletes uploaded avatar when profile update fails", async () => {
-      const {
-        form,
-        isOpen,
-        isSaving,
-        saveUser,
-        callbacks,
-      } = setup();
+      const { form, isOpen, isSaving, saveUser, callbacks } = setup();
 
       form.avatar = new File(["image"], "new-avatar.png");
 
@@ -462,9 +405,7 @@ describe("useUserEdit", () => {
 
       await saveUser();
 
-      expect(deleteFile).toHaveBeenCalledWith(
-        "uploads/new-avatar.png",
-      );
+      expect(deleteFile).toHaveBeenCalledWith("uploads/new-avatar.png");
 
       expect(consoleError).toHaveBeenCalledWith(
         "Failed to update user:",
@@ -486,11 +427,7 @@ describe("useUserEdit", () => {
     });
 
     it("continues handling the original error when avatar rollback fails", async () => {
-      const {
-        form,
-        saveUser,
-        isSaving,
-      } = setup();
+      const { form, saveUser, isSaving } = setup();
 
       form.avatar = new File(["image"], "new-avatar.png");
 
@@ -543,11 +480,7 @@ describe("useUserEdit", () => {
     });
 
     it("does not update profile when role update fails", async () => {
-      const {
-        form,
-        saveUser,
-        callbacks,
-      } = setup();
+      const { form, saveUser, callbacks } = setup();
 
       form.role = ROLES.MANAGER;
       form.name = "Updated Anna";
@@ -591,11 +524,7 @@ describe("useUserEdit", () => {
     });
 
     it("prevents duplicate requests while saving", async () => {
-      const {
-        form,
-        isSaving,
-        saveUser,
-      } = setup();
+      const { form, isSaving, saveUser } = setup();
 
       form.name = "Updated Anna";
 

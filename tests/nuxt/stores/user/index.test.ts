@@ -1,4 +1,3 @@
-
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { createPinia, setActivePinia } from "pinia";
 import { mockNuxtImport } from "@nuxt/test-utils/runtime";
@@ -54,9 +53,7 @@ function createTask(id = "task-1"): TasksModel {
   };
 }
 
-function createGroupedProject(
-  id = "project-1",
-): GroupedTasksProjectModel {
+function createGroupedProject(id = "project-1"): GroupedTasksProjectModel {
   return {
     id,
     name: "Workly",
@@ -181,9 +178,9 @@ describe("useUserStore", () => {
     it("uses the default page when no page is provided", async () => {
       const store = useUserStore();
 
-      const getGroupedTasksByUserId = vi.fn().mockResolvedValue(
-        createGroupedTasksResponse(),
-      );
+      const getGroupedTasksByUserId = vi
+        .fn()
+        .mockResolvedValue(createGroupedTasksResponse());
 
       mocks.useTasksApi.mockReturnValue({
         getGroupedTasksByUserId,
@@ -210,9 +207,7 @@ describe("useUserStore", () => {
         getGroupedTasksByUserId,
       });
 
-      await expect(
-        store.loadUserGroupedTasks("user-1"),
-      ).rejects.toBe(error);
+      await expect(store.loadUserGroupedTasks("user-1")).rejects.toBe(error);
     });
 
     it("does not update the store after cancelling a request", async () => {
@@ -292,9 +287,7 @@ describe("useUserStore", () => {
     it("cancels the previous request and ignores its outdated response", async () => {
       const store = useUserStore();
 
-      let resolveFirstRequest!: (
-        value: GroupedTasksResponseModel,
-      ) => void;
+      let resolveFirstRequest!: (value: GroupedTasksResponseModel) => void;
 
       const firstResponse = new Promise<GroupedTasksResponseModel>(
         (resolve) => {
@@ -370,9 +363,7 @@ describe("useUserStore", () => {
         getUserPersonalStats,
       });
 
-      await expect(
-        store.loadUserPersonalStats("user-1"),
-      ).rejects.toBe(error);
+      await expect(store.loadUserPersonalStats("user-1")).rejects.toBe(error);
     });
   });
 

@@ -162,10 +162,7 @@ describe("Project/Details", () => {
     ...overrides,
   });
 
-  const createMember = (
-    id: string,
-    name: string,
-  ): ProjectMemberModel => ({
+  const createMember = (id: string, name: string): ProjectMemberModel => ({
     id: `member-${id}`,
     projectId: "project-1",
     role: "worker",
@@ -199,10 +196,7 @@ describe("Project/Details", () => {
 
   const createProps = () => ({
     project: createProject(),
-    members: [
-      createMember("user-1", "John"),
-      createMember("user-2", "Jane"),
-    ],
+    members: [createMember("user-1", "John"), createMember("user-2", "Jane")],
     tasks: [
       createTask("task-1", "completed"),
       createTask("task-2", "completed"),
@@ -210,9 +204,7 @@ describe("Project/Details", () => {
     ],
   });
 
-  const mountComponent = (
-    props = createProps(),
-  ) =>
+  const mountComponent = (props = createProps()) =>
     mount(Details, {
       props,
       global: {
@@ -238,9 +230,7 @@ describe("Project/Details", () => {
     const wrapper = mountComponent();
 
     expect(wrapper.text()).toContain("Workly");
-    expect(wrapper.text()).toContain(
-      "Project management application",
-    );
+    expect(wrapper.text()).toContain("Project management application");
   });
 
   it("renders project image when image is provided", () => {
@@ -261,9 +251,7 @@ describe("Project/Details", () => {
 
     expect(wrapper.find("img").exists()).toBe(false);
 
-    expect(
-      wrapper.find('[data-name="i-lucide-image"]').exists(),
-    ).toBe(true);
+    expect(wrapper.find('[data-name="i-lucide-image"]').exists()).toBe(true);
   });
 
   it("renders project status with corresponding color and label", () => {
@@ -334,9 +322,9 @@ describe("Project/Details", () => {
     expect(stats[3].find(".stat-value").text()).toBe("0");
     expect(stats[4].find(".stat-value").text()).toBe("0%");
 
-    expect(
-      wrapper.findComponent(UIRoundedProgressStub).props("percent"),
-    ).toBe(0);
+    expect(wrapper.findComponent(UIRoundedProgressStub).props("percent")).toBe(
+      0,
+    );
   });
 
   it("renders member count", () => {
@@ -407,7 +395,10 @@ describe("Project/Details", () => {
 
     const deleteButton = wrapper
       .findAll(".button-stub")
-      .find((button) => button.attributes("data-label") === "project.actions.delete");
+      .find(
+        (button) =>
+          button.attributes("data-label") === "project.actions.delete",
+      );
 
     expect(deleteButton).toBeDefined();
 

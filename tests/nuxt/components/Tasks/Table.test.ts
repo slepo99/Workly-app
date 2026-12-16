@@ -11,9 +11,7 @@ const mocks = vi.hoisted(() => ({
   routerPush: vi.fn(),
   routerAfterEach: vi.fn(() => vi.fn()),
   routerBeforeResolve: vi.fn(() => vi.fn()),
-  getTaskStatusColors: vi.fn(
-    (status: string) => `task-status-${status}`,
-  ),
+  getTaskStatusColors: vi.fn((status: string) => `task-status-${status}`),
 }));
 
 mockNuxtImport("useI18n", () => {
@@ -71,9 +69,7 @@ const UTableStub = defineComponent({
 });
 
 describe("Tasks/Table", () => {
-  const createTask = (
-    overrides: Partial<TasksModel> = {},
-  ): TasksModel => ({
+  const createTask = (overrides: Partial<TasksModel> = {}): TasksModel => ({
     id: "task-1",
     projectId: "project-1",
     title: "Implement dashboard",
@@ -257,9 +253,7 @@ describe("Tasks/Table", () => {
 
     result.props["onUpdate:modelValue"]("completed");
 
-    expect(wrapper.emitted("update-status")).toEqual([
-      ["task-1", "completed"],
-    ]);
+    expect(wrapper.emitted("update-status")).toEqual([["task-1", "completed"]]);
   });
 
   it("renders status as span in view mode", () => {
@@ -274,9 +268,7 @@ describe("Tasks/Table", () => {
 
     expect(result.type).toBe("span");
     expect(result.children).toBe("In progress");
-    expect(result.props.class).toContain(
-      "task-status-in_progress",
-    );
+    expect(result.props.class).toContain("task-status-in_progress");
 
     expect(mocks.getTaskStatusColors).toHaveBeenCalledWith("in_progress");
   });

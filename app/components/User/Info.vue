@@ -1,66 +1,68 @@
 <template>
-<div
-  class="card-shadow flex flex-col gap-4 rounded-xl bg-elevated p-3 sm:flex-row sm:items-center sm:justify-between sm:p-4 lg:gap-6 lg:p-6"
->
-  <div class="flex min-w-0 items-center gap-4">
-    <UIAppImage :src="user.avatar" :alt="user.name" class="shrink-0" />
-    <span class="truncate text-base font-bold sm:text-xl">
-      {{ user.name }}
-    </span>
-  </div>
+  <div
+    class="card-shadow flex flex-col gap-4 rounded-xl bg-elevated p-3 sm:flex-row sm:items-center sm:justify-between sm:p-4 lg:gap-6 lg:p-6"
+  >
+    <div class="flex min-w-0 items-center gap-4">
+      <UIAppImage :src="user.avatar" :alt="user.name" class="shrink-0" />
+      <span class="truncate text-base font-bold sm:text-xl">
+        {{ user.name }}
+      </span>
+    </div>
 
-  <div class="flex w-full items-center justify-between gap-4 sm:w-auto sm:justify-normal">
-    <UserEdit
-      v-if="isAdmin || authStore.user?.id === user.id"
-      :user="user"
-      @updated="emits('updated')"
+    <div
+      class="flex w-full items-center justify-between gap-4 sm:w-auto sm:justify-normal"
     >
-      <template #trigger>
+      <UserEdit
+        v-if="isAdmin || authStore.user?.id === user.id"
+        :user="user"
+        @updated="emits('updated')"
+      >
+        <template #trigger>
+          <UButton
+            :label="t('users.detail.actions.edit')"
+            icon="i-lucide-edit-2"
+            color="secondary"
+            class="min-w-0 cursor-pointer justify-center"
+          />
+        </template>
+      </UserEdit>
+
+      <UDropdownMenu v-if="isAdmin" :items="dropDownMenuItems">
         <UButton
-          :label="t('users.detail.actions.edit')"
-          icon="i-lucide-edit-2"
+          icon="i-lucide-more-horizontal"
+          class="rounded-full hover:bg-accented"
           color="secondary"
-          class="min-w-0 cursor-pointer justify-center"
+          variant="ghost"
         />
-      </template>
-    </UserEdit>
+      </UDropdownMenu>
 
-    <UDropdownMenu v-if="isAdmin" :items="dropDownMenuItems">
-      <UButton
-        icon="i-lucide-more-horizontal"
-        class="rounded-full hover:bg-accented"
-        color="secondary"
-        variant="ghost"
-      />
-    </UDropdownMenu>
-
-    <UModal
-      v-model:open="isUserRemoveModalOpen"
-      :title="t('users.remove.title')"
-      :description="t('users.remove.description')"
-      :close="false"
-      :dismissible="!isUserRemoving"
-    >
-      <template #body="{ close }">
-        <div class="flex items-center justify-between">
-          <UButton
-            :label="t('users.remove.cancel')"
-            color="neutral"
-            variant="outline"
-            :disabled="isUserRemoving"
-            @click="close"
-          />
-          <UButton
-            :loading="isUserRemoving"
-            :label="t('users.remove.confirm')"
-            color="neutral"
-            @click="onRemoveUser"
-          />
-        </div>
-      </template>
-    </UModal>
+      <UModal
+        v-model:open="isUserRemoveModalOpen"
+        :title="t('users.remove.title')"
+        :description="t('users.remove.description')"
+        :close="false"
+        :dismissible="!isUserRemoving"
+      >
+        <template #body="{ close }">
+          <div class="flex items-center justify-between">
+            <UButton
+              :label="t('users.remove.cancel')"
+              color="neutral"
+              variant="outline"
+              :disabled="isUserRemoving"
+              @click="close"
+            />
+            <UButton
+              :loading="isUserRemoving"
+              :label="t('users.remove.confirm')"
+              color="neutral"
+              @click="onRemoveUser"
+            />
+          </div>
+        </template>
+      </UModal>
+    </div>
   </div>
-</div>
 </template>
 
 <script setup lang="ts">

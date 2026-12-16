@@ -1,4 +1,3 @@
-
 import { describe, it, expect } from "vitest";
 import { getTaskLogsWithComments } from "~/stores/task/helpers";
 import type {
@@ -6,9 +5,7 @@ import type {
   TaskCommentModel,
 } from "~/composables/api/useTasksApi/types";
 
-function createLog(
-  overrides: Partial<TaskLogModel> = {},
-): TaskLogModel {
+function createLog(overrides: Partial<TaskLogModel> = {}): TaskLogModel {
   return {
     id: "log-1",
     action: "status",
@@ -125,15 +122,11 @@ describe("getTaskLogsWithComments", () => {
     ];
 
     const originalLogIds = logs.map((log) => log.id);
-    const originalCommentIds = comments.map(
-      (comment) => comment.id,
-    );
+    const originalCommentIds = comments.map((comment) => comment.id);
 
     getTaskLogsWithComments(logs, comments);
 
     expect(logs.map((log) => log.id)).toEqual(originalLogIds);
-    expect(comments.map((comment) => comment.id)).toEqual(
-      originalCommentIds,
-    );
+    expect(comments.map((comment) => comment.id)).toEqual(originalCommentIds);
   });
 });

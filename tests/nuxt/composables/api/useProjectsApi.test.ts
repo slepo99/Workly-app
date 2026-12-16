@@ -1,4 +1,3 @@
-
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { mockNuxtImport } from "@nuxt/test-utils/runtime";
 
@@ -112,10 +111,7 @@ describe("useProjectsApi", () => {
         limit: 10,
         offset: 10,
         search: "Workly",
-        statuses: [
-          PROJECT_STATUSES.ACTIVE,
-          PROJECT_STATUSES.COMPLETED,
-        ],
+        statuses: [PROJECT_STATUSES.ACTIVE, PROJECT_STATUSES.COMPLETED],
         signal: controller.signal,
       });
 
@@ -126,10 +122,7 @@ describe("useProjectsApi", () => {
           limit: 10,
           offset: 10,
           search: "Workly",
-          status: [
-            PROJECT_STATUSES.ACTIVE,
-            PROJECT_STATUSES.COMPLETED,
-          ],
+          status: [PROJECT_STATUSES.ACTIVE, PROJECT_STATUSES.COMPLETED],
         },
       });
 
@@ -181,13 +174,10 @@ describe("useProjectsApi", () => {
 
       const result = await updateProject("project-1", data);
 
-      expect(mocks.$api).toHaveBeenCalledWith(
-        "/projects/project-1",
-        {
-          method: "PATCH",
-          body: data,
-        },
-      );
+      expect(mocks.$api).toHaveBeenCalledWith("/projects/project-1", {
+        method: "PATCH",
+        body: data,
+      });
 
       expect(result).toEqual(updatedProject);
     });
@@ -201,12 +191,9 @@ describe("useProjectsApi", () => {
 
       await deleteProject("project-1");
 
-      expect(mocks.$api).toHaveBeenCalledWith(
-        "/projects/project-1",
-        {
-          method: "DELETE",
-        },
-      );
+      expect(mocks.$api).toHaveBeenCalledWith("/projects/project-1", {
+        method: "DELETE",
+      });
     });
   });
 
@@ -220,9 +207,7 @@ describe("useProjectsApi", () => {
 
       const result = await getProjectById("project-1");
 
-      expect(mocks.$api).toHaveBeenCalledWith(
-        "/projects/project-1",
-      );
+      expect(mocks.$api).toHaveBeenCalledWith("/projects/project-1");
 
       expect(result).toEqual(project);
     });
@@ -265,9 +250,7 @@ describe("useProjectsApi", () => {
 
       const result = await getAvailableProjects();
 
-      expect(mocks.$api).toHaveBeenCalledWith(
-        "/projects/available",
-      );
+      expect(mocks.$api).toHaveBeenCalledWith("/projects/available");
 
       expect(result).toEqual(projects);
     });

@@ -34,10 +34,10 @@ export default defineConfig({
           name: "integration",
           environment: "node",
           include: ["tests/integration/**/*.test.ts"],
-            coverage: {
-              include: ["server/**/*.ts"],
-              exclude: ["server/db/migrations/**"],
-            },
+          coverage: {
+            include: ["server/**/*.ts"],
+            exclude: ["server/db/migrations/**"],
+          },
           globalSetup: ["tests/integration/global-setup.ts"],
           setupFiles: ["tests/integration/setup.ts"],
           // All files share one database, so they must run one after another

@@ -26,7 +26,10 @@ describe("test database", () => {
   it("saves and reads back a user created by the factory", async () => {
     const created = await createTestUser({ name: "Anna", role: "manager" });
 
-    const [found] = await db.select().from(users).where(eq(users.id, created.id));
+    const [found] = await db
+      .select()
+      .from(users)
+      .where(eq(users.id, created.id));
 
     expect(found?.name).toBe("Anna");
     expect(found?.role).toBe("manager");
@@ -63,7 +66,9 @@ describe("rules enforced by the database itself", () => {
   it("rejects two users with the same email", async () => {
     await createTestUser({ email: "same@test.local" });
 
-    await expect(createTestUser({ email: "same@test.local" })).rejects.toThrow();
+    await expect(
+      createTestUser({ email: "same@test.local" }),
+    ).rejects.toThrow();
   });
 
   it("rejects the same user added twice to one project", async () => {

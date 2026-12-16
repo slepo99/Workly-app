@@ -5,9 +5,8 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import AppFooter from "~/components/Layout/AppFooter.vue";
 
 const mocks = vi.hoisted(() => ({
-  t: vi.fn(
-    (key: string, params?: { year?: number }) =>
-      params?.year ? `${key}:${params.year}` : key,
+  t: vi.fn((key: string, params?: { year?: number }) =>
+    params?.year ? `${key}:${params.year}` : key,
   ),
 }));
 
@@ -105,9 +104,7 @@ describe("AppFooter", () => {
     const wrapper = mountComponent();
     const currentYear = new Date().getFullYear();
 
-    expect(wrapper.text()).toContain(
-      `footer.copyright:${currentYear}`,
-    );
+    expect(wrapper.text()).toContain(`footer.copyright:${currentYear}`);
 
     expect(mocks.t).toHaveBeenCalledWith("footer.copyright", {
       year: currentYear,
@@ -126,9 +123,7 @@ describe("AppFooter", () => {
 
     expect(buttons).toHaveLength(3);
 
-    expect(buttons[0].attributes("href")).toBe(
-      "https://github.com/slepo99",
-    );
+    expect(buttons[0].attributes("href")).toBe("https://github.com/slepo99");
 
     expect(buttons[1].attributes("href")).toBe(
       "https://www.linkedin.com/in/slepospb/",
@@ -162,17 +157,11 @@ describe("AppFooter", () => {
     const wrapper = mountComponent();
     const buttons = wrapper.findAll(".social-button");
 
-    expect(buttons[0].attributes("data-icon")).toBe(
-      "i-simple-icons-github",
-    );
+    expect(buttons[0].attributes("data-icon")).toBe("i-simple-icons-github");
 
-    expect(buttons[1].attributes("data-icon")).toBe(
-      "i-simple-icons-linkedin",
-    );
+    expect(buttons[1].attributes("data-icon")).toBe("i-simple-icons-linkedin");
 
-    expect(buttons[2].attributes("data-icon")).toBe(
-      "i-simple-icons-instagram",
-    );
+    expect(buttons[2].attributes("data-icon")).toBe("i-simple-icons-instagram");
   });
 
   it("renders social links with accessible labels", () => {

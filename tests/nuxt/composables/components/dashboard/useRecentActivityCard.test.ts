@@ -40,10 +40,7 @@ describe("useRecentActivityCard", () => {
   });
 
   it("initializes with default state", () => {
-    const {
-      isTaskRemoving,
-      isTaskRemoveModalOpen,
-    } = useRecentActivityCard();
+    const { isTaskRemoving, isTaskRemoveModalOpen } = useRecentActivityCard();
 
     expect(isTaskRemoving.value).toBe(false);
     expect(isTaskRemoveModalOpen.value).toBe(false);
@@ -154,10 +151,7 @@ describe("useRecentActivityCard", () => {
 
     await onRemoveTask();
 
-    expect(consoleErrorSpy).toHaveBeenCalledWith(
-      "Error removing task",
-      error,
-    );
+    expect(consoleErrorSpy).toHaveBeenCalledWith("Error removing task", error);
 
     expect(mocks.toastAdd).toHaveBeenCalledWith({
       title: "dashboard.taskActivity.removeError",

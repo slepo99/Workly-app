@@ -16,10 +16,7 @@ export default defineEventHandler(async (event) => {
     });
   }
 
-  const body = parseRequestData(
-    createTaskCommentSchema,
-    await readBody(event),
-  );
+  const body = parseRequestData(createTaskCommentSchema, await readBody(event));
 
   const comment = await createTaskComment(
     taskId,

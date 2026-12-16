@@ -113,9 +113,7 @@ describe("Task/Logs", () => {
   it("renders activity heading", () => {
     const wrapper = mountComponent();
 
-    expect(wrapper.text()).toContain(
-      "tasks.detail.activity.heading",
-    );
+    expect(wrapper.text()).toContain("tasks.detail.activity.heading");
   });
 
   it("renders activity user with capitalized name", () => {
@@ -138,14 +136,9 @@ describe("Task/Logs", () => {
   it("renders activity message using its translation key", () => {
     const wrapper = mountComponent();
 
-    expect(mocks.t).toHaveBeenCalledWith(
-      "tasks.detail.activity.created",
-      {},
-    );
+    expect(mocks.t).toHaveBeenCalledWith("tasks.detail.activity.created", {});
 
-    expect(wrapper.text()).toContain(
-      "tasks.detail.activity.created",
-    );
+    expect(wrapper.text()).toContain("tasks.detail.activity.created");
   });
 
   it("renders formatted activity date", () => {
@@ -190,17 +183,12 @@ describe("Task/Logs", () => {
       }),
     ]);
 
-    expect(mocks.t).toHaveBeenCalledWith(
-      "tasks.detail.activity.status",
-      {
-        oldValue: "tasks.statuses.pending",
-        newValue: "tasks.statuses.inProgress",
-      },
-    );
+    expect(mocks.t).toHaveBeenCalledWith("tasks.detail.activity.status", {
+      oldValue: "tasks.statuses.pending",
+      newValue: "tasks.statuses.inProgress",
+    });
 
-    expect(wrapper.text()).toContain(
-      '"newValue":"tasks.statuses.inProgress"',
-    );
+    expect(wrapper.text()).toContain('"newValue":"tasks.statuses.inProgress"');
   });
 
   it.each(["cancelled", "completed", "pending"])(
@@ -216,13 +204,10 @@ describe("Task/Logs", () => {
         }),
       ]);
 
-      expect(mocks.t).toHaveBeenCalledWith(
-        "tasks.detail.activity.status",
-        {
-          oldValue: `tasks.statuses.${status}`,
-          newValue: `tasks.statuses.${status}`,
-        },
-      );
+      expect(mocks.t).toHaveBeenCalledWith("tasks.detail.activity.status", {
+        oldValue: `tasks.statuses.${status}`,
+        newValue: `tasks.statuses.${status}`,
+      });
     },
   );
 
@@ -237,13 +222,10 @@ describe("Task/Logs", () => {
       }),
     ]);
 
-    expect(mocks.t).toHaveBeenCalledWith(
-      "tasks.detail.activity.status",
-      {
-        oldValue: "unknown",
-        newValue: "unknown",
-      },
-    );
+    expect(mocks.t).toHaveBeenCalledWith("tasks.detail.activity.status", {
+      oldValue: "unknown",
+      newValue: "unknown",
+    });
   });
 
   it("does not translate status parameters for other message keys", () => {
@@ -257,13 +239,10 @@ describe("Task/Logs", () => {
       }),
     ]);
 
-    expect(mocks.t).toHaveBeenCalledWith(
-      "tasks.detail.activity.comment",
-      {
-        oldValue: "pending",
-        newValue: "completed",
-      },
-    );
+    expect(mocks.t).toHaveBeenCalledWith("tasks.detail.activity.comment", {
+      oldValue: "pending",
+      newValue: "completed",
+    });
   });
 
   it("scrolls activity list to bottom on mount", () => {
@@ -281,10 +260,7 @@ describe("Task/Logs", () => {
     const scrollTo = vi.mocked(activityCard.scrollTo);
 
     await wrapper.setProps({
-      taskActivity: [
-        createActivity(),
-        createActivity({ id: "activity-2" }),
-      ],
+      taskActivity: [createActivity(), createActivity({ id: "activity-2" })],
     });
 
     expect(scrollTo).toHaveBeenCalledWith({

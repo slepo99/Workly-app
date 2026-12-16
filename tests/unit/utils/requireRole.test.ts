@@ -72,7 +72,10 @@ describe("requireRole", () => {
     it("passes through the 401 error when the token is invalid", async () => {
       const event = createFakeEvent("auth_token=broken");
       verifyJwtMock.mockRejectedValue(
-        createError({ statusCode: 401, statusMessage: "Invalid or expired token" }),
+        createError({
+          statusCode: 401,
+          statusMessage: "Invalid or expired token",
+        }),
       );
 
       await expect(requireRole(event, ROLE_GROUPS.ALL)).rejects.toMatchObject({

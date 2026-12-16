@@ -217,9 +217,7 @@ describe("Project/AddMembersModal", () => {
   it("renders modal closed by default", () => {
     const { wrapper, state } = mountComponent();
 
-    expect(wrapper.find(".modal-stub").attributes("data-open")).toBe(
-      "false",
-    );
+    expect(wrapper.find(".modal-stub").attributes("data-open")).toBe("false");
 
     expect(state.isOpen.value).toBe(false);
   });
@@ -230,9 +228,7 @@ describe("Project/AddMembersModal", () => {
     await wrapper.find(".modal-trigger").trigger("click");
 
     expect(state.isOpen.value).toBe(true);
-    expect(wrapper.find(".modal-stub").attributes("data-open")).toBe(
-      "true",
-    );
+    expect(wrapper.find(".modal-stub").attributes("data-open")).toBe("true");
   });
 
   it("calls loadUsers when modal is entered", async () => {
@@ -278,9 +274,9 @@ describe("Project/AddMembersModal", () => {
     state.isLoading.value = true;
     await nextTick();
 
-    expect(
-      wrapper.find(".listbox-stub").attributes("data-loading"),
-    ).toBe("true");
+    expect(wrapper.find(".listbox-stub").attributes("data-loading")).toBe(
+      "true",
+    );
   });
 
   it("closes modal when cancel button is clicked", async () => {

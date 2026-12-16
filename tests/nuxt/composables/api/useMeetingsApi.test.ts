@@ -1,4 +1,3 @@
-
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { mockNuxtImport } from "@nuxt/test-utils/runtime";
 
@@ -133,13 +132,10 @@ describe("useMeetingsApi", () => {
         data,
       });
 
-      expect(mocks.$api).toHaveBeenCalledWith(
-        "/meetings/meeting-1",
-        {
-          method: "PATCH",
-          body: data,
-        },
-      );
+      expect(mocks.$api).toHaveBeenCalledWith("/meetings/meeting-1", {
+        method: "PATCH",
+        body: data,
+      });
 
       expect(result).toEqual(response);
     });
@@ -158,15 +154,12 @@ describe("useMeetingsApi", () => {
         data,
       });
 
-      expect(mocks.$api).toHaveBeenCalledWith(
-        "/meetings/meeting-1",
-        {
-          method: "PATCH",
-          body: {
-            assigneeIds: ["user-1", "user-2"],
-          },
+      expect(mocks.$api).toHaveBeenCalledWith("/meetings/meeting-1", {
+        method: "PATCH",
+        body: {
+          assigneeIds: ["user-1", "user-2"],
         },
-      );
+      });
     });
   });
 
@@ -208,12 +201,9 @@ describe("useMeetingsApi", () => {
 
       await deleteMeeting("meeting-1");
 
-      expect(mocks.$api).toHaveBeenCalledWith(
-        "/meetings/meeting-1",
-        {
-          method: "DELETE",
-        },
-      );
+      expect(mocks.$api).toHaveBeenCalledWith("/meetings/meeting-1", {
+        method: "DELETE",
+      });
     });
   });
 });

@@ -1,4 +1,3 @@
-
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { createPinia, setActivePinia } from "pinia";
 import { mockNuxtImport } from "@nuxt/test-utils/runtime";
@@ -221,15 +220,11 @@ describe("useUsersStore", () => {
     it("cancels the previous request and ignores its outdated response", async () => {
       const store = useUsersStore();
 
-      let resolveFirstRequest!: (
-        value: UsersModelResponse,
-      ) => void;
+      let resolveFirstRequest!: (value: UsersModelResponse) => void;
 
-      const firstResponse = new Promise<UsersModelResponse>(
-        (resolve) => {
-          resolveFirstRequest = resolve;
-        },
-      );
+      const firstResponse = new Promise<UsersModelResponse>((resolve) => {
+        resolveFirstRequest = resolve;
+      });
 
       const secondResponse = createUsersResponse({
         page: 2,

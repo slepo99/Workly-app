@@ -1,38 +1,40 @@
 <template>
   <UPage>
- <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-  <div>
-    <h1 class="text-2xl font-semibold">{{ t("users.page.title") }}</h1>
+    <div
+      class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between"
+    >
+      <div>
+        <h1 class="text-2xl font-semibold">{{ t("users.page.title") }}</h1>
 
-    <p class="mt-1 text-sm text-muted">
-      {{ t("users.page.subtitle") }}
-    </p>
-  </div>
+        <p class="mt-1 text-sm text-muted">
+          {{ t("users.page.subtitle") }}
+        </p>
+      </div>
 
-  <UInput
-    v-model="usersStore.search"
-    icon="i-lucide-search"
-    size="lg"
-    variant="soft"
-    :placeholder="t('users.page.search')"
-    class="w-full sm:w-72"
-    :ui="{
-      base: 'rounded-full',
-    }"
-    @update:model-value="searchUsers"
-  >
-    <template v-if="usersStore.search" #trailing>
-      <UButton
-        color="neutral"
-        variant="link"
-        size="sm"
-        icon="i-lucide-circle-x"
-        :aria-label="t('users.page.clearSearch')"
-        @click="clearSearchInput"
-      />
-    </template>
-  </UInput>
-</div>
+      <UInput
+        v-model="usersStore.search"
+        icon="i-lucide-search"
+        size="lg"
+        variant="soft"
+        :placeholder="t('users.page.search')"
+        class="w-full sm:w-72"
+        :ui="{
+          base: 'rounded-full',
+        }"
+        @update:model-value="searchUsers"
+      >
+        <template v-if="usersStore.search" #trailing>
+          <UButton
+            color="neutral"
+            variant="link"
+            size="sm"
+            icon="i-lucide-circle-x"
+            :aria-label="t('users.page.clearSearch')"
+            @click="clearSearchInput"
+          />
+        </template>
+      </UInput>
+    </div>
     <UsersStats
       v-if="usersStore.stats"
       :stats="usersStore.stats"

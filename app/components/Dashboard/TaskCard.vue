@@ -28,13 +28,20 @@
           <div class="flex items-center gap-2">
             <UIcon name="i-lucide-calendar-clock" class="mr-1" />
             <span class="text-sm">
-              {{ formatDate(task.endDate) || t("dashboard.taskActivity.noDueDate") }}
+              {{
+                formatDate(task.endDate) ||
+                t("dashboard.taskActivity.noDueDate")
+              }}
             </span>
           </div>
           <UBadge
             v-if="task.status !== TASK_STATUSES.COMPLETED"
             :color="getTaskTermination(task.endDate).color"
-            >{{ t(`dashboard.taskActivity.priority.${getTaskTermination(task.endDate).label}`) }}</UBadge
+            >{{
+              t(
+                `dashboard.taskActivity.priority.${getTaskTermination(task.endDate).label}`,
+              )
+            }}</UBadge
           >
         </div>
       </div>

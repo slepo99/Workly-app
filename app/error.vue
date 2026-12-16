@@ -5,7 +5,7 @@
       <LayoutAppLoginHeader v-else />
 
       <main class="flex flex-1 items-center justify-center px-4 py-8">
-        <UCard class="card-shadow  max-w-xl">
+        <UCard class="card-shadow max-w-xl">
           <div class="flex flex-col items-center py-6 text-center sm:py-10">
             <div class="relative mb-6 flex items-center justify-center">
               <span
@@ -41,7 +41,11 @@
 
             <div class="mt-8 flex flex-wrap items-center justify-center gap-3">
               <UButton
-                :icon="authStore.isAuthenticated ? 'i-lucide-layout-dashboard' : 'i-lucide-log-in'"
+                :icon="
+                  authStore.isAuthenticated
+                    ? 'i-lucide-layout-dashboard'
+                    : 'i-lucide-log-in'
+                "
                 class="cursor-pointer"
                 @click="goTo(homeTarget)"
               >

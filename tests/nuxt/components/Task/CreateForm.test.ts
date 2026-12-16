@@ -178,7 +178,10 @@ describe("Task/CreateForm", () => {
     end: "2025-03-12T17:00:00.000Z",
   };
 
-  const selectStatusItems: { label: string; value: TaskUpdateModel["status"] }[] = [
+  const selectStatusItems: {
+    label: string;
+    value: TaskUpdateModel["status"];
+  }[] = [
     { label: "Pending", value: "pending" },
     { label: "In progress", value: "in_progress" },
     { label: "Completed", value: "completed" },
@@ -204,12 +207,14 @@ describe("Task/CreateForm", () => {
     },
   ];
 
-  const mountComponent = (options: {
-    form?: TaskUpdateModel;
-    dates?: { start: string; end: string };
-    isSaving?: boolean;
-    submitLabel?: string;
-  } = {}) => {
+  const mountComponent = (
+    options: {
+      form?: TaskUpdateModel;
+      dates?: { start: string; end: string };
+      isSaving?: boolean;
+      submitLabel?: string;
+    } = {},
+  ) => {
     const form = reactive(options.form ?? createForm());
     const dates = options.dates ?? { ...taskDates };
     const schema = {};
@@ -260,16 +265,10 @@ describe("Task/CreateForm", () => {
     const { wrapper } = mountComponent();
 
     expect(
-      wrapper.findAll(".form-field-stub").map((field) =>
-        field.attributes("data-name"),
-      ),
-    ).toEqual([
-      "title",
-      "description",
-      "status",
-      "assigneeIds",
-      "dateRange",
-    ]);
+      wrapper
+        .findAll(".form-field-stub")
+        .map((field) => field.attributes("data-name")),
+    ).toEqual(["title", "description", "status", "assigneeIds", "dateRange"]);
   });
 
   it("renders translated field labels", () => {
@@ -297,9 +296,7 @@ describe("Task/CreateForm", () => {
   it("initializes fields with provided form values", () => {
     const { wrapper } = mountComponent();
 
-    expect(wrapper.find("input").element.value).toBe(
-      "Implement dashboard",
-    );
+    expect(wrapper.find("input").element.value).toBe("Implement dashboard");
 
     expect(wrapper.find("textarea").element.value).toBe(
       "Complete dashboard functionality",
@@ -327,9 +324,7 @@ describe("Task/CreateForm", () => {
   it("enables autoresize for description textarea", () => {
     const { wrapper } = mountComponent();
 
-    expect(
-      wrapper.find("textarea").attributes("data-autoresize"),
-    ).toBe("true");
+    expect(wrapper.find("textarea").attributes("data-autoresize")).toBe("true");
   });
 
   it("passes task statuses to USelect", () => {
@@ -359,9 +354,7 @@ describe("Task/CreateForm", () => {
     expect(selectMenu.props("valueKey")).toBe("value");
     expect(selectMenu.props("labelKey")).toBe("label");
     expect(selectMenu.props("multiple")).toBe(true);
-    expect(selectMenu.props("placeholder")).toBe(
-      "tasks.form.selectAssignees",
-    );
+    expect(selectMenu.props("placeholder")).toBe("tasks.form.selectAssignees");
   });
 
   it("updates assignee IDs when selection changes", () => {
@@ -394,9 +387,7 @@ describe("Task/CreateForm", () => {
       .findComponent(UIRangeDatePickerStub)
       .vm.$emit("update:modelValue", updatedDates);
 
-    expect(wrapper.emitted("update:taskDates")).toEqual([
-      [updatedDates],
-    ]);
+    expect(wrapper.emitted("update:taskDates")).toEqual([[updatedDates]]);
   });
 
   it("emits closeModal when cancel button is clicked", async () => {

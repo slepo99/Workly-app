@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { isTaskSort } from '../../../server/constants/taskSort'
+import { isTaskSort } from "../../../server/constants/taskSort";
 
 describe("isTaskSort", () => {
   it("returns true for a valid sort field", () => {
@@ -10,4 +10,3 @@ describe("isTaskSort", () => {
     expect(isTaskSort("password")).toBe(false);
   });
 });
-

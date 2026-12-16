@@ -1,4 +1,3 @@
-
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { createPinia, setActivePinia } from "pinia";
 import { mockNuxtImport } from "@nuxt/test-utils/runtime";
@@ -157,9 +156,7 @@ describe("useMeetingsStore", () => {
     it("uses the default page when no page is provided", async () => {
       const store = useMeetingsStore();
 
-      const getMeetings = vi.fn().mockResolvedValue(
-        createMeetingsResponse(),
-      );
+      const getMeetings = vi.fn().mockResolvedValue(createMeetingsResponse());
 
       mocks.useMeetingsApi.mockReturnValue({ getMeetings });
 
@@ -316,10 +313,7 @@ describe("useMeetingsStore", () => {
     it("removes a meeting and updates pagination", () => {
       const store = useMeetingsStore();
 
-      store.meetings = [
-        createMeeting("meeting-1"),
-        createMeeting("meeting-2"),
-      ];
+      store.meetings = [createMeeting("meeting-1"), createMeeting("meeting-2")];
 
       store.total = 13;
       store.totalPages = 2;

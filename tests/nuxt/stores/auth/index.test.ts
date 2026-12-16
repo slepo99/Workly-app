@@ -1,12 +1,4 @@
-
-import {
-  afterEach,
-  beforeEach,
-  describe,
-  expect,
-  it,
-  vi,
-} from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { createPinia, setActivePinia } from "pinia";
 import { mockNuxtImport } from "@nuxt/test-utils/runtime";
 
@@ -185,9 +177,7 @@ describe("useAuthStore", () => {
 
       store.user = createUser();
 
-      const getMe = vi.fn().mockRejectedValue(
-        new Error("Unauthorized"),
-      );
+      const getMe = vi.fn().mockRejectedValue(new Error("Unauthorized"));
 
       mocks.useAuthApi.mockReturnValue({ getMe });
 

@@ -1,4 +1,3 @@
-
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { mockNuxtImport } from "@nuxt/test-utils/runtime";
 
@@ -183,9 +182,7 @@ describe("useUsersApi", () => {
 
       const result = await getUserPersonalStats("user-1");
 
-      expect(mocks.$api).toHaveBeenCalledWith(
-        "/users/user-1/personal-stats",
-      );
+      expect(mocks.$api).toHaveBeenCalledWith("/users/user-1/personal-stats");
 
       expect(result).toEqual(stats);
     });
@@ -233,15 +230,12 @@ describe("useUsersApi", () => {
 
       const result = await updateUserRole("user-1", ROLES.MANAGER);
 
-      expect(mocks.$api).toHaveBeenCalledWith(
-        "/users/user-1/role",
-        {
-          method: "PATCH",
-          body: {
-            role: ROLES.MANAGER,
-          },
+      expect(mocks.$api).toHaveBeenCalledWith("/users/user-1/role", {
+        method: "PATCH",
+        body: {
+          role: ROLES.MANAGER,
         },
-      );
+      });
 
       expect(result).toEqual(updatedUser);
     });

@@ -89,7 +89,11 @@ describe("formatTaskLogMessage", () => {
 
     it("formats the old and new start date", () => {
       const result = formatTaskLogMessage(
-        createLog({ action: "startDate", oldValue: oldDate, newValue: newDate }),
+        createLog({
+          action: "startDate",
+          oldValue: oldDate,
+          newValue: newDate,
+        }),
       );
 
       expect(result).toEqual({

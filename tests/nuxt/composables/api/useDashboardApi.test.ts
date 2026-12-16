@@ -1,4 +1,3 @@
-
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { mockNuxtImport } from "@nuxt/test-utils/runtime";
 
@@ -53,13 +52,8 @@ function createTask(id = "task-1"): TasksModel {
 
 function createDashboardTasks(): DashboardTasksModel {
   return {
-    recentTasks: [
-      createTask("task-1"),
-      createTask("task-2"),
-    ],
-    upcomingDeadlines: [
-      createTask("task-3"),
-    ],
+    recentTasks: [createTask("task-1"), createTask("task-2")],
+    upcomingDeadlines: [createTask("task-3")],
   };
 }
 

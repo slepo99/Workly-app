@@ -1,4 +1,3 @@
-
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { createPinia, setActivePinia } from "pinia";
 import { mockNuxtImport } from "@nuxt/test-utils/runtime";
@@ -36,9 +35,7 @@ function createTask(id = "task-1"): TasksModel {
   };
 }
 
-function createGroupedProject(
-  id = "project-1",
-): GroupedTasksProjectModel {
+function createGroupedProject(id = "project-1"): GroupedTasksProjectModel {
   return {
     id,
     name: "Workly",
@@ -146,10 +143,7 @@ describe("useTasksStore", () => {
       const store = useTasksStore();
 
       store.search = "authentication";
-      store.statuses = [
-        TASK_STATUSES.PENDING,
-        TASK_STATUSES.IN_PROGRESS,
-      ];
+      store.statuses = [TASK_STATUSES.PENDING, TASK_STATUSES.IN_PROGRESS];
       store.sortBy = TASK_SORT_FIELDS.TITLE;
 
       const response = createGroupedResponse({
@@ -173,10 +167,7 @@ describe("useTasksStore", () => {
         page: 2,
         limit: GROUPED_TASKS_PAGINATION.LIMIT,
         search: "authentication",
-        statuses: [
-          TASK_STATUSES.PENDING,
-          TASK_STATUSES.IN_PROGRESS,
-        ],
+        statuses: [TASK_STATUSES.PENDING, TASK_STATUSES.IN_PROGRESS],
         sort: TASK_SORT_FIELDS.TITLE,
         order: TASK_SORT_ORDERS.ASC,
       });
@@ -192,9 +183,9 @@ describe("useTasksStore", () => {
     it("uses the default page when no page is provided", async () => {
       const store = useTasksStore();
 
-      const getGroupedTasks = vi.fn().mockResolvedValue(
-        createGroupedResponse(),
-      );
+      const getGroupedTasks = vi
+        .fn()
+        .mockResolvedValue(createGroupedResponse());
 
       mocks.useTasksApi.mockReturnValue({ getGroupedTasks });
 
@@ -219,9 +210,7 @@ describe("useTasksStore", () => {
     it("ignores the response of a cancelled request", async () => {
       const store = useTasksStore();
 
-      let resolveRequest!: (
-        value: GroupedTasksResponseModel,
-      ) => void;
+      let resolveRequest!: (value: GroupedTasksResponseModel) => void;
 
       const getGroupedTasks = vi.fn(
         (_params: { signal?: AbortSignal }) =>
@@ -233,7 +222,6 @@ describe("useTasksStore", () => {
       mocks.useTasksApi.mockReturnValue({ getGroupedTasks });
 
       const request = store.loadGroupedTasks(2);
-
 
       const signal = getGroupedTasks.mock.calls[0]?.[0]?.signal;
 
@@ -261,9 +249,7 @@ describe("useTasksStore", () => {
     it("cancels the previous request when loading grouped tasks again", async () => {
       const store = useTasksStore();
 
-      let resolveFirstRequest!: (
-        value: GroupedTasksResponseModel,
-      ) => void;
+      let resolveFirstRequest!: (value: GroupedTasksResponseModel) => void;
 
       const firstResponse = new Promise<GroupedTasksResponseModel>(
         (resolve) => {

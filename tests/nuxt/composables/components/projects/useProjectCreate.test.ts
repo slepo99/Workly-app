@@ -1,11 +1,4 @@
-
-import {
-  beforeEach,
-  describe,
-  expect,
-  it,
-  vi,
-} from "vitest";
+import { beforeEach, describe, expect, it, vi } from "vitest";
 import { createPinia, setActivePinia } from "pinia";
 import { ref } from "vue";
 import { mockNuxtImport } from "@nuxt/test-utils/runtime";
@@ -116,13 +109,7 @@ describe("useProjectCreate", () => {
 
   describe("saveProject", () => {
     it("creates a project without an image", async () => {
-      const {
-        form,
-        isOpen,
-        saveProject,
-        isSaving,
-        loadProjects,
-      } = setup();
+      const { form, isOpen, saveProject, isSaving, loadProjects } = setup();
 
       form.name = "Workly";
       form.description = "Project management platform";
@@ -165,12 +152,7 @@ describe("useProjectCreate", () => {
     });
 
     it("uploads an image before creating a project", async () => {
-      const {
-        form,
-        saveProject,
-        isOpen,
-        loadProjects,
-      } = setup();
+      const { form, saveProject, isOpen, loadProjects } = setup();
 
       const file = new File(["image"], "project.png", {
         type: "image/png",
@@ -216,13 +198,7 @@ describe("useProjectCreate", () => {
     });
 
     it("deletes the uploaded image when project creation fails", async () => {
-      const {
-        form,
-        saveProject,
-        isOpen,
-        isSaving,
-        loadProjects,
-      } = setup();
+      const { form, saveProject, isOpen, isSaving, loadProjects } = setup();
 
       const file = new File(["image"], "project.png", {
         type: "image/png",
@@ -257,9 +233,7 @@ describe("useProjectCreate", () => {
 
       await saveProject();
 
-      expect(deleteFile).toHaveBeenCalledWith(
-        "uploads/project.png",
-      );
+      expect(deleteFile).toHaveBeenCalledWith("uploads/project.png");
 
       expect(isOpen.value).toBe(true);
       expect(isSaving.value).toBe(false);
@@ -281,13 +255,7 @@ describe("useProjectCreate", () => {
     });
 
     it("handles image upload failure without creating a project", async () => {
-      const {
-        form,
-        saveProject,
-        isOpen,
-        isSaving,
-        loadProjects,
-      } = setup();
+      const { form, saveProject, isOpen, isSaving, loadProjects } = setup();
 
       form.name = "Workly";
       form.image = new File(["image"], "project.png", {
@@ -332,13 +300,7 @@ describe("useProjectCreate", () => {
     });
 
     it("shows a warning when refreshing projects fails", async () => {
-      const {
-        form,
-        saveProject,
-        isOpen,
-        isSaving,
-        loadProjects,
-      } = setup();
+      const { form, saveProject, isOpen, isSaving, loadProjects } = setup();
 
       form.name = "Workly";
 
@@ -388,11 +350,7 @@ describe("useProjectCreate", () => {
     });
 
     it("prevents duplicate requests while saving", async () => {
-      const {
-        form,
-        saveProject,
-        isSaving,
-      } = setup();
+      const { form, saveProject, isSaving } = setup();
 
       form.name = "Workly";
 

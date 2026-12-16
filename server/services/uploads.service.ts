@@ -1,9 +1,7 @@
 import { randomUUID } from "node:crypto";
 import { supabase } from "~~/server/utils/supabase";
 
-export async function uploadImage(file: {
-  data: Buffer;
-}) {
+export async function uploadImage(file: { data: Buffer }) {
   let extension: string;
   let contentType: string;
 
@@ -17,7 +15,9 @@ export async function uploadImage(file: {
     contentType = "image/jpeg";
   } else if (
     file.data.length >= 8 &&
-    file.data.subarray(0, 8).equals(Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]))
+    file.data
+      .subarray(0, 8)
+      .equals(Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]))
   ) {
     extension = "png";
     contentType = "image/png";

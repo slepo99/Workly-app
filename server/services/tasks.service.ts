@@ -14,7 +14,10 @@ import {
 import { ROLES, type Role } from "~~/server/constants/roles";
 import type { TaskSort } from "../constants/taskSort";
 import { getTaskAccessCondition } from "../policies/task.policy";
-import { getProjectAccessCondition, hasProjectAccess } from "../policies/project.policy";
+import {
+  getProjectAccessCondition,
+  hasProjectAccess,
+} from "../policies/project.policy";
 import {
   createTaskLogs,
   type DbTransaction,

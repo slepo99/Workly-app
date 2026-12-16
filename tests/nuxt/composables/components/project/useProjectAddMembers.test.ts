@@ -1,11 +1,4 @@
-
-import {
-  beforeEach,
-  describe,
-  expect,
-  it,
-  vi,
-} from "vitest";
+import { beforeEach, describe, expect, it, vi } from "vitest";
 import { createPinia, setActivePinia } from "pinia";
 import { ref } from "vue";
 import { mockNuxtImport } from "@nuxt/test-utils/runtime";
@@ -82,12 +75,7 @@ describe("useProjectAddMembers", () => {
 
   describe("initial state", () => {
     it("initializes with default values", () => {
-      const {
-        isLoading,
-        isOpen,
-        isSaving,
-        selectedUsers,
-      } = setup();
+      const { isLoading, isOpen, isSaving, selectedUsers } = setup();
 
       expect(isLoading.value).toBe(false);
       expect(isOpen.value).toBe(false);
@@ -98,10 +86,7 @@ describe("useProjectAddMembers", () => {
 
   describe("getUsersList", () => {
     it("formats available users for select options", () => {
-      const {
-        getUsersList,
-        projectStore,
-      } = setup();
+      const { getUsersList, projectStore } = setup();
 
       projectStore.availableUsers = [
         createUser(),
@@ -133,19 +118,13 @@ describe("useProjectAddMembers", () => {
     });
 
     it("updates the list when available users change", () => {
-      const {
-        getUsersList,
-        projectStore,
-      } = setup();
+      const { getUsersList, projectStore } = setup();
 
       projectStore.availableUsers = [createUser()];
 
       expect(getUsersList.value).toHaveLength(1);
 
-      projectStore.availableUsers = [
-        createUser(),
-        createUser("user-2", "Max"),
-      ];
+      projectStore.availableUsers = [createUser(), createUser("user-2", "Max")];
 
       expect(getUsersList.value).toHaveLength(2);
       expect(getUsersList.value[1].label).toBe("Max");
@@ -171,36 +150,24 @@ describe("useProjectAddMembers", () => {
 
       await loadUsers();
 
-      expect(loadAvailableUsersForProject).toHaveBeenCalledWith(
-        "project-1",
-      );
+      expect(loadAvailableUsersForProject).toHaveBeenCalledWith("project-1");
 
       expect(projectStore.availableUsers).toEqual(users);
       expect(isLoading.value).toBe(false);
     });
 
     it("uses the latest project ID when loading users", async () => {
-      const {
-        loadUsers,
-        projectId,
-        loadAvailableUsersForProject,
-      } = setup();
+      const { loadUsers, projectId, loadAvailableUsersForProject } = setup();
 
       projectId.value = "project-2";
 
       await loadUsers();
 
-      expect(loadAvailableUsersForProject).toHaveBeenCalledWith(
-        "project-2",
-      );
+      expect(loadAvailableUsersForProject).toHaveBeenCalledWith("project-2");
     });
 
     it("handles errors when loading users fails", async () => {
-      const {
-        loadUsers,
-        isLoading,
-        loadAvailableUsersForProject,
-      } = setup();
+      const { loadUsers, isLoading, loadAvailableUsersForProject } = setup();
 
       const error = new Error("Failed to load users");
 
@@ -218,10 +185,7 @@ describe("useProjectAddMembers", () => {
         color: "error",
       });
 
-      expect(consoleError).toHaveBeenCalledWith(
-        "Error loading users:",
-        error,
-      );
+      expect(consoleError).toHaveBeenCalledWith("Error loading users:", error);
 
       expect(isLoading.value).toBe(false);
 
@@ -342,10 +306,7 @@ describe("useProjectAddMembers", () => {
         color: "error",
       });
 
-      expect(consoleError).toHaveBeenCalledWith(
-        "Error adding members:",
-        error,
-      );
+      expect(consoleError).toHaveBeenCalledWith("Error adding members:", error);
 
       expect(loadProjectMembers).not.toHaveBeenCalled();
       expect(selectedUsers.value).toEqual(["user-1"]);

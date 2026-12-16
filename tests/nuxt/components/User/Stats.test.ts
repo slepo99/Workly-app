@@ -44,9 +44,7 @@ describe("User/Stats", () => {
     tasksCompletitionRate: 60,
   };
 
-  const mountComponent = (
-    userStats: UserPersonalStatsModel = stats,
-  ) =>
+  const mountComponent = (userStats: UserPersonalStatsModel = stats) =>
     mount(UserStats, {
       props: {
         stats: userStats,
@@ -89,9 +87,7 @@ describe("User/Stats", () => {
     const wrapper = mountComponent();
     const stat = wrapper.findAll(".small-stat-stub")[2];
 
-    expect(stat.find(".stat-title").text()).toBe(
-      "users.detail.stats.pending",
-    );
+    expect(stat.find(".stat-title").text()).toBe("users.detail.stats.pending");
     expect(stat.find(".stat-value").text()).toBe("3");
   });
 
@@ -99,9 +95,7 @@ describe("User/Stats", () => {
     const wrapper = mountComponent();
     const stat = wrapper.findAll(".small-stat-stub")[3];
 
-    expect(stat.find(".stat-title").text()).toBe(
-      "users.detail.stats.projects",
-    );
+    expect(stat.find(".stat-title").text()).toBe("users.detail.stats.projects");
     expect(stat.find(".stat-value").text()).toBe("4");
   });
 
@@ -109,9 +103,7 @@ describe("User/Stats", () => {
     const wrapper = mountComponent();
     const stat = wrapper.findAll(".small-stat-stub")[4];
 
-    expect(stat.find(".stat-title").text()).toBe(
-      "users.detail.stats.tasks",
-    );
+    expect(stat.find(".stat-title").text()).toBe("users.detail.stats.tasks");
     expect(stat.find(".stat-value").text()).toBe("20");
   });
 
@@ -129,9 +121,7 @@ describe("User/Stats", () => {
     const wrapper = mountComponent();
 
     expect(
-      wrapper.findAll(".icon-stub").map((icon) =>
-        icon.attributes("data-name"),
-      ),
+      wrapper.findAll(".icon-stub").map((icon) => icon.attributes("data-name")),
     ).toEqual([
       "i-lucide-clipboard-list",
       "i-lucide-square-check",

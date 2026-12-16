@@ -188,13 +188,13 @@ describe("Meetings/CreateModal", () => {
     const closedWrapper = await mountComponent(false);
     const openWrapper = await mountComponent(true);
 
-    expect(
-      closedWrapper.find(".modal-stub").attributes("data-open"),
-    ).toBe("false");
+    expect(closedWrapper.find(".modal-stub").attributes("data-open")).toBe(
+      "false",
+    );
 
-    expect(
-      openWrapper.find(".modal-stub").attributes("data-open"),
-    ).toBe("true");
+    expect(openWrapper.find(".modal-stub").attributes("data-open")).toBe(
+      "true",
+    );
   });
 
   it("renders trigger slot", async () => {
@@ -212,9 +212,7 @@ describe("Meetings/CreateModal", () => {
   it("renders MeetingsCreateForm inside modal body", async () => {
     const wrapper = await mountComponent(true);
 
-    expect(
-      wrapper.find(".modal-body .create-form-stub").exists(),
-    ).toBe(true);
+    expect(wrapper.find(".modal-body .create-form-stub").exists()).toBe(true);
   });
 
   it("passes form data and schema to MeetingsCreateForm", async () => {
@@ -231,9 +229,7 @@ describe("Meetings/CreateModal", () => {
 
     const form = wrapper.findComponent(MeetingsCreateFormStub);
 
-    expect(form.props("selectStatusItems")).toEqual(
-      mocks.meetingStatuses,
-    );
+    expect(form.props("selectStatusItems")).toEqual(mocks.meetingStatuses);
   });
 
   it("passes available projects to MeetingsCreateForm", async () => {
@@ -251,9 +247,7 @@ describe("Meetings/CreateModal", () => {
 
     const form = wrapper.findComponent(MeetingsCreateFormStub);
 
-    expect(form.props("selectMembersItems")).toEqual(
-      mocks.getMembersForSelect,
-    );
+    expect(form.props("selectMembersItems")).toEqual(mocks.getMembersForSelect);
   });
 
   it("passes meeting dates to MeetingsCreateForm", async () => {
@@ -325,9 +319,7 @@ describe("Meetings/CreateModal", () => {
 
     await wrapper.find(".close-form-button").trigger("click");
 
-    expect(wrapper.find(".modal-stub").attributes("data-open")).toBe(
-      "false",
-    );
+    expect(wrapper.find(".modal-stub").attributes("data-open")).toBe("false");
   });
 
   it("forwards modal open updates to the parent", async () => {
@@ -356,9 +348,7 @@ describe("Meetings/CreateModal", () => {
     await wrapper.find(".create-meeting-button").trigger("click");
     await flushPromises();
 
-    expect(wrapper.find(".modal-stub").attributes("data-open")).toBe(
-      "false",
-    );
+    expect(wrapper.find(".modal-stub").attributes("data-open")).toBe("false");
 
     expect(wrapper.emitted("updated")).toHaveLength(1);
 

@@ -10,9 +10,7 @@ import CardCollapsible from "~/components/Meetings/CardCollapsible.vue";
 const mocks = vi.hoisted(() => ({
   t: vi.fn((key: string) => key),
   navigateTo: vi.fn(),
-  getMeetingStatusLabel: vi.fn(
-    (status: string) => `status:${status}`,
-  ),
+  getMeetingStatusLabel: vi.fn((status: string) => `status:${status}`),
   useCardCollapsible: vi.fn(),
   useClipboard: vi.fn(),
   copy: vi.fn(),
@@ -278,10 +276,7 @@ describe("Meetings/CardCollapsible", () => {
     let composableCallback: (() => void) | undefined;
 
     mocks.useCardCollapsible.mockImplementation(
-      (
-        meetingRef: { value: MeetingModel },
-        onDeleted?: () => void,
-      ) => {
+      (meetingRef: { value: MeetingModel }, onDeleted?: () => void) => {
         composableCallback = onDeleted;
 
         return {
@@ -365,9 +360,7 @@ describe("Meetings/CardCollapsible", () => {
     const indicator = wrapper.find(".indicator-stub");
 
     expect(indicator.attributes("data-indicator")).toBe("true");
-    expect(indicator.attributes("data-tooltip")).toBe(
-      "meetings.card.upcoming",
-    );
+    expect(indicator.attributes("data-tooltip")).toBe("meetings.card.upcoming");
   });
 
   it("renders overdue indicator for an expired meeting", () => {
@@ -380,9 +373,7 @@ describe("Meetings/CardCollapsible", () => {
     const indicator = wrapper.find(".indicator-stub");
 
     expect(indicator.attributes("data-indicator")).toBe("false");
-    expect(indicator.attributes("data-tooltip")).toBe(
-      "meetings.card.overdue",
-    );
+    expect(indicator.attributes("data-tooltip")).toBe("meetings.card.overdue");
   });
 
   it("renders scheduled status with primary color", () => {
@@ -416,9 +407,7 @@ describe("Meetings/CardCollapsible", () => {
 
     expect(avatars.length).toBeGreaterThanOrEqual(4);
 
-    expect(avatars[0].attributes("data-src")).toBe(
-      "/avatars/john.png",
-    );
+    expect(avatars[0].attributes("data-src")).toBe("/avatars/john.png");
     expect(avatars[0].attributes("data-alt")).toBe("john doe");
 
     expect(avatars[1].attributes("data-src")).toBeUndefined();
@@ -430,13 +419,13 @@ describe("Meetings/CardCollapsible", () => {
       authUserId: "user-1",
     });
 
-    expect(
-      wrapper.find('[aria-label="meetings.card.edit"]').exists(),
-    ).toBe(true);
+    expect(wrapper.find('[aria-label="meetings.card.edit"]').exists()).toBe(
+      true,
+    );
 
-    expect(
-      wrapper.find('[aria-label="meetings.card.delete"]').exists(),
-    ).toBe(true);
+    expect(wrapper.find('[aria-label="meetings.card.delete"]').exists()).toBe(
+      true,
+    );
   });
 
   it("hides edit and delete buttons for another user", () => {
@@ -444,13 +433,13 @@ describe("Meetings/CardCollapsible", () => {
       authUserId: "user-2",
     });
 
-    expect(
-      wrapper.find('[aria-label="meetings.card.edit"]').exists(),
-    ).toBe(false);
+    expect(wrapper.find('[aria-label="meetings.card.edit"]').exists()).toBe(
+      false,
+    );
 
-    expect(
-      wrapper.find('[aria-label="meetings.card.delete"]').exists(),
-    ).toBe(false);
+    expect(wrapper.find('[aria-label="meetings.card.delete"]').exists()).toBe(
+      false,
+    );
   });
 
   it("hides edit and delete buttons when there is no authenticated user", () => {
@@ -458,21 +447,19 @@ describe("Meetings/CardCollapsible", () => {
       authUserId: null,
     });
 
-    expect(
-      wrapper.find('[aria-label="meetings.card.edit"]').exists(),
-    ).toBe(false);
+    expect(wrapper.find('[aria-label="meetings.card.edit"]').exists()).toBe(
+      false,
+    );
 
-    expect(
-      wrapper.find('[aria-label="meetings.card.delete"]').exists(),
-    ).toBe(false);
+    expect(wrapper.find('[aria-label="meetings.card.delete"]').exists()).toBe(
+      false,
+    );
   });
 
   it("emits meetingUpdated when edit modal emits updated", async () => {
     const { wrapper } = mountComponent();
 
-    await wrapper
-      .findComponent(MeetingsEditModalStub)
-      .vm.$emit("updated");
+    await wrapper.findComponent(MeetingsEditModalStub).vm.$emit("updated");
 
     expect(wrapper.emitted("meetingUpdated")).toHaveLength(1);
   });
@@ -496,9 +483,7 @@ describe("Meetings/CardCollapsible", () => {
       .find((avatar) => avatar.attributes("data-size") === "lg");
 
     expect(creatorAvatar).toBeDefined();
-    expect(creatorAvatar!.attributes("data-src")).toBe(
-      "/avatars/john.png",
-    );
+    expect(creatorAvatar!.attributes("data-src")).toBe("/avatars/john.png");
   });
 
   it("does not render creator section when creator is not an assignee", () => {
@@ -557,17 +542,13 @@ describe("Meetings/CardCollapsible", () => {
     expect(wrapper.text()).toContain("Discuss current sprint");
     expect(wrapper.text()).toContain(meeting.meetingUrl);
 
-    expect(
-      wrapper.find(`a[href="${meeting.meetingUrl}"]`).exists(),
-    ).toBe(true);
+    expect(wrapper.find(`a[href="${meeting.meetingUrl}"]`).exists()).toBe(true);
   });
 
   it("opens delete modal when its open state is updated", async () => {
     const { wrapper, isDeleteModalOpen } = mountComponent();
 
-    await wrapper
-      .findComponent(UModalStub)
-      .vm.$emit("update:open", true);
+    await wrapper.findComponent(UModalStub).vm.$emit("update:open", true);
 
     expect(isDeleteModalOpen.value).toBe(true);
   });
@@ -640,9 +621,7 @@ describe("Meetings/CardCollapsible", () => {
     expect(mocks.useClipboard).toHaveBeenCalled();
     expect(mocks.copy).toHaveBeenCalledWith(meeting.meetingUrl);
 
-    expect(
-      wrapper.findComponent(UTooltipStub).props("open"),
-    ).toBe(true);
+    expect(wrapper.findComponent(UTooltipStub).props("open")).toBe(true);
   });
 
   it("shows copied tooltip text when URL has been copied", () => {
@@ -650,17 +629,17 @@ describe("Meetings/CardCollapsible", () => {
       copied: true,
     });
 
-    expect(
-      wrapper.findComponent(UTooltipStub).props("text"),
-    ).toBe("meetings.card.copied");
+    expect(wrapper.findComponent(UTooltipStub).props("text")).toBe(
+      "meetings.card.copied",
+    );
   });
 
   it("shows copy link tooltip text before copying", () => {
     const { wrapper } = mountComponent();
 
-    expect(
-      wrapper.findComponent(UTooltipStub).props("text"),
-    ).toBe("meetings.card.copyLink");
+    expect(wrapper.findComponent(UTooltipStub).props("text")).toBe(
+      "meetings.card.copyLink",
+    );
   });
 
   it("emits meetingUpdated when useCardCollapsible invokes its callback", () => {

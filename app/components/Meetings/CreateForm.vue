@@ -6,7 +6,11 @@
     @submit="emit('createMeeting')"
   >
     <UFormField :label="t('meetings.form.title')" name="title" required>
-      <UInput v-model="form.title" :placeholder="t('meetings.form.titlePlaceholder')" class="w-full" />
+      <UInput
+        v-model="form.title"
+        :placeholder="t('meetings.form.titlePlaceholder')"
+        class="w-full"
+      />
     </UFormField>
 
     <UFormField :label="t('meetings.form.description')" name="description">

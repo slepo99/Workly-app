@@ -115,9 +115,7 @@ describe("FilterButtons", () => {
       [["pending", "in_progress"]],
     ]);
 
-    expect(wrapper.emitted("change")).toEqual([
-      [["pending", "in_progress"]],
-    ]);
+    expect(wrapper.emitted("change")).toEqual([[["pending", "in_progress"]]]);
   });
 
   it("removes a filter from selectedStatus when clicked again", async () => {
@@ -125,13 +123,9 @@ describe("FilterButtons", () => {
 
     await wrapper.findAll("button")[1].trigger("click");
 
-    expect(wrapper.emitted("update:modelValue")).toEqual([
-      [["completed"]],
-    ]);
+    expect(wrapper.emitted("update:modelValue")).toEqual([[["completed"]]]);
 
-    expect(wrapper.emitted("change")).toEqual([
-      [["completed"]],
-    ]);
+    expect(wrapper.emitted("change")).toEqual([[["completed"]]]);
   });
 
   it("clears all selected filters when all button is clicked", async () => {
@@ -139,13 +133,9 @@ describe("FilterButtons", () => {
 
     await wrapper.findAll("button")[0].trigger("click");
 
-    expect(wrapper.emitted("update:modelValue")).toEqual([
-      [[]],
-    ]);
+    expect(wrapper.emitted("update:modelValue")).toEqual([[[]]]);
 
-    expect(wrapper.emitted("change")).toEqual([
-      [[]],
-    ]);
+    expect(wrapper.emitted("change")).toEqual([[[]]]);
   });
 
   it("does not add duplicate filters", async () => {
@@ -153,8 +143,6 @@ describe("FilterButtons", () => {
 
     await wrapper.findAll("button")[1].trigger("click");
 
-    expect(wrapper.emitted("update:modelValue")).toEqual([
-      [[]],
-    ]);
+    expect(wrapper.emitted("update:modelValue")).toEqual([[[]]]);
   });
 });

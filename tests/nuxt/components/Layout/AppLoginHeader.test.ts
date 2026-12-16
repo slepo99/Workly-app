@@ -64,9 +64,7 @@ describe("AppLoginHeader", () => {
   it("links logo to login page", () => {
     const wrapper = mountComponent();
 
-    expect(wrapper.find(".nuxt-link-stub").attributes("href")).toBe(
-      "/login",
-    );
+    expect(wrapper.find(".nuxt-link-stub").attributes("href")).toBe("/login");
   });
 
   it("renders translated header title", () => {
@@ -78,9 +76,7 @@ describe("AppLoginHeader", () => {
   it("renders settings component in right slot", () => {
     const wrapper = mountComponent();
 
-    expect(wrapper.find(".header-right .settings-stub").exists()).toBe(
-      true,
-    );
+    expect(wrapper.find(".header-right .settings-stub").exists()).toBe(true);
   });
 
   it("renders logo and title in left slot", () => {

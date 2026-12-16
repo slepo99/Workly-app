@@ -146,9 +146,7 @@ const UDropdownMenuStub = defineComponent({
 });
 
 describe("TaskCard", () => {
-  const createTask = (
-    overrides: Partial<TasksModel> = {},
-  ): TasksModel => ({
+  const createTask = (overrides: Partial<TasksModel> = {}): TasksModel => ({
     id: "task-1",
     projectId: "project-1",
     title: "Complete dashboard",
@@ -229,9 +227,7 @@ describe("TaskCard", () => {
       }),
     );
 
-    expect(wrapper.text()).toContain(
-      "dashboard.taskActivity.noDueDate",
-    );
+    expect(wrapper.text()).toContain("dashboard.taskActivity.noDueDate");
     expect(mocks.getTaskTermination).toHaveBeenCalledWith(null);
   });
 
@@ -243,9 +239,7 @@ describe("TaskCard", () => {
     expect(badges).toHaveLength(2);
     expect(badges[1].attributes("data-color")).toBe("warning");
 
-    expect(wrapper.text()).toContain(
-      "dashboard.taskActivity.priority.medium",
-    );
+    expect(wrapper.text()).toContain("dashboard.taskActivity.priority.medium");
   });
 
   it("does not render priority badge for completed tasks", () => {
@@ -266,9 +260,7 @@ describe("TaskCard", () => {
 
     expect(avatars).toHaveLength(2);
 
-    expect(avatars[0].attributes("data-src")).toBe(
-      "/avatars/john.png",
-    );
+    expect(avatars[0].attributes("data-src")).toBe("/avatars/john.png");
     expect(avatars[0].attributes("data-alt")).toBe("John");
 
     expect(avatars[1].attributes("data-src")).toBeUndefined();

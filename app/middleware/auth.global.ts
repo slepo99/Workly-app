@@ -7,8 +7,7 @@ export default defineNuxtRouteMiddleware(async (to) => {
     await authStore.fetchMe();
   });
 
-
-if (to.matched.length === 0 || to.name === "slug") return;
+  if (to.matched.length === 0 || to.name === "slug") return;
 
   const isAuthPage = to.path === "/login" || to.path === "/register";
   const isPublicPage = ["/privacy", "/terms", "/contact"].includes(to.path);

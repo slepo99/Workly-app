@@ -1,11 +1,4 @@
-
-import {
-  beforeEach,
-  describe,
-  expect,
-  it,
-  vi,
-} from "vitest";
+import { beforeEach, describe, expect, it, vi } from "vitest";
 import { createPinia, setActivePinia } from "pinia";
 import { ref } from "vue";
 import { mockNuxtImport } from "@nuxt/test-utils/runtime";
@@ -35,9 +28,7 @@ mockNuxtImport("useProjectMembersApi", () => mocks.useProjectMembersApi);
 mockNuxtImport("useToast", () => mocks.useToast);
 mockNuxtImport("useI18n", () => mocks.useI18n);
 
-function createTask(
-  overrides: Partial<TasksModel> = {},
-): TasksModel {
+function createTask(overrides: Partial<TasksModel> = {}): TasksModel {
   return {
     id: "task-1",
     projectId: "project-1",
@@ -103,11 +94,7 @@ describe("useTaskEdit", () => {
 
     const taskStore = useTaskStore();
 
-    const composable = useTaskEdit(
-      task,
-      isOpen,
-      callbacks,
-    );
+    const composable = useTaskEdit(task, isOpen, callbacks);
 
     return {
       ...composable,
@@ -196,19 +183,11 @@ describe("useTaskEdit", () => {
         ],
       });
 
-      const {
-        form,
-        resetForm,
-        taskStore,
-      } = setup(selectedTask);
+      const { form, resetForm, taskStore } = setup(selectedTask);
 
-      const members = [
-        createProjectMember(USER_1_ID, "Anna"),
-      ];
+      const members = [createProjectMember(USER_1_ID, "Anna")];
 
-      const getProjectMembersById = vi
-        .fn()
-        .mockResolvedValue(members);
+      const getProjectMembersById = vi.fn().mockResolvedValue(members);
 
       mocks.useProjectMembersApi.mockReturnValue({
         getProjectMembersById,
@@ -216,9 +195,7 @@ describe("useTaskEdit", () => {
 
       await resetForm();
 
-      expect(getProjectMembersById).toHaveBeenCalledWith(
-        "project-1",
-      );
+      expect(getProjectMembersById).toHaveBeenCalledWith("project-1");
 
       expect(taskStore.projectMembers).toEqual(members);
 
@@ -266,13 +243,7 @@ describe("useTaskEdit", () => {
 
   describe("editTask", () => {
     it("sends only changed fields and updates the task successfully", async () => {
-      const {
-        form,
-        isOpen,
-        isSaving,
-        editTask,
-        callbacks,
-      } = setup();
+      const { form, isOpen, isSaving, editTask, callbacks } = setup();
 
       form.title = "Updated task";
       form.description = "Task description";
@@ -289,15 +260,12 @@ describe("useTaskEdit", () => {
 
       await editTask();
 
-      expect(updateTask).toHaveBeenCalledWith(
-        "task-1",
-        {
-          title: "Updated task",
-          status: TASK_STATUSES.IN_PROGRESS,
-          assigneeIds: [USER_2_ID],
-          endDate: "2026-01-15T10:00:00",
-        },
-      );
+      expect(updateTask).toHaveBeenCalledWith("task-1", {
+        title: "Updated task",
+        status: TASK_STATUSES.IN_PROGRESS,
+        assigneeIds: [USER_2_ID],
+        endDate: "2026-01-15T10:00:00",
+      });
 
       expect(isOpen.value).toBe(false);
       expect(isSaving.value).toBe(false);
@@ -312,12 +280,7 @@ describe("useTaskEdit", () => {
     });
 
     it("closes the modal without an API request when nothing changed", async () => {
-      const {
-        form,
-        isOpen,
-        editTask,
-        callbacks,
-      } = setup();
+      const { form, isOpen, editTask, callbacks } = setup();
 
       form.title = "Original task";
       form.description = "Task description";
@@ -340,10 +303,7 @@ describe("useTaskEdit", () => {
     });
 
     it("does nothing when there is no selected task", async () => {
-      const {
-        isOpen,
-        editTask,
-      } = setup(null);
+      const { isOpen, editTask } = setup(null);
 
       const updateTask = vi.fn();
 
@@ -358,13 +318,7 @@ describe("useTaskEdit", () => {
     });
 
     it("handles API errors without closing the modal", async () => {
-      const {
-        form,
-        isOpen,
-        isSaving,
-        editTask,
-        callbacks,
-      } = setup();
+      const { form, isOpen, isSaving, editTask, callbacks } = setup();
 
       const error = new Error("Failed to update task");
 
@@ -390,10 +344,7 @@ describe("useTaskEdit", () => {
         color: "error",
       });
 
-      expect(consoleError).toHaveBeenCalledWith(
-        "Error updating task:",
-        error,
-      );
+      expect(consoleError).toHaveBeenCalledWith("Error updating task:", error);
 
       expect(isOpen.value).toBe(true);
       expect(isSaving.value).toBe(false);
@@ -403,11 +354,7 @@ describe("useTaskEdit", () => {
     });
 
     it("prevents duplicate requests while saving", async () => {
-      const {
-        form,
-        isSaving,
-        editTask,
-      } = setup();
+      const { form, isSaving, editTask } = setup();
 
       form.title = "Updated task";
 

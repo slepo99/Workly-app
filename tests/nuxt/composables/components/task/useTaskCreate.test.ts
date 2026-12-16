@@ -1,4 +1,3 @@
-
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { ref } from "vue";
 import { mockNuxtImport } from "@nuxt/test-utils/runtime";
@@ -68,9 +67,7 @@ describe("useTaskCreate", () => {
   });
 
   function setup() {
-    const projectMembers = ref<ProjectMemberModel[]>([
-      createProjectMember(),
-    ]);
+    const projectMembers = ref<ProjectMemberModel[]>([createProjectMember()]);
 
     const project = ref(createProject());
     const isOpen = ref(true);
@@ -222,13 +219,7 @@ describe("useTaskCreate", () => {
 
   describe("createTask", () => {
     it("creates task, resets form and closes modal on success", async () => {
-      const {
-        form,
-        isOpen,
-        isSaving,
-        createTask,
-        callbacks,
-      } = setup();
+      const { form, isOpen, isSaving, createTask, callbacks } = setup();
 
       form.title = "Implement authentication";
       form.description = "Authentication feature";
@@ -290,13 +281,7 @@ describe("useTaskCreate", () => {
     });
 
     it("handles errors when task creation fails", async () => {
-      const {
-        form,
-        isOpen,
-        isSaving,
-        createTask,
-        callbacks,
-      } = setup();
+      const { form, isOpen, isSaving, createTask, callbacks } = setup();
 
       const error = new Error("Failed to create task");
 
@@ -326,10 +311,7 @@ describe("useTaskCreate", () => {
 
       expect(callbacks.onUpdated).not.toHaveBeenCalled();
 
-      expect(consoleError).toHaveBeenCalledWith(
-        "Error creating task:",
-        error,
-      );
+      expect(consoleError).toHaveBeenCalledWith("Error creating task:", error);
 
       consoleError.mockRestore();
     });

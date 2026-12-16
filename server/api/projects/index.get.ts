@@ -13,7 +13,11 @@ export default defineEventHandler(async (event) => {
 
   const query = getQuery(event);
 
-  const { page, limit, offset: requestedOffset } = parseRequestData(
+  const {
+    page,
+    limit,
+    offset: requestedOffset,
+  } = parseRequestData(
     z.object({
       page: z.coerce.number().int().positive().default(1),
       limit: z.coerce.number().int().positive().max(100).default(12),

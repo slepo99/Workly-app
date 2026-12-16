@@ -1,11 +1,4 @@
-
-import {
-  beforeEach,
-  describe,
-  expect,
-  it,
-  vi,
-} from "vitest";
+import { beforeEach, describe, expect, it, vi } from "vitest";
 import { ref } from "vue";
 import { mockNuxtImport } from "@nuxt/test-utils/runtime";
 
@@ -70,10 +63,7 @@ describe("useUserInfo", () => {
 
   describe("initial state", () => {
     it("initializes with default values", () => {
-      const {
-        isUserRemoveModalOpen,
-        isUserRemoving,
-      } = setup();
+      const { isUserRemoveModalOpen, isUserRemoving } = setup();
 
       expect(isUserRemoveModalOpen.value).toBe(false);
       expect(isUserRemoving.value).toBe(false);
@@ -112,10 +102,7 @@ describe("useUserInfo", () => {
     });
 
     it("sets loading state while deleting user", async () => {
-      const {
-        isUserRemoving,
-        onRemoveUser,
-      } = setup();
+      const { isUserRemoving, onRemoveUser } = setup();
 
       let resolveRequest!: () => void;
 
@@ -142,12 +129,8 @@ describe("useUserInfo", () => {
     });
 
     it("shows an error toast when deletion fails", async () => {
-      const {
-        isUserRemoving,
-        isUserRemoveModalOpen,
-        onRemoveUser,
-        callbacks,
-      } = setup();
+      const { isUserRemoving, isUserRemoveModalOpen, onRemoveUser, callbacks } =
+        setup();
 
       const error = new Error("Failed to delete user");
 
@@ -175,14 +158,9 @@ describe("useUserInfo", () => {
     });
 
     it("uses undefined description for non-Error rejections", async () => {
-      const {
-        onRemoveUser,
-        callbacks,
-      } = setup();
+      const { onRemoveUser, callbacks } = setup();
 
-      const deleteUser = vi.fn().mockRejectedValue(
-        "Unknown error",
-      );
+      const deleteUser = vi.fn().mockRejectedValue("Unknown error");
 
       mocks.useUsersApi.mockReturnValue({
         deleteUser,

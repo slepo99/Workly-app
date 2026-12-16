@@ -1,4 +1,3 @@
-
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { createPinia, setActivePinia } from "pinia";
 import { ref } from "vue";
@@ -124,9 +123,7 @@ describe("useProjectsStore", () => {
         isManagement: ref(false),
       });
 
-      const getProjects = vi.fn().mockResolvedValue(
-        createProjectsResponse(),
-      );
+      const getProjects = vi.fn().mockResolvedValue(createProjectsResponse());
 
       mocks.useProjectsApi.mockReturnValue({ getProjects });
 
@@ -238,15 +235,11 @@ describe("useProjectsStore", () => {
     it("cancels the previous request when loading projects again", async () => {
       const store = useProjectsStore();
 
-      let resolveFirstRequest!: (
-        value: ProjectsResponseModel,
-      ) => void;
+      let resolveFirstRequest!: (value: ProjectsResponseModel) => void;
 
-      const firstResponse = new Promise<ProjectsResponseModel>(
-        (resolve) => {
-          resolveFirstRequest = resolve;
-        },
-      );
+      const firstResponse = new Promise<ProjectsResponseModel>((resolve) => {
+        resolveFirstRequest = resolve;
+      });
 
       const secondResponse = createProjectsResponse({
         page: 2,

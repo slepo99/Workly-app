@@ -134,9 +134,7 @@ const UButtonStub = defineComponent({
 });
 
 describe("User/Form", () => {
-  const createUser = (
-    overrides: Partial<UserModel> = {},
-  ): UserModel => ({
+  const createUser = (overrides: Partial<UserModel> = {}): UserModel => ({
     id: "user-1",
     name: "John Doe",
     email: "john@example.com",
@@ -158,12 +156,14 @@ describe("User/Form", () => {
     ...overrides,
   });
 
-  const mountComponent = (options: {
-    user?: UserModel;
-    form?: UserUpdateFormModel;
-    isImageRemoved?: boolean;
-    isSaving?: boolean;
-  } = {}) => {
+  const mountComponent = (
+    options: {
+      user?: UserModel;
+      form?: UserUpdateFormModel;
+      isImageRemoved?: boolean;
+      isSaving?: boolean;
+    } = {},
+  ) => {
     const user = options.user ?? createUser();
     const form = reactive(options.form ?? createForm());
     const schema = {} as any;
@@ -219,16 +219,10 @@ describe("User/Form", () => {
     const { wrapper } = mountComponent();
 
     expect(
-      wrapper.findAll(".form-field-stub").map((field) =>
-        field.attributes("data-name"),
-      ),
-    ).toEqual([
-      "avatar",
-      "name",
-      "email",
-      "position",
-      "role",
-    ]);
+      wrapper
+        .findAll(".form-field-stub")
+        .map((field) => field.attributes("data-name")),
+    ).toEqual(["avatar", "name", "email", "position", "role"]);
   });
 
   it("renders translated field labels", () => {
@@ -310,9 +304,7 @@ describe("User/Form", () => {
 
     const fileUpload = wrapper.findComponent(UFileUploadStub);
 
-    expect(fileUpload.props("accept")).toBe(
-      "image/png,image/jpeg,image/webp",
-    );
+    expect(fileUpload.props("accept")).toBe("image/png,image/jpeg,image/webp");
     expect(fileUpload.props("icon")).toBe("i-lucide-user-round");
   });
 
@@ -383,9 +375,7 @@ describe("User/Form", () => {
 
     const { wrapper } = mountComponent();
 
-    expect(
-      wrapper.findComponent(USelectStub).props("disabled"),
-    ).toBe(false);
+    expect(wrapper.findComponent(USelectStub).props("disabled")).toBe(false);
   });
 
   it("disables role selection for non-admin", () => {
@@ -393,9 +383,7 @@ describe("User/Form", () => {
 
     const { wrapper } = mountComponent();
 
-    expect(
-      wrapper.findComponent(USelectStub).props("disabled"),
-    ).toBe(true);
+    expect(wrapper.findComponent(USelectStub).props("disabled")).toBe(true);
   });
 
   it("updates role when select changes", async () => {

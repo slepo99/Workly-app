@@ -1,4 +1,3 @@
-
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { mockNuxtImport } from "@nuxt/test-utils/runtime";
 
@@ -69,9 +68,7 @@ describe("useProjectMembersApi", () => {
 
       const result = await getProjectMembersById("project-1");
 
-      expect(mocks.$api).toHaveBeenCalledWith(
-        "/projects/project-1/members",
-      );
+      expect(mocks.$api).toHaveBeenCalledWith("/projects/project-1/members");
 
       expect(result).toEqual(members);
     });
@@ -101,13 +98,10 @@ describe("useProjectMembersApi", () => {
 
       const result = await addProjectMember(data);
 
-      expect(mocks.$api).toHaveBeenCalledWith(
-        "/project-members",
-        {
-          method: "POST",
-          body: data,
-        },
-      );
+      expect(mocks.$api).toHaveBeenCalledWith("/project-members", {
+        method: "POST",
+        body: data,
+      });
 
       expect(result).toEqual(response);
     });
@@ -127,17 +121,14 @@ describe("useProjectMembersApi", () => {
         ROLES.MANAGER,
       );
 
-      expect(mocks.$api).toHaveBeenCalledWith(
-        "/project-members/role",
-        {
-          method: "PATCH",
-          body: {
-            projectId: "project-1",
-            userId: "user-1",
-            role: ROLES.MANAGER,
-          },
+      expect(mocks.$api).toHaveBeenCalledWith("/project-members/role", {
+        method: "PATCH",
+        body: {
+          projectId: "project-1",
+          userId: "user-1",
+          role: ROLES.MANAGER,
         },
-      );
+      });
 
       expect(result).toEqual(response);
     });
@@ -151,12 +142,9 @@ describe("useProjectMembersApi", () => {
 
       await deleteProjectMember("member-1");
 
-      expect(mocks.$api).toHaveBeenCalledWith(
-        "/project-members/member-1",
-        {
-          method: "DELETE",
-        },
-      );
+      expect(mocks.$api).toHaveBeenCalledWith("/project-members/member-1", {
+        method: "DELETE",
+      });
     });
   });
 });

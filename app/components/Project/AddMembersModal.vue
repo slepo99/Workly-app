@@ -1,5 +1,9 @@
 <template>
-  <UModal v-model:open="isOpen" :title="t('project.members.add.title')" @enter="loadUsers">
+  <UModal
+    v-model:open="isOpen"
+    :title="t('project.members.add.title')"
+    @enter="loadUsers"
+  >
     <UButton
       :label="t('project.members.add.button')"
       icon="i-lucide-plus"

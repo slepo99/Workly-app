@@ -1,11 +1,4 @@
-
-import {
-  beforeEach,
-  describe,
-  expect,
-  it,
-  vi,
-} from "vitest";
+import { beforeEach, describe, expect, it, vi } from "vitest";
 import { ref } from "vue";
 import { mockNuxtImport } from "@nuxt/test-utils/runtime";
 
@@ -27,9 +20,7 @@ mockNuxtImport("useUploadsApi", () => mocks.useUploadsApi);
 mockNuxtImport("useToast", () => mocks.useToast);
 mockNuxtImport("useI18n", () => mocks.useI18n);
 
-function createProject(
-  overrides: Partial<ProjectModel> = {},
-): ProjectModel {
+function createProject(overrides: Partial<ProjectModel> = {}): ProjectModel {
   return {
     id: "project-1",
     name: "Workly",
@@ -75,12 +66,7 @@ describe("useProjectEdit", () => {
 
   describe("initial state", () => {
     it("initializes form using project data", () => {
-      const {
-        form,
-        isOpen,
-        isSaving,
-        isImageRemoved,
-      } = setup();
+      const { form, isOpen, isSaving, isImageRemoved } = setup();
 
       expect(form).toEqual({
         name: "Workly",
@@ -114,12 +100,7 @@ describe("useProjectEdit", () => {
 
   describe("resetForm", () => {
     it("restores form values from the current project", () => {
-      const {
-        form,
-        project,
-        resetForm,
-        isImageRemoved,
-      } = setup();
+      const { form, project, resetForm, isImageRemoved } = setup();
 
       form.name = "Updated project";
       form.description = "Updated description";
@@ -152,13 +133,7 @@ describe("useProjectEdit", () => {
 
   describe("saveProject", () => {
     it("updates project without uploading a new image", async () => {
-      const {
-        form,
-        isOpen,
-        isSaving,
-        saveProject,
-        callbacks,
-      } = setup();
+      const { form, isOpen, isSaving, saveProject, callbacks } = setup();
 
       form.name = "Updated Workly";
       form.description = "Updated description";
@@ -200,12 +175,7 @@ describe("useProjectEdit", () => {
     });
 
     it("uploads a new image before updating the project", async () => {
-      const {
-        form,
-        saveProject,
-        isOpen,
-        callbacks,
-      } = setup();
+      const { form, saveProject, isOpen, callbacks } = setup();
 
       const file = new File(["image"], "new-image.png", {
         type: "image/png",
@@ -243,9 +213,7 @@ describe("useProjectEdit", () => {
         image: uploadedImage.url,
       });
 
-      expect(
-        uploadFile.mock.invocationCallOrder[0],
-      ).toBeLessThan(
+      expect(uploadFile.mock.invocationCallOrder[0]).toBeLessThan(
         updateProject.mock.invocationCallOrder[0],
       );
 
@@ -255,10 +223,7 @@ describe("useProjectEdit", () => {
     });
 
     it("removes project image when isImageRemoved is true", async () => {
-      const {
-        isImageRemoved,
-        saveProject,
-      } = setup();
+      const { isImageRemoved, saveProject } = setup();
 
       isImageRemoved.value = true;
 
@@ -286,13 +251,7 @@ describe("useProjectEdit", () => {
     });
 
     it("deletes uploaded image when project update fails", async () => {
-      const {
-        form,
-        isOpen,
-        isSaving,
-        saveProject,
-        callbacks,
-      } = setup();
+      const { form, isOpen, isSaving, saveProject, callbacks } = setup();
 
       const file = new File(["image"], "new-image.png", {
         type: "image/png",
@@ -328,9 +287,7 @@ describe("useProjectEdit", () => {
 
       await saveProject();
 
-      expect(deleteFile).toHaveBeenCalledWith(
-        "uploads/new-image.png",
-      );
+      expect(deleteFile).toHaveBeenCalledWith("uploads/new-image.png");
 
       expect(mocks.toastAdd).toHaveBeenCalledWith({
         title: "project.edit.toast.failed",
@@ -351,13 +308,7 @@ describe("useProjectEdit", () => {
     });
 
     it("handles image upload failure without updating project", async () => {
-      const {
-        form,
-        isOpen,
-        isSaving,
-        saveProject,
-        callbacks,
-      } = setup();
+      const { form, isOpen, isSaving, saveProject, callbacks } = setup();
 
       form.image = new File(["image"], "new-image.png", {
         type: "image/png",
@@ -403,11 +354,7 @@ describe("useProjectEdit", () => {
     });
 
     it("prevents duplicate requests while saving", async () => {
-      const {
-        form,
-        isSaving,
-        saveProject,
-      } = setup();
+      const { form, isSaving, saveProject } = setup();
 
       form.name = "Updated Workly";
 

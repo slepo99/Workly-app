@@ -1,12 +1,4 @@
-
-import {
-  afterEach,
-  beforeEach,
-  describe,
-  expect,
-  it,
-  vi,
-} from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { createPinia, setActivePinia } from "pinia";
 import { ref } from "vue";
 import { mockNuxtImport } from "@nuxt/test-utils/runtime";
@@ -86,10 +78,7 @@ describe("useCardCollapsible", () => {
 
     const onDeleted = vi.fn();
 
-    const composable = useCardCollapsible(
-      meeting,
-      onDeleted,
-    );
+    const composable = useCardCollapsible(meeting, onDeleted);
 
     return {
       ...composable,
@@ -101,10 +90,7 @@ describe("useCardCollapsible", () => {
 
   describe("initial state", () => {
     it("initializes with default values", () => {
-      const {
-        isDeleting,
-        isDeleteModalOpen,
-      } = setup();
+      const { isDeleting, isDeleteModalOpen } = setup();
 
       expect(isDeleting.value).toBe(false);
       expect(isDeleteModalOpen.value).toBe(false);
@@ -175,10 +161,7 @@ describe("useCardCollapsible", () => {
     });
 
     it("sets loading state while deleting", async () => {
-      const {
-        isDeleting,
-        onRemoveMeeting,
-      } = setup();
+      const { isDeleting, onRemoveMeeting } = setup();
 
       let resolveRequest!: () => void;
 

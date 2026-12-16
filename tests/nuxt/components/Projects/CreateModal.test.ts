@@ -148,29 +148,25 @@ describe("Projects/CreateModal", () => {
     const closedWrapper = mountComponent(false);
     const openWrapper = mountComponent(true);
 
-    expect(
-      closedWrapper.find(".modal-stub").attributes("data-open"),
-    ).toBe("false");
+    expect(closedWrapper.find(".modal-stub").attributes("data-open")).toBe(
+      "false",
+    );
 
-    expect(
-      openWrapper.find(".modal-stub").attributes("data-open"),
-    ).toBe("true");
+    expect(openWrapper.find(".modal-stub").attributes("data-open")).toBe(
+      "true",
+    );
   });
 
   it("renders trigger slot", () => {
     const wrapper = mountComponent();
 
-    expect(wrapper.find(".trigger-button").text()).toBe(
-      "Create project",
-    );
+    expect(wrapper.find(".trigger-button").text()).toBe("Create project");
   });
 
   it("renders ProjectsCreateForm inside modal body", () => {
     const wrapper = mountComponent(true);
 
-    expect(wrapper.find(".body-slot .create-form-stub").exists()).toBe(
-      true,
-    );
+    expect(wrapper.find(".body-slot .create-form-stub").exists()).toBe(true);
   });
 
   it("passes form data and schema to ProjectsCreateForm", () => {
@@ -187,9 +183,7 @@ describe("Projects/CreateModal", () => {
 
     const form = wrapper.findComponent(ProjectsCreateFormStub);
 
-    expect(form.props("projectStatuses")).toEqual(
-      mocks.projectStatuses,
-    );
+    expect(form.props("projectStatuses")).toEqual(mocks.projectStatuses);
   });
 
   it("passes open and saving states to ProjectsCreateForm", () => {

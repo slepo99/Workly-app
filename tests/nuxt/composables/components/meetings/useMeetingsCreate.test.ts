@@ -1,11 +1,4 @@
-
-import {
-  beforeEach,
-  describe,
-  expect,
-  it,
-  vi,
-} from "vitest";
+import { beforeEach, describe, expect, it, vi } from "vitest";
 import { createPinia, setActivePinia } from "pinia";
 import { ref } from "vue";
 import { mockNuxtImport } from "@nuxt/test-utils/runtime";
@@ -145,11 +138,7 @@ describe("useMeetingsCreate", () => {
 
   describe("loadMeetingMembers", () => {
     it("clears selected assignees and loads project members", async () => {
-      const {
-        form,
-        loadMeetingMembers,
-        loadProjectMembers,
-      } = setup();
+      const { form, loadMeetingMembers, loadProjectMembers } = setup();
 
       form.assigneeIds = ["user-1", "user-2"];
 
@@ -157,25 +146,17 @@ describe("useMeetingsCreate", () => {
 
       expect(form.assigneeIds).toEqual([]);
 
-      expect(loadProjectMembers).toHaveBeenCalledWith(
-        "project-1",
-      );
+      expect(loadProjectMembers).toHaveBeenCalledWith("project-1");
 
       expect(mocks.toastAdd).not.toHaveBeenCalled();
     });
 
     it("shows an error toast when loading members fails", async () => {
-      const {
-        form,
-        loadMeetingMembers,
-        loadProjectMembers,
-      } = setup();
+      const { form, loadMeetingMembers, loadProjectMembers } = setup();
 
       form.assigneeIds = ["user-1"];
 
-      loadProjectMembers.mockRejectedValue(
-        new Error("Failed to load members"),
-      );
+      loadProjectMembers.mockRejectedValue(new Error("Failed to load members"));
 
       await loadMeetingMembers("project-1");
 
@@ -191,8 +172,7 @@ describe("useMeetingsCreate", () => {
 
   describe("onLoadAvailableProjects", () => {
     it("loads available projects", async () => {
-      const { onLoadAvailableProjects, loadAvailableProjects } =
-        setup();
+      const { onLoadAvailableProjects, loadAvailableProjects } = setup();
 
       await onLoadAvailableProjects();
 
@@ -201,8 +181,7 @@ describe("useMeetingsCreate", () => {
     });
 
     it("shows an error toast when loading projects fails", async () => {
-      const { onLoadAvailableProjects, loadAvailableProjects } =
-        setup();
+      const { onLoadAvailableProjects, loadAvailableProjects } = setup();
 
       loadAvailableProjects.mockRejectedValue(
         new Error("Failed to load projects"),
@@ -220,13 +199,7 @@ describe("useMeetingsCreate", () => {
 
   describe("createMeeting", () => {
     it("creates meeting and closes modal on success", async () => {
-      const {
-        form,
-        isOpen,
-        isSaving,
-        createMeeting,
-        callbacks,
-      } = setup();
+      const { form, isOpen, isSaving, createMeeting, callbacks } = setup();
 
       form.title = "Sprint planning";
       form.description = "Discuss current sprint";
@@ -282,13 +255,7 @@ describe("useMeetingsCreate", () => {
     });
 
     it("handles errors when meeting creation fails", async () => {
-      const {
-        form,
-        isOpen,
-        isSaving,
-        createMeeting,
-        callbacks,
-      } = setup();
+      const { form, isOpen, isSaving, createMeeting, callbacks } = setup();
 
       form.title = "Sprint planning";
       form.projectId = "project-1";

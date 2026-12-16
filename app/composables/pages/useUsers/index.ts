@@ -1,6 +1,6 @@
 import { useUsersStore } from "~/stores/users";
 import { useDebouncedFn } from "~/composables/useDebounce";
-import { useUsersApi, useToast  } from "#imports";
+import { useUsersApi, useToast } from "#imports";
 
 export function useUsers() {
   const usersStore = useUsersStore();
@@ -39,10 +39,7 @@ export function useUsers() {
 
   applyRouteState();
 
-  watch(
-    () => [usersStore.page, usersStore.search],
-    syncRouteState,
-  );
+  watch(() => [usersStore.page, usersStore.search], syncRouteState);
 
   watch(
     () => route.query,
@@ -116,7 +113,9 @@ export function useUsers() {
         toast.add({
           title: t("users.toast.deleteFailed"),
           description:
-            error instanceof Error ? error.message : t("users.toast.deleteFailed"),
+            error instanceof Error
+              ? error.message
+              : t("users.toast.deleteFailed"),
           color: "error",
         });
 

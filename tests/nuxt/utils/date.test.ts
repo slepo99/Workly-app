@@ -53,11 +53,15 @@ describe("formatDate", () => {
 
 describe("formatDateLong", () => {
   it("includes weekday, full month name, day and year", () => {
-    expect(formatDateLong(new Date(2026, 0, 5))).toBe("Monday, January 5, 2026");
+    expect(formatDateLong(new Date(2026, 0, 5))).toBe(
+      "Monday, January 5, 2026",
+    );
   });
 
   it("accepts a string without a time zone", () => {
-    expect(formatDateLong("2026-12-25T10:00:00")).toBe("Friday, December 25, 2026");
+    expect(formatDateLong("2026-12-25T10:00:00")).toBe(
+      "Friday, December 25, 2026",
+    );
   });
 });
 
@@ -109,19 +113,25 @@ describe("isDateExpired", () => {
   it("returns false for a date in the future", () => {
     setToday();
 
-    expect(isDateExpired(new Date(2026, 0, 11, 12, 0).toISOString())).toBe(false);
+    expect(isDateExpired(new Date(2026, 0, 11, 12, 0).toISOString())).toBe(
+      false,
+    );
   });
 
   it("returns true one second after the deadline", () => {
     setToday();
 
-    expect(isDateExpired(new Date(2026, 0, 10, 11, 59, 59).toISOString())).toBe(true);
+    expect(isDateExpired(new Date(2026, 0, 10, 11, 59, 59).toISOString())).toBe(
+      true,
+    );
   });
 
   it("returns false one second before the deadline", () => {
     setToday();
 
-    expect(isDateExpired(new Date(2026, 0, 10, 12, 0, 1).toISOString())).toBe(false);
+    expect(isDateExpired(new Date(2026, 0, 10, 12, 0, 1).toISOString())).toBe(
+      false,
+    );
   });
 });
 

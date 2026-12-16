@@ -85,9 +85,7 @@ const UISmallStatStub = defineComponent({
 });
 
 describe("Task/Details", () => {
-  const createTask = (
-    overrides: Partial<TasksModel> = {},
-  ): TasksModel => ({
+  const createTask = (overrides: Partial<TasksModel> = {}): TasksModel => ({
     id: "task-1",
     projectId: "project-1",
     title: "Implement dashboard",
@@ -137,9 +135,7 @@ describe("Task/Details", () => {
       props: {
         task: options.task ?? createTask(),
         project:
-          options.project === undefined
-            ? createProject()
-            : options.project,
+          options.project === undefined ? createProject() : options.project,
       },
       global: {
         stubs: {
@@ -176,9 +172,7 @@ describe("Task/Details", () => {
       }),
     });
 
-    expect(wrapper.text()).not.toContain(
-      "Complete dashboard functionality",
-    );
+    expect(wrapper.text()).not.toContain("Complete dashboard functionality");
   });
 
   it("renders assignees with capitalized names", () => {
@@ -191,9 +185,7 @@ describe("Task/Details", () => {
 
     expect(avatars).toHaveLength(2);
 
-    expect(avatars[0].attributes("data-src")).toBe(
-      "/avatars/john.png",
-    );
+    expect(avatars[0].attributes("data-src")).toBe("/avatars/john.png");
     expect(avatars[0].attributes("data-alt")).toBe("john doe");
     expect(avatars[0].attributes("data-size")).toBe("lg");
 
@@ -217,9 +209,7 @@ describe("Task/Details", () => {
 
     await assignees[0].trigger("click");
 
-    expect(wrapper.emitted("navigateToUser")).toEqual([
-      ["user-1"],
-    ]);
+    expect(wrapper.emitted("navigateToUser")).toEqual([["user-1"]]);
   });
 
   it("renders project name and image", () => {
@@ -229,9 +219,7 @@ describe("Task/Details", () => {
 
     expect(image.exists()).toBe(true);
     expect(image.attributes("src")).toBe("/images/workly.png");
-    expect(image.attributes("alt")).toBe(
-      "tasks.detail.projectImageAlt",
-    );
+    expect(image.attributes("alt")).toBe("tasks.detail.projectImageAlt");
 
     expect(wrapper.text()).toContain("Workly");
   });
@@ -245,9 +233,7 @@ describe("Task/Details", () => {
 
     expect(wrapper.find("img").exists()).toBe(false);
 
-    expect(
-      wrapper.find('[data-name="i-lucide-image"]').exists(),
-    ).toBe(true);
+    expect(wrapper.find('[data-name="i-lucide-image"]').exists()).toBe(true);
   });
 
   it("does not render project when project is null", () => {
@@ -271,9 +257,7 @@ describe("Task/Details", () => {
 
     await project!.trigger("click");
 
-    expect(wrapper.emitted("navigateToProject")).toEqual([
-      ["project-1"],
-    ]);
+    expect(wrapper.emitted("navigateToProject")).toEqual([["project-1"]]);
   });
 
   it("renders four date and priority statistics", () => {

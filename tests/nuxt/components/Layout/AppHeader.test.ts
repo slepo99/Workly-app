@@ -141,9 +141,7 @@ describe("AppHeader", () => {
       "horizontal",
     );
 
-    expect(navigationMenus[1].attributes("data-orientation")).toBe(
-      "vertical",
-    );
+    expect(navigationMenus[1].attributes("data-orientation")).toBe("vertical");
   });
 
   it("renders all navigation links", () => {
@@ -177,9 +175,11 @@ describe("AppHeader", () => {
     const links = wrapper.find(".header-default").findAll(".navigation-link");
 
     expect(links[0].attributes("data-active")).toBe("true");
-    expect(links.slice(1).every(
-      (link) => link.attributes("data-active") === "false",
-    )).toBe(true);
+    expect(
+      links
+        .slice(1)
+        .every((link) => link.attributes("data-active") === "false"),
+    ).toBe(true);
   });
 
   it.each([
@@ -191,18 +191,21 @@ describe("AppHeader", () => {
     ["/users/user-1", 3],
     ["/meetings", 4],
     ["/meetings/meeting-1", 4],
-  ])("marks the corresponding navigation item as active for %s", (path, activeIndex) => {
-    mocks.route.path = path;
+  ])(
+    "marks the corresponding navigation item as active for %s",
+    (path, activeIndex) => {
+      mocks.route.path = path;
 
-    const wrapper = mountComponent();
-    const links = wrapper.find(".header-default").findAll(".navigation-link");
+      const wrapper = mountComponent();
+      const links = wrapper.find(".header-default").findAll(".navigation-link");
 
-    links.forEach((link, index) => {
-      expect(link.attributes("data-active")).toBe(
-        String(index === activeIndex),
-      );
-    });
-  });
+      links.forEach((link, index) => {
+        expect(link.attributes("data-active")).toBe(
+          String(index === activeIndex),
+        );
+      });
+    },
+  );
 
   it("renders the same navigation links in mobile menu", () => {
     const wrapper = mountComponent();

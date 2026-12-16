@@ -1,4 +1,3 @@
-
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { createPinia, setActivePinia } from "pinia";
 import { mockNuxtImport } from "@nuxt/test-utils/runtime";
@@ -9,7 +8,10 @@ import { TASK_STATUSES } from "~/constants/taskStatuses";
 
 import type { ProjectModel } from "~/composables/api/useProjectsApi/types";
 import type { ProjectMemberModel } from "~/composables/api/useProjectMembersApi/types";
-import type { TasksModel, TasksResponseModel } from "~/composables/api/useTasksApi/types";
+import type {
+  TasksModel,
+  TasksResponseModel,
+} from "~/composables/api/useTasksApi/types";
 import type { UserModel } from "~/composables/api/useUsersApi/types";
 
 const mocks = vi.hoisted(() => ({
@@ -224,9 +226,7 @@ describe("useProjectStore", () => {
       const store = useProjectStore();
       const users = [createUser()];
 
-      const getAvailableUsersForProject = vi
-        .fn()
-        .mockResolvedValue(users);
+      const getAvailableUsersForProject = vi.fn().mockResolvedValue(users);
 
       mocks.useProjectsApi.mockReturnValue({
         getAvailableUsersForProject,
@@ -234,9 +234,7 @@ describe("useProjectStore", () => {
 
       await store.loadAvailableUsersForProject("project-1");
 
-      expect(getAvailableUsersForProject).toHaveBeenCalledWith(
-        "project-1",
-      );
+      expect(getAvailableUsersForProject).toHaveBeenCalledWith("project-1");
 
       expect(store.availableUsers).toEqual(users);
     });

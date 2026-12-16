@@ -17,7 +17,12 @@ let baseUrl: string;
 let server: Server;
 
 beforeAll(async () => {
-  for (const name of ["defineEventHandler", "readBody", "readMultipartFormData", "createError"]) {
+  for (const name of [
+    "defineEventHandler",
+    "readBody",
+    "readMultipartFormData",
+    "createError",
+  ]) {
     vi.stubGlobal(name, h3[name as keyof typeof h3]);
   }
   const [postHandler, deleteHandler] = await Promise.all([
@@ -32,7 +37,8 @@ beforeAll(async () => {
   server = createServer(toNodeListener(app));
   await new Promise<void>((resolve) => server.listen(0, "127.0.0.1", resolve));
   const address = server.address();
-  if (!address || typeof address === "string") throw new Error("No server address");
+  if (!address || typeof address === "string")
+    throw new Error("No server address");
   baseUrl = `http://127.0.0.1:${address.port}`;
 });
 
@@ -45,13 +51,26 @@ afterAll(async () => {
 
 describe("image upload HTTP handlers", () => {
   it("parses a multipart image and passes its bytes to the storage service", async () => {
-    uploadMocks.uploadImage.mockResolvedValueOnce({ url: "https://cdn.test/a.png", path: "a.png" });
+    uploadMocks.uploadImage.mockResolvedValueOnce({
+      url: "https://cdn.test/a.png",
+      path: "a.png",
+    });
     const form = new FormData();
-    form.append("file", new Blob([Buffer.from([137, 80, 78, 71, 13, 10, 26, 10])]), "a.png");
-    const response = await fetch(`${baseUrl}/api/uploads/image`, { method: "POST", body: form });
+    form.append(
+      "file",
+      new Blob([Buffer.from([137, 80, 78, 71, 13, 10, 26, 10])]),
+      "a.png",
+    );
+    const response = await fetch(`${baseUrl}/api/uploads/image`, {
+      method: "POST",
+      body: form,
+    });
 
     expect(response.status).toBe(200);
-    expect(await response.json()).toEqual({ url: "https://cdn.test/a.png", path: "a.png" });
+    expect(await response.json()).toEqual({
+      url: "https://cdn.test/a.png",
+      path: "a.png",
+    });
     expect(uploadMocks.uploadImage).toHaveBeenCalledWith({
       data: expect.any(Buffer),
     });

@@ -13,11 +13,7 @@ export default defineEventHandler(async (event) => {
     });
   }
 
-  const meeting = await deleteMeetingById(
-    id,
-    user.id,
-    user.role as Role,
-  );
+  const meeting = await deleteMeetingById(id, user.id, user.role as Role);
 
   if (!meeting) {
     throw createError({

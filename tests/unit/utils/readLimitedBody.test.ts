@@ -13,7 +13,10 @@ function fakeEvent(chunks: Buffer[], contentLength?: string) {
 
 describe("readLimitedBody", () => {
   it("stores a body that fits the limit", async () => {
-    const event = fakeEvent([Buffer.from("hello "), Buffer.from("world")], "11");
+    const event = fakeEvent(
+      [Buffer.from("hello "), Buffer.from("world")],
+      "11",
+    );
     await readLimitedBody(event, 11);
     expect(event.node.req.rawBody.toString()).toBe("hello world");
   });
@@ -29,7 +32,9 @@ describe("readLimitedBody", () => {
 
   it("rejects when a streaming body exceeds the limit", async () => {
     const event = fakeEvent([Buffer.from("1234"), Buffer.from("5678")]);
-    await expect(readLimitedBody(event, 6)).rejects.toMatchObject({ statusCode: 413 });
+    await expect(readLimitedBody(event, 6)).rejects.toMatchObject({
+      statusCode: 413,
+    });
     expect(event.node.req.rawBody).toBeUndefined();
   });
 });

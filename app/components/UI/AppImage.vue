@@ -19,7 +19,6 @@
 </template>
 
 <script setup lang="ts">
-
 withDefaults(
   defineProps<{
     src?: string | null;

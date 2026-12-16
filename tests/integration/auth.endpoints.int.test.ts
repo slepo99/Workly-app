@@ -24,9 +24,12 @@ describe("auth HTTP endpoints with PostgreSQL", () => {
 
   beforeAll(async () => {
     server = createServer(toNodeListener(app));
-    await new Promise<void>((resolve) => server.listen(0, "127.0.0.1", resolve));
+    await new Promise<void>((resolve) =>
+      server.listen(0, "127.0.0.1", resolve),
+    );
     const address = server.address();
-    if (!address || typeof address === "string") throw new Error("No server address");
+    if (!address || typeof address === "string")
+      throw new Error("No server address");
     baseUrl = `http://127.0.0.1:${address.port}`;
   });
 
@@ -45,7 +48,11 @@ describe("auth HTTP endpoints with PostgreSQL", () => {
     const user = await response.json();
 
     expect(response.status).toBe(200);
-    expect(user).toMatchObject({ name: credentials.name, email: credentials.email, role: "worker" });
+    expect(user).toMatchObject({
+      name: credentials.name,
+      email: credentials.email,
+      role: "worker",
+    });
     expect(user).not.toHaveProperty("passwordHash");
   });
 
@@ -62,10 +69,14 @@ describe("auth HTTP endpoints with PostgreSQL", () => {
   it("rejects duplicate registrations with 409", async () => {
     const body = JSON.stringify(credentials);
     await fetch(`${baseUrl}/api/auth/register`, {
-      method: "POST", headers: { "content-type": "application/json" }, body,
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body,
     });
     const response = await fetch(`${baseUrl}/api/auth/register`, {
-      method: "POST", headers: { "content-type": "application/json" }, body,
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body,
     });
 
     expect(response.status).toBe(409);
@@ -80,7 +91,10 @@ describe("auth HTTP endpoints with PostgreSQL", () => {
     const loginResponse = await fetch(`${baseUrl}/api/auth/login`, {
       method: "POST",
       headers: { "content-type": "application/json" },
-      body: JSON.stringify({ email: credentials.email, password: credentials.password }),
+      body: JSON.stringify({
+        email: credentials.email,
+        password: credentials.password,
+      }),
     });
     const setCookie = loginResponse.headers.get("set-cookie");
     const tokenCookie = setCookie?.match(/auth_token=[^;]+/)?.[0];
@@ -107,7 +121,10 @@ describe("auth HTTP endpoints with PostgreSQL", () => {
     const loginResponse = await fetch(`${baseUrl}/api/auth/login`, {
       method: "POST",
       headers: { "content-type": "application/json" },
-      body: JSON.stringify({ email: credentials.email, password: "wrong-password" }),
+      body: JSON.stringify({
+        email: credentials.email,
+        password: "wrong-password",
+      }),
     });
     const meResponse = await fetch(`${baseUrl}/api/auth/me`);
 

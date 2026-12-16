@@ -1,4 +1,3 @@
-
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { mockNuxtImport } from "@nuxt/test-utils/runtime";
 
@@ -74,13 +73,10 @@ describe("useUploadsApi", () => {
 
       expect(mocks.$api).toHaveBeenCalledOnce();
 
-      expect(mocks.$api).toHaveBeenCalledWith(
-        "/uploads/image",
-        {
-          method: "DELETE",
-          body: path,
-        },
-      );
+      expect(mocks.$api).toHaveBeenCalledWith("/uploads/image", {
+        method: "DELETE",
+        body: path,
+      });
     });
   });
 });

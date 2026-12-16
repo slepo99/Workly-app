@@ -26,12 +26,10 @@ const taskFields = {
 const validDateRange = (data: { startDate?: Date; endDate?: Date }) =>
   !data.startDate || !data.endDate || data.startDate <= data.endDate;
 
-export const createTaskSchema = z
-  .object(taskFields)
-  .refine(validDateRange, {
-    message: "End date must be on or after start date",
-    path: ["endDate"],
-  });
+export const createTaskSchema = z.object(taskFields).refine(validDateRange, {
+  message: "End date must be on or after start date",
+  path: ["endDate"],
+});
 
 export const updateTaskSchema = z
   .object(taskFields)

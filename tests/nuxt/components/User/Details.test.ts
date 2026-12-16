@@ -29,9 +29,7 @@ const UIconStub = defineComponent({
 });
 
 describe("User/Details", () => {
-  const createUser = (
-    overrides: Partial<UserModel> = {},
-  ): UserModel => ({
+  const createUser = (overrides: Partial<UserModel> = {}): UserModel => ({
     id: "user-1",
     name: "John Doe",
     email: "john@example.com",

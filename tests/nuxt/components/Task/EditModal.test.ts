@@ -188,9 +188,7 @@ describe("Task/EditModal", () => {
   it("calls editTask when the form emits createTask", async () => {
     const wrapper = mountComponent();
 
-    await wrapper
-      .findComponent(TaskCreateFormStub)
-      .vm.$emit("createTask");
+    await wrapper.findComponent(TaskCreateFormStub).vm.$emit("createTask");
 
     expect(mocks.editTask).toHaveBeenCalledOnce();
   });
@@ -200,9 +198,7 @@ describe("Task/EditModal", () => {
       open: true,
     });
 
-    await wrapper
-      .findComponent(TaskCreateFormStub)
-      .vm.$emit("closeModal");
+    await wrapper.findComponent(TaskCreateFormStub).vm.$emit("closeModal");
 
     expect(wrapper.emitted("update:open")).toEqual([[false]]);
   });
@@ -212,9 +208,7 @@ describe("Task/EditModal", () => {
       open: true,
     });
 
-    await wrapper
-      .findComponent(UModalStub)
-      .vm.$emit("update:open", false);
+    await wrapper.findComponent(UModalStub).vm.$emit("update:open", false);
 
     expect(wrapper.emitted("update:open")).toEqual([[false]]);
   });

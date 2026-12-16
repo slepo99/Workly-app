@@ -42,9 +42,7 @@ describe("Users/Stats", () => {
     totalWorkers: 15,
   };
 
-  const mountComponent = (
-    userStats: UsersStatsModel = stats,
-  ) =>
+  const mountComponent = (userStats: UsersStatsModel = stats) =>
     mount(UsersStats, {
       props: {
         stats: userStats,
@@ -99,9 +97,7 @@ describe("Users/Stats", () => {
     const wrapper = mountComponent();
 
     expect(
-      wrapper.findAll(".icon-stub").map((icon) =>
-        icon.attributes("data-name"),
-      ),
+      wrapper.findAll(".icon-stub").map((icon) => icon.attributes("data-name")),
     ).toEqual([
       "i-lucide-users",
       "i-lucide-crown",

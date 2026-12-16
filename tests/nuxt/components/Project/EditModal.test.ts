@@ -196,9 +196,7 @@ describe("Project/EditModal", () => {
     const { wrapper, state } = mountComponent();
 
     expect(state.isOpen.value).toBe(false);
-    expect(wrapper.find(".modal-stub").attributes("data-open")).toBe(
-      "false",
-    );
+    expect(wrapper.find(".modal-stub").attributes("data-open")).toBe("false");
   });
 
   it("passes project reference to useProjectEdit", () => {
@@ -243,9 +241,7 @@ describe("Project/EditModal", () => {
 
     const form = wrapper.findComponent(ProjectEditFormStub);
 
-    expect(form.props("projectStatuses")).toEqual(
-      mocks.projectStatuses,
-    );
+    expect(form.props("projectStatuses")).toEqual(mocks.projectStatuses);
   });
 
   it("passes project image to ProjectEditForm", () => {
@@ -277,9 +273,7 @@ describe("Project/EditModal", () => {
     await wrapper.find(".open-modal").trigger("click");
 
     expect(state.isOpen.value).toBe(true);
-    expect(wrapper.find(".modal-stub").attributes("data-open")).toBe(
-      "true",
-    );
+    expect(wrapper.find(".modal-stub").attributes("data-open")).toBe("true");
   });
 
   it("closes modal when UModal updates open state", async () => {
@@ -328,9 +322,7 @@ describe("Project/EditModal", () => {
     expect(state.isImageRemoved.value).toBe(true);
 
     expect(
-      wrapper
-        .find(".edit-form-stub")
-        .attributes("data-image-removed"),
+      wrapper.find(".edit-form-stub").attributes("data-image-removed"),
     ).toBe("true");
   });
 

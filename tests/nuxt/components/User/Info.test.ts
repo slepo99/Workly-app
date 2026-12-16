@@ -133,9 +133,7 @@ const UModalStub = defineComponent({
 });
 
 describe("User/Info", () => {
-  const createUser = (
-    overrides: Partial<UserModel> = {},
-  ): UserModel => ({
+  const createUser = (overrides: Partial<UserModel> = {}): UserModel => ({
     id: "user-1",
     name: "John Doe",
     email: "john@example.com",
@@ -230,9 +228,7 @@ describe("User/Info", () => {
     const user = createUser();
     const { wrapper } = mountComponent({ user });
 
-    expect(
-      wrapper.findComponent(UserEditStub).props("user"),
-    ).toEqual(user);
+    expect(wrapper.findComponent(UserEditStub).props("user")).toEqual(user);
   });
 
   it("renders edit action for admin", () => {
@@ -290,7 +286,9 @@ describe("User/Info", () => {
   it("passes delete action to dropdown menu", () => {
     const { wrapper } = mountComponent();
 
-    const items = wrapper.findComponent(UDropdownMenuStub).props("items") as any[][];
+    const items = wrapper
+      .findComponent(UDropdownMenuStub)
+      .props("items") as any[][];
 
     expect(items[0][0].label).toBe("users.detail.actions.delete");
     expect(items[0][0].icon).toBe("i-lucide-trash-2");
@@ -300,7 +298,9 @@ describe("User/Info", () => {
   it("opens remove modal when dropdown delete action is selected", async () => {
     const { wrapper, isUserRemoveModalOpen } = mountComponent();
 
-    const items = wrapper.findComponent(UDropdownMenuStub).props("items") as any[][];
+    const items = wrapper
+      .findComponent(UDropdownMenuStub)
+      .props("items") as any[][];
 
     items[0][0].onSelect();
 
@@ -327,9 +327,9 @@ describe("User/Info", () => {
       isRemoving: false,
     });
 
-    expect(
-      wrapper.find(".modal-stub").attributes("data-dismissible"),
-    ).toBe("true");
+    expect(wrapper.find(".modal-stub").attributes("data-dismissible")).toBe(
+      "true",
+    );
   });
 
   it("disables modal dismissal while user is being removed", () => {
@@ -337,9 +337,9 @@ describe("User/Info", () => {
       isRemoving: true,
     });
 
-    expect(
-      wrapper.find(".modal-stub").attributes("data-dismissible"),
-    ).toBe("false");
+    expect(wrapper.find(".modal-stub").attributes("data-dismissible")).toBe(
+      "false",
+    );
   });
 
   it("closes remove modal when cancel is clicked", async () => {
@@ -402,9 +402,7 @@ describe("User/Info", () => {
   it("emits updated when UserEdit emits updated", async () => {
     const { wrapper } = mountComponent();
 
-    await wrapper
-      .findComponent(UserEditStub)
-      .vm.$emit("updated");
+    await wrapper.findComponent(UserEditStub).vm.$emit("updated");
 
     expect(wrapper.emitted("updated")).toHaveLength(1);
   });

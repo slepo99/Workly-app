@@ -76,11 +76,7 @@ const TaskCreateFormStub = defineComponent({
     selectMembersItems: Array,
     isSaving: Boolean,
   },
-  emits: [
-    "createTask",
-    "closeModal",
-    "update:taskDates",
-  ],
+  emits: ["createTask", "closeModal", "update:taskDates"],
   template: `
     <div class="create-form-stub">
       <button
@@ -150,11 +146,13 @@ describe("Task/CreateModal", () => {
     createTask: vi.fn(),
   });
 
-  const mountComponent = (options: {
-    open?: boolean;
-    project?: ProjectModel;
-    projectMembers?: ProjectMemberModel[];
-  } = {}) => {
+  const mountComponent = (
+    options: {
+      open?: boolean;
+      project?: ProjectModel;
+      projectMembers?: ProjectMemberModel[];
+    } = {},
+  ) => {
     const state = createComposableState();
 
     mocks.useTaskCreate.mockReturnValue(state);
@@ -213,8 +211,7 @@ describe("Task/CreateModal", () => {
   it("passes project members and project refs to useTaskCreate", () => {
     mountComponent();
 
-    const [membersRef, projectRef, openRef] =
-      mocks.useTaskCreate.mock.calls[0];
+    const [membersRef, projectRef, openRef] = mocks.useTaskCreate.mock.calls[0];
 
     expect(membersRef.value).toEqual(projectMembers);
     expect(projectRef.value).toEqual(project);
@@ -253,9 +250,7 @@ describe("Task/CreateModal", () => {
   it("renders TaskCreateForm inside modal body", () => {
     const { wrapper } = mountComponent({ open: true });
 
-    expect(
-      wrapper.find(".modal-body .create-form-stub").exists(),
-    ).toBe(true);
+    expect(wrapper.find(".modal-body .create-form-stub").exists()).toBe(true);
   });
 
   it("passes form and schema to TaskCreateForm", () => {
@@ -272,9 +267,7 @@ describe("Task/CreateModal", () => {
 
     const form = wrapper.findComponent(TaskCreateFormStub);
 
-    expect(form.props("selectStatusItems")).toEqual(
-      mocks.taskStatuses,
-    );
+    expect(form.props("selectStatusItems")).toEqual(mocks.taskStatuses);
   });
 
   it("passes member items to TaskCreateForm", () => {
@@ -282,9 +275,7 @@ describe("Task/CreateModal", () => {
 
     const form = wrapper.findComponent(TaskCreateFormStub);
 
-    expect(form.props("selectMembersItems")).toEqual(
-      state.memberItems.value,
-    );
+    expect(form.props("selectMembersItems")).toEqual(state.memberItems.value);
   });
 
   it("passes task dates to TaskCreateForm", () => {
@@ -305,9 +296,9 @@ describe("Task/CreateModal", () => {
 
     await wrapper.vm.$nextTick();
 
-    expect(
-      wrapper.findComponent(TaskCreateFormStub).props("isSaving"),
-    ).toBe(true);
+    expect(wrapper.findComponent(TaskCreateFormStub).props("isSaving")).toBe(
+      true,
+    );
   });
 
   it("calls resetForm after modal leaves", async () => {

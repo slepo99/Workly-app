@@ -1,4 +1,3 @@
-
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { createPinia, setActivePinia } from "pinia";
 import { mockNuxtImport } from "@nuxt/test-utils/runtime";
@@ -11,7 +10,10 @@ import type {
   DashboardStatsModel,
   DashboardTasksModel,
 } from "~/composables/api/useDashboardApi/types";
-import type { TasksModel, TasksResponseModel } from "~/composables/api/useTasksApi/types";
+import type {
+  TasksModel,
+  TasksResponseModel,
+} from "~/composables/api/useTasksApi/types";
 import type {
   MeetingModel,
   MeetingsResponse,
@@ -72,19 +74,12 @@ function createMeeting(id = "meeting-1"): MeetingModel {
 
 function createDashboardTasks(): DashboardTasksModel {
   return {
-    recentTasks: [
-      createTask("recent-1"),
-      createTask("recent-2"),
-    ],
-    upcomingDeadlines: [
-      createTask("deadline-1"),
-    ],
+    recentTasks: [createTask("recent-1"), createTask("recent-2")],
+    upcomingDeadlines: [createTask("deadline-1")],
   };
 }
 
-function createTasksResponse(
-  tasks: TasksModel[],
-): TasksResponseModel {
+function createTasksResponse(tasks: TasksModel[]): TasksResponseModel {
   return {
     page: 1,
     limit: 12,
@@ -94,9 +89,7 @@ function createTasksResponse(
   };
 }
 
-function createMeetingsResponse(
-  meetings: MeetingModel[],
-): MeetingsResponse {
+function createMeetingsResponse(meetings: MeetingModel[]): MeetingsResponse {
   return {
     page: 1,
     limit: 1,
@@ -153,9 +146,7 @@ describe("useDashboardStore", () => {
       const store = useDashboardStore();
       const dashboardTasks = createDashboardTasks();
 
-      const getDashboardTasks = vi
-        .fn()
-        .mockResolvedValue(dashboardTasks);
+      const getDashboardTasks = vi.fn().mockResolvedValue(dashboardTasks);
 
       mocks.useDashboardApi.mockReturnValue({
         getDashboardTasks,
@@ -165,13 +156,9 @@ describe("useDashboardStore", () => {
 
       expect(getDashboardTasks).toHaveBeenCalledOnce();
 
-      expect(store.recentTasks).toEqual(
-        dashboardTasks.recentTasks,
-      );
+      expect(store.recentTasks).toEqual(dashboardTasks.recentTasks);
 
-      expect(store.upcomingDeadlines).toEqual(
-        dashboardTasks.upcomingDeadlines,
-      );
+      expect(store.upcomingDeadlines).toEqual(dashboardTasks.upcomingDeadlines);
     });
 
     it("updates both task lists when they are empty", async () => {
@@ -199,14 +186,9 @@ describe("useDashboardStore", () => {
   describe("loadTasks", () => {
     it("loads all tasks and updates the task list", async () => {
       const store = useDashboardStore();
-      const tasks = [
-        createTask("task-1"),
-        createTask("task-2"),
-      ];
+      const tasks = [createTask("task-1"), createTask("task-2")];
 
-      const getTasks = vi
-        .fn()
-        .mockResolvedValue(createTasksResponse(tasks));
+      const getTasks = vi.fn().mockResolvedValue(createTasksResponse(tasks));
 
       mocks.useTasksApi.mockReturnValue({
         getTasks,
@@ -223,9 +205,7 @@ describe("useDashboardStore", () => {
 
       store.tasksList = [createTask("old-task")];
 
-      const getTasks = vi
-        .fn()
-        .mockResolvedValue(createTasksResponse([]));
+      const getTasks = vi.fn().mockResolvedValue(createTasksResponse([]));
 
       mocks.useTasksApi.mockReturnValue({
         getTasks,
@@ -247,10 +227,7 @@ describe("useDashboardStore", () => {
       const getMeetings = vi
         .fn()
         .mockResolvedValue(
-          createMeetingsResponse([
-            firstMeeting,
-            secondMeeting,
-          ]),
+          createMeetingsResponse([firstMeeting, secondMeeting]),
         );
 
       mocks.useMeetingsApi.mockReturnValue({
@@ -272,9 +249,7 @@ describe("useDashboardStore", () => {
 
       store.upcomingMeeting = createMeeting();
 
-      const getMeetings = vi
-        .fn()
-        .mockResolvedValue(createMeetingsResponse([]));
+      const getMeetings = vi.fn().mockResolvedValue(createMeetingsResponse([]));
 
       mocks.useMeetingsApi.mockReturnValue({
         getMeetings,

@@ -1,4 +1,3 @@
-
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { mockNuxtImport } from "@nuxt/test-utils/runtime";
 
@@ -121,9 +120,7 @@ describe("useTasksApi", () => {
 
       const result = await getProjectTasks("project-1");
 
-      expect(mocks.$api).toHaveBeenCalledWith(
-        "/projects/project-1/tasks",
-      );
+      expect(mocks.$api).toHaveBeenCalledWith("/projects/project-1/tasks");
 
       expect(result).toEqual(response);
     });
@@ -249,32 +246,23 @@ describe("useTasksApi", () => {
         page: 2,
         limit: 10,
         search: "authentication",
-        statuses: [
-          TASK_STATUSES.PENDING,
-          TASK_STATUSES.IN_PROGRESS,
-        ],
+        statuses: [TASK_STATUSES.PENDING, TASK_STATUSES.IN_PROGRESS],
         sort: "title",
         order: "asc",
         signal: controller.signal,
       });
 
-      expect(mocks.$api).toHaveBeenCalledWith(
-        "/tasks/grouped",
-        {
-          signal: controller.signal,
-          query: {
-            page: 2,
-            limit: 10,
-            search: "authentication",
-            status: [
-              TASK_STATUSES.PENDING,
-              TASK_STATUSES.IN_PROGRESS,
-            ],
-            sort: "title",
-            order: "asc",
-          },
+      expect(mocks.$api).toHaveBeenCalledWith("/tasks/grouped", {
+        signal: controller.signal,
+        query: {
+          page: 2,
+          limit: 10,
+          search: "authentication",
+          status: [TASK_STATUSES.PENDING, TASK_STATUSES.IN_PROGRESS],
+          sort: "title",
+          order: "asc",
         },
-      );
+      });
 
       expect(result).toEqual(response);
     });
@@ -303,16 +291,13 @@ describe("useTasksApi", () => {
         signal: controller.signal,
       });
 
-      expect(mocks.$api).toHaveBeenCalledWith(
-        "/users/user-1/grouped-tasks",
-        {
-          signal: controller.signal,
-          query: {
-            page: 2,
-            limit: 10,
-          },
+      expect(mocks.$api).toHaveBeenCalledWith("/users/user-1/grouped-tasks", {
+        signal: controller.signal,
+        query: {
+          page: 2,
+          limit: 10,
         },
-      );
+      });
 
       expect(result).toEqual(response);
     });
@@ -332,16 +317,13 @@ describe("useTasksApi", () => {
         userId: "user-1",
       });
 
-      expect(mocks.$api).toHaveBeenCalledWith(
-        "/users/user-1/grouped-tasks",
-        {
-          signal: undefined,
-          query: {
-            page: GROUPED_TASKS_PAGINATION.PAGE,
-            limit: GROUPED_TASKS_PAGINATION.LIMIT,
-          },
+      expect(mocks.$api).toHaveBeenCalledWith("/users/user-1/grouped-tasks", {
+        signal: undefined,
+        query: {
+          page: GROUPED_TASKS_PAGINATION.PAGE,
+          limit: GROUPED_TASKS_PAGINATION.LIMIT,
         },
-      );
+      });
     });
   });
 
@@ -370,9 +352,7 @@ describe("useTasksApi", () => {
 
       const result = await getTaskLogs("task-1");
 
-      expect(mocks.$api).toHaveBeenCalledWith(
-        "/tasks/task-1/logs",
-      );
+      expect(mocks.$api).toHaveBeenCalledWith("/tasks/task-1/logs");
 
       expect(result).toEqual(logs);
     });
@@ -388,9 +368,7 @@ describe("useTasksApi", () => {
 
       const result = await getTaskComments("task-1");
 
-      expect(mocks.$api).toHaveBeenCalledWith(
-        "/tasks/task-1/comments",
-      );
+      expect(mocks.$api).toHaveBeenCalledWith("/tasks/task-1/comments");
 
       expect(result).toEqual(comments);
     });
@@ -404,20 +382,14 @@ describe("useTasksApi", () => {
 
       const { postTaskComment } = useTasksApi();
 
-      const result = await postTaskComment(
-        "task-1",
-        "Looks good!",
-      );
+      const result = await postTaskComment("task-1", "Looks good!");
 
-      expect(mocks.$api).toHaveBeenCalledWith(
-        "/tasks/task-1/comments",
-        {
-          method: "POST",
-          body: {
-            content: "Looks good!",
-          },
+      expect(mocks.$api).toHaveBeenCalledWith("/tasks/task-1/comments", {
+        method: "POST",
+        body: {
+          content: "Looks good!",
         },
-      );
+      });
 
       expect(result).toEqual(comment);
     });

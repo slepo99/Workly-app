@@ -6,7 +6,11 @@
     @submit="emit('saveProject')"
   >
     <UFormField :label="t('project.edit.name')" name="name" required>
-      <UInput v-model="form.name" :placeholder="t('project.edit.name')" class="w-full" />
+      <UInput
+        v-model="form.name"
+        :placeholder="t('project.edit.name')"
+        class="w-full"
+      />
     </UFormField>
 
     <UFormField :label="t('project.edit.descriptionField')" name="description">
@@ -37,7 +41,7 @@
           :src="projectImage"
           :alt="projectImage"
           class="h-40 w-full object-cover"
-        >
+        />
 
         <UButton
           type="button"

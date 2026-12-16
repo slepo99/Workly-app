@@ -50,9 +50,7 @@ const UTableStub = defineComponent({
 });
 
 describe("Users/Table", () => {
-  const createUser = (
-    overrides: Partial<UserModel> = {},
-  ): UserModel => ({
+  const createUser = (overrides: Partial<UserModel> = {}): UserModel => ({
     id: "user-1",
     name: "John Doe",
     email: "john@example.com",
@@ -157,9 +155,7 @@ describe("Users/Table", () => {
 
     expect(result.type).toBe("div");
     expect(result.props.role).toBe("img");
-    expect(result.props["aria-label"]).toBe(
-      "users.table.noAvatar",
-    );
+    expect(result.props["aria-label"]).toBe("users.table.noAvatar");
     expect(result.props.class).toContain("rounded-full");
   });
 

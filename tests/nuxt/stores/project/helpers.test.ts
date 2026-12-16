@@ -1,4 +1,3 @@
-
 import { describe, it, expect } from "vitest";
 import { getFormattedMembersForSelect } from "~/stores/project/helpers";
 import type { ProjectMemberModel } from "~/composables/api/useProjectMembersApi/types";

@@ -128,7 +128,10 @@ describe("updateProjectMemberRoleSchema", () => {
   });
 
   it.each(["projectId", "userId", "role"])("rejects a missing %s", (field) => {
-    const { [field]: _removed, ...rest } = validUpdate as Record<string, string>;
+    const { [field]: _removed, ...rest } = validUpdate as Record<
+      string,
+      string
+    >;
 
     const result = updateProjectMemberRoleSchema.safeParse(rest);
 
