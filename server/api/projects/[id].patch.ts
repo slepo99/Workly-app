@@ -1,7 +1,12 @@
 import { updateProjectById } from "~~/server/services/projects.service";
 import { updateProjectSchema } from "~~/server/validation/projects.schema";
+import { ROLE_GROUPS } from "~~/server/constants/roles";
+import type { Role } from "~~/server/constants/roles";
+import { requireRole } from "~~/server/utils/requireRole";
+import { parseRequestData } from "~~/server/utils/validation";
 
 export default defineEventHandler(async (event) => {
+  const currentUser = await requireRole(event, ROLE_GROUPS.MANAGEMENT);
   const id = getRouterParam(event, "id");
 
   if (!id) {
@@ -12,9 +17,14 @@ export default defineEventHandler(async (event) => {
   }
 
   const body = await readBody(event);
-  const data = updateProjectSchema.parse(body);
+  const data = parseRequestData(updateProjectSchema, body);
 
-  const project = await updateProjectById(id, data);
+  const project = await updateProjectById(
+    id,
+    currentUser.id,
+    currentUser.role as Role,
+    data,
+  );
 
   if (!project) {
     throw createError({

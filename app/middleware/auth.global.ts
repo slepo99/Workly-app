@@ -1,16 +1,22 @@
-import { useAuthStore } from "~/stores/auth"
+import { useAuthStore } from "~/stores/auth";
+
 export default defineNuxtRouteMiddleware(async (to) => {
-  const authStore = useAuthStore()
+  const authStore = useAuthStore();
 
-  await authStore.fetchMe()
+  await callOnce("auth-user", async () => {
+    await authStore.fetchMe();
+  });
 
-  const isAuthPage = to.path === "/login" || to.path === "/register"
+  if (to.matched.length === 0 || to.name === "slug") return;
 
-  if (!authStore.user && !isAuthPage) {
-    return navigateTo("/login")
+  const isAuthPage = to.path === "/login" || to.path === "/register";
+  const isPublicPage = ["/privacy", "/terms", "/contact"].includes(to.path);
+
+  if (!authStore.user && !isAuthPage && !isPublicPage) {
+    return navigateTo("/login");
   }
 
   if (authStore.user && isAuthPage) {
-    return navigateTo("/")
+    return navigateTo("/");
   }
-})
+});

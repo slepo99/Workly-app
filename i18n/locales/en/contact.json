@@ -1,0 +1,13 @@
+{
+  "contact": {
+    "eyebrow": "We are here to help",
+    "title": "Contact",
+    "intro": "Choose a convenient way to get in touch or follow along with Workly.",
+    "methods": {
+      "email": "Email",
+      "github": "GitHub",
+      "linkedin": "LinkedIn",
+      "instagram": "Instagram"
+    }
+  }
+}

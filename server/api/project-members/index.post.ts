@@ -1,10 +1,20 @@
-import { createProjectMember } from '~~/server/services/project-members.service'
-import { createProjectMemberSchema } from '~~/server/validation/project-members.schema'
+import { createProjectMembers } from "~~/server/services/project-members.service";
+import { createProjectMemberSchema } from "~~/server/validation/project-members.schema";
+import { ROLE_GROUPS } from "~~/server/constants/roles";
+import type { Role } from "~~/server/constants/roles";
+import { requireRole } from "~~/server/utils/requireRole";
+import { parseRequestData } from "~~/server/utils/validation";
 
 export default defineEventHandler(async (event) => {
-  const body = await readBody(event)
+  const currentUser = await requireRole(event, ROLE_GROUPS.MANAGEMENT);
 
-  const data = createProjectMemberSchema.parse(body)
+  const body = await readBody(event);
 
-  return await createProjectMember(data)
-})
+  const data = parseRequestData(createProjectMemberSchema, body);
+
+  return await createProjectMembers(
+    data,
+    currentUser.id,
+    currentUser.role as Role,
+  );
+});

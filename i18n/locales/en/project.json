@@ -1,0 +1,121 @@
+{
+  "project": {
+    "breadcrumb": {
+      "projects": "Projects"
+    },
+    "empty": "No project found",
+    "actions": {
+      "edit": "Edit project",
+      "createTask": "Create task",
+      "delete": "Delete project"
+    },
+    "delete": {
+      "title": "Delete project",
+      "description": "This permanently deletes {name}, including its tasks, meetings, and members.",
+      "cancel": "Cancel",
+      "confirm": "Delete project",
+      "success": "Project deleted",
+      "failed": "Failed to delete project",
+      "failedDescription": "Please try again."
+    },
+    "details": {
+      "createdAt": "Created at",
+      "updatedAt": "Updated at",
+      "totalTasks": "Total tasks",
+      "completedTasks": "Completed tasks",
+      "completionRate": "Completion rate",
+      "members": "Project members"
+    },
+    "members": {
+      "title": "Project members",
+      "empty": "No project members",
+      "roles": {
+        "analyst": "Analyst",
+        "designer": "Designer",
+        "developer": "Developer",
+        "manager": "Manager",
+        "tester": "Tester"
+      },
+      "table": {
+        "avatar": "Avatar",
+        "name": "Name",
+        "email": "Email",
+        "position": "Position",
+        "role": "Project role",
+        "joinedAt": "Joined at",
+        "id": "ID",
+        "actions": "Actions",
+        "view": "View member",
+        "remove": "Remove member",
+        "noAvatar": "No avatar for {name}"
+      },
+      "add": {
+        "title": "Add project members",
+        "button": "Add members",
+        "cancel": "Cancel",
+        "save": "Save members"
+      },
+      "removeDialog": {
+        "title": "Remove member",
+        "description": "Are you sure you want to remove this project member?",
+        "cancel": "Cancel",
+        "confirm": "Remove"
+      },
+      "toast": {
+        "loadFailed": "Failed to load project members",
+        "refreshFailed": "Failed to refresh project members",
+        "updateRoleFailed": "Error updating member role",
+        "removeFailed": "Error removing member",
+        "addFailed": "Error adding members",
+        "addFailedDescription": "Failed to add members to project",
+        "added": "Members added",
+        "addSuccess": "Members have been added successfully"
+      }
+    },
+    "edit": {
+      "title": "Edit project",
+      "description": "Update project information",
+      "name": "Project name",
+      "descriptionField": "Description",
+      "status": "Status",
+      "image": "Project image",
+      "removeImage": "Remove image",
+      "uploadImage": "Drop project image here",
+      "selectImage": "or click to select",
+      "cancel": "Cancel",
+      "save": "Save changes",
+      "validation": {
+        "nameRequired": "Project name is required",
+        "nameTooLong": "Project name is too long",
+        "descriptionTooLong": "Description is too long",
+        "invalidImage": "Invalid image file"
+      },
+      "toast": {
+        "failed": "Failed to update project",
+        "tryAgain": "Please try again.",
+        "updated": "Project updated",
+        "success": "Project has been successfully updated."
+      }
+    },
+    "tasks": {
+      "removeDialog": {
+        "title": "Remove task",
+        "description": "Are you sure you want to remove this project task?",
+        "cancel": "Cancel",
+        "confirm": "Remove"
+      },
+      "toast": {
+        "loadFailed": "Failed to load project tasks",
+        "refreshFailed": "Failed to refresh tasks",
+        "refreshFailedDescription": "Changes were saved, but the task list could not be refreshed.",
+        "updateStatusFailed": "Error updating task status",
+        "removeFailed": "Error removing task"
+      }
+    },
+    "toast": {
+      "loadFailed": "Failed to load project",
+      "refreshFailed": "Failed to refresh project",
+      "refreshFailedDescription": "Changes were saved, but the project could not be refreshed."
+    }
+  }
+}

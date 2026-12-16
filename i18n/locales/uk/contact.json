@@ -1,0 +1,13 @@
+{
+  "contact": {
+    "eyebrow": "Ми на зв'язку",
+    "title": "Контакти",
+    "intro": "Оберіть зручний спосіб зв'язатися або стежити за Workly.",
+    "methods": {
+      "email": "Електронна пошта",
+      "github": "GitHub",
+      "linkedin": "LinkedIn",
+      "instagram": "Instagram"
+    }
+  }
+}

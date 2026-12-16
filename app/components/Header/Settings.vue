@@ -6,7 +6,6 @@
     }"
   >
     <UButton icon="i-lucide-settings" color="neutral" variant="ghost" />
-
     <template #theme>
       <div class="flex w-full items-center justify-between gap-4">
         <span>{{ currentTheme }}</span>
@@ -81,33 +80,51 @@ const items = computed<DropdownMenuItem[][]>(() => {
   const menu: DropdownMenuItem[][] = [
     [
       {
-        label: "Theme",
+        label: t("header.settings.theme.theme"),
         slot: "theme" as const,
       },
       {
-        label: "Language",
+        label: t("header.settings.language"),
         slot: "language" as const,
       },
     ],
-  ]
+  ];
 
   if (authStore.isAuthenticated) {
     menu.push([
       {
-        label: "Logout",
+        label: t("header.settings.logout"),
         icon: "i-lucide-log-out",
         color: "error",
         kbds: ["shift", "meta", "q"],
+
         onSelect: async () => {
-          await authStore.logout()
-          await navigateTo("/login")
+          await authStore.logout();
+          await navigateTo("/login");
         },
       },
-    ])
+    ]);
+    menu.unshift([
+      {
+        label: authStore.user?.name || t("header.settings.profile"),
+
+        onSelect: () => navigateTo(`/users/${authStore.user?.id}`),
+
+        avatar: {
+          src: authStore.user?.avatar ? authStore.user?.avatar : undefined,
+          loading: "lazy",
+          size: "sm",
+          chip: {
+            inset: true,
+          },
+        },
+      },
+    ]);
   }
 
-  return menu
-})
+  return menu;
+});
+
 const currentTheme = computed(() => {
   return t(`header.settings.theme.${colorMode.preference}`);
 });

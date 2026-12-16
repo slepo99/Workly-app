@@ -4,6 +4,8 @@
     "subtitle": "Простий інструмент для керування проєктами",
     "settings": {
       "language": "Мова",
+      "profile": "Профіль",
+      "logout": "Вийти",
       "theme": {
         "theme": "Тема",
         "light": "Світла",
@@ -19,41 +21,14 @@
     "settings": "Налаштування",
     "tasks": "Завдання",
     "calendar": "Календар",
-    "teams": "Команди"
+    "meetings": "Мітинги"
   },
-  "dashboard": {
-    "statCard": {
-      "totalTasks": "Усього завдань",
-      "totalProjects": "Усього проєктів",
-      "totalEmployee": "Загальна кількість працівників",
-      "tasksComplited": "Завдань виконано"
-    },
-    "taskActivity": {
-      "title": "Aктивність щодо завдань",
-      "status": {
-        "complited": "Завершено",
-        "underReview": "На стадії розгляду",
-        "active": "Активний"
-      },
-      "priority": {
-        "high": "Високий",
-        "medium": "Cередній",
-        "low": "Низький"
-      },
-      "actions": {
-        "viewDetails": "Детальніше",
-        "editTsk": "Редагувати",
-        "deleteTask": "Видалити"
-      }
-    },
-    "upcomingDeadlines": {
-      "title": "Дедлайни"
-    },
-    "upcomingMeeting": {
-      "title": "Майбутні зустрічі",
-      "joinCall": "Приєднатися",
-      "reschedule": "Перенести"
-    }
+  "footer": {
+    "copyright": "© {year} Workly",
+    "tagline": "Зручне керування проєктами для сучасних команд",
+    "privacy": "Конфіденційність",
+    "terms": "Умови використання",
+    "contact": "Контакти"
   },
   "login": {
     "form": {
@@ -104,6 +79,82 @@
           "subTitle": "Спробуйте ще раз пізніше."
         }
       }
+    }
+  },
+  "tasks": {
+    "statuses": {
+      "cancelled": "Скасовано",
+      "completed": "Виконано",
+      "inProgress": "У процесі",
+      "pending": "Очікує на виконання"
+    },
+    "table": {
+      "title": "Список завдань",
+      "id": "ID",
+      "taskName": "Назва завдання",
+      "status": "Статус",
+      "startDate": "Дата початку",
+      "endDate": "Кінцевий термін",
+      "assignedTo": "Виконавці",
+      "createdAt": "Створено",
+      "actions": "Дії",
+      "empty": "Завдань не знайдено",
+      "viewTask": "Переглянути завдання",
+      "editTask": "Редагувати завдання",
+      "deleteTask": "Видалити завдання"
+    },
+    "form": {
+      "create": "Створити завдання",
+      "edit": "Редагувати завдання",
+      "title": "Назва завдання",
+      "titlePlaceholder": "Назва завдання",
+      "description": "Опис",
+      "descriptionPlaceholder": "Опис завдання",
+      "status": "Статус",
+      "assignees": "Виконавці завдання",
+      "selectAssignees": "Виберіть виконавців",
+      "dateRange": "Період виконання",
+      "cancel": "Скасувати",
+      "save": "Зберегти зміни"
+    },
+    "validation": {
+      "titleRequired": "Вкажіть назву завдання",
+      "statusRequired": "Виберіть статус"
+    },
+    "toast": {
+      "created": "Завдання створено",
+      "createSuccess": "Завдання успішно створено.",
+      "createFailed": "Не вдалося створити завдання",
+      "createFailedDescription": "Не вдалося створити завдання",
+      "updated": "Завдання оновлено",
+      "updateSuccess": "Завдання успішно оновлено.",
+      "updateFailed": "Не вдалося оновити завдання",
+      "updateFailedDescription": "Не вдалося оновити завдання",
+      "loadMembersFailed": "Не вдалося завантажити учасників проєкту"
+    }
+  },
+  "UI": {
+    "datePicker": {
+      "placeholder": "Виберіть дату",
+      "startDate": "Дата початку",
+      "endDate": "Дата завершення"
+    }
+  },
+  "errorPage": {
+    "notFound": {
+      "badge": "Сторінку не знайдено",
+      "title": "Не вдалося знайти цю сторінку",
+      "description": "Сторінка, яку ви шукаєте, не існує або була переміщена."
+    },
+    "generic": {
+      "badge": "Щось пішло не так",
+      "title": "Непередбачена помилка",
+      "description": "Під час обробки вашого запиту сталася помилка. Спробуйте пізніше."
+    },
+    "actions": {
+      "home": "На головну",
+      "login": "Увійти",
+      "contact": "Зв'язатися з нами"
     }
   }
 }
