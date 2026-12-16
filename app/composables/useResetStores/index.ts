@@ -14,10 +14,10 @@ export function useResetStores() {
   const projectStore = useProjectStore();
   const projectsStore = useProjectsStore();
   const tasksStore = useTasksStore();
-  const taskStore = useTaskStore()
+  const taskStore = useTaskStore();
   const userStore = useUserStore();
   const usersStore = useUsersStore();
-  const meetingsStore = useMeetingsStore()
+  const meetingsStore = useMeetingsStore();
 
   function resetAllStores() {
     dashboardStore.$reset();

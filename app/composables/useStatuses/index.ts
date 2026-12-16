@@ -87,7 +87,10 @@ export function useStatuses() {
   };
 
   const getMeetingStatusLabel = (status: string) => {
-    return getMeetingStatuses.value.find((item) => item.value === status)?.label ?? "";
+    return (
+      getMeetingStatuses.value.find((item) => item.value === status)?.label ??
+      ""
+    );
   };
 
   const getTaskStatusColors = (status: TaskStatus) => {

@@ -19,12 +19,7 @@ export default defineEventHandler(async (event) => {
   const body = await readBody(event);
   const data = parseRequestData(updateMeetingSchema, body);
 
-  const meeting = await updateMeetingById(
-    id,
-    user.id,
-    data,
-    user.role as Role,
-  );
+  const meeting = await updateMeetingById(id, user.id, data, user.role as Role);
 
   if (!meeting) {
     throw createError({

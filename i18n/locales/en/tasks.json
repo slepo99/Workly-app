@@ -45,7 +45,12 @@
       "createdAt": "Created at",
       "startDate": "Start date",
       "endDate": "End date",
-      "priority": { "title": "Priority", "low": "Low", "medium": "Medium", "high": "High" },
+      "priority": {
+        "title": "Priority",
+        "low": "Low",
+        "medium": "Medium",
+        "high": "High"
+      },
       "activity": {
         "heading": "Task activity",
         "assigneeAdded": "Added assignee {assignee}",

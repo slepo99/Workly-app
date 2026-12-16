@@ -118,9 +118,13 @@ const columns = computed<TableColumn<UserModel>[]>(() => [
         "div",
         {
           class: "max-w-48 truncate",
-          title: row.original.role ? t(`users.roles.${roleKey(row.original.role)}`) : "-",
+          title: row.original.role
+            ? t(`users.roles.${roleKey(row.original.role)}`)
+            : "-",
         },
-        row.original.role ? t(`users.roles.${roleKey(row.original.role)}`) : "-",
+        row.original.role
+          ? t(`users.roles.${roleKey(row.original.role)}`)
+          : "-",
       );
     },
   },

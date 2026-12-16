@@ -11,7 +11,7 @@
           :src="project.image"
           :alt="project.name"
           class="h-full w-full object-cover"
-        >
+        />
 
         <div
           v-else

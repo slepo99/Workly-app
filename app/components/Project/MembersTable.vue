@@ -3,7 +3,9 @@
     <div
       class="border-b border-default px-4 py-3 flex items-center justify-between"
     >
-      <span class="text-lg font-semibold">{{ t("project.members.title") }}</span>
+      <span class="text-lg font-semibold">{{
+        t("project.members.title")
+      }}</span>
       <ProjectAddMembersModal v-if="isManagement" :project-id="projectId" />
     </div>
 
@@ -17,7 +19,9 @@
       }"
     >
       <template #empty>
-        <div class="py-6 text-center text-muted">{{ t("project.members.empty") }}</div>
+        <div class="py-6 text-center text-muted">
+          {{ t("project.members.empty") }}
+        </div>
       </template>
     </UTable>
   </div>
@@ -95,7 +99,9 @@ const columns = computed<TableColumn<ProjectMemberModel>[]>(() => [
           class:
             "size-10 shrink-0 rounded-full bg-neutral-200 dark:bg-neutral-700",
           role: "img",
-          "aria-label": t("project.members.table.noAvatar", { name: member.user.name }),
+          "aria-label": t("project.members.table.noAvatar", {
+            name: member.user.name,
+          }),
         });
       }
 
@@ -146,7 +152,8 @@ const columns = computed<TableColumn<ProjectMemberModel>[]>(() => [
 
     accessorFn: (row) => row.user.position,
 
-    header: ({ column }) => getHeader(column, t("project.members.table.position")),
+    header: ({ column }) =>
+      getHeader(column, t("project.members.table.position")),
 
     cell: ({ row }) =>
       h(
@@ -203,7 +210,8 @@ const columns = computed<TableColumn<ProjectMemberModel>[]>(() => [
   {
     accessorKey: "createdAt",
 
-    header: ({ column }) => getHeader(column, t("project.members.table.joinedAt")),
+    header: ({ column }) =>
+      getHeader(column, t("project.members.table.joinedAt")),
 
     cell: ({ row }) => formatDate(row.original.createdAt),
   },

@@ -51,7 +51,9 @@
         </div>
       </div>
       <div v-else class="flex justify-center">
-        <span class="text-sm">{{ t("dashboard.upcomingDeadlines.empty") }}</span>
+        <span class="text-sm">{{
+          t("dashboard.upcomingDeadlines.empty")
+        }}</span>
       </div>
     </template>
   </UCard>

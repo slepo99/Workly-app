@@ -50,7 +50,10 @@ export function useProject(projectId: Ref<string>) {
     } catch (error) {
       toast.add({
         title: t("project.delete.failed"),
-        description: error instanceof Error ? error.message : t("project.delete.failedDescription"),
+        description:
+          error instanceof Error
+            ? error.message
+            : t("project.delete.failedDescription"),
         color: "error",
       });
       isProjectRemoving.value = false;

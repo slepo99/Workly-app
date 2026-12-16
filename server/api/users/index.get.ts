@@ -8,11 +8,13 @@ export default defineEventHandler(async (event) => {
   await requireRole(event, ROLE_GROUPS.ALL);
   const query = getQuery(event);
 
-  const { page, limit } = parseRequestData(z
-    .object({
+  const { page, limit } = parseRequestData(
+    z.object({
       page: z.coerce.number().int().positive().default(1),
       limit: z.coerce.number().int().positive().max(100).default(12),
-    }), query);
+    }),
+    query,
+  );
 
   const search = typeof query.search === "string" ? query.search.trim() : "";
 

@@ -2,11 +2,16 @@
   <UPage>
     <UBreadcrumb :items="getBreadcrumbs" />
     <div v-if="taskStore.task" class="flex flex-col mt-4">
-      <div class="flex items-center justify-between gap-2">
-        <h1 class="text-3xl font-semibold">{{ taskStore.task.title }}</h1>
+      <div
+        class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between"
+      >
+        <h1 class="min-w-0 break-words text-2xl font-semibold sm:text-3xl">
+          {{ taskStore.task.title }}
+        </h1>
 
-        <div class="flex items-center gap-4">
+        <div class="flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-4">
           <USelect
+            class="w-full sm:w-auto"
             :ui="{
               base: `rounded-full ${getTaskStatusColors(taskStore.task.status) ?? ''} outline-none ring-0`,
             }"
@@ -15,7 +20,7 @@
             @update:model-value="updateStatus"
           />
 
-          <div v-if="isManagement" class="flex items-center gap-4">
+          <div v-if="isManagement" class="flex items-center gap-2 sm:gap-4">
             <TaskEditModal
               :project-members="taskStore.projectMembers"
               :task="taskStore.task"
@@ -26,7 +31,7 @@
                   :label="t('tasks.detail.actions.edit')"
                   icon="i-lucide-edit"
                   color="secondary"
-                  class="min-w-0 cursor-pointer justify-center"
+                  class="min-w-0 flex-1 cursor-pointer justify-center sm:flex-none"
                 />
               </template>
             </TaskEditModal>
@@ -35,7 +40,7 @@
               :label="t('tasks.detail.actions.delete')"
               icon="i-lucide-trash-2"
               color="error"
-              class="min-w-0 cursor-pointer justify-center"
+              class="min-w-0 flex-1 cursor-pointer justify-center sm:flex-none"
               @click="taskRomoveModal = true"
             />
 
@@ -47,7 +52,7 @@
               :dismissible="!taskRomoveModal"
             >
               <template #body="{ close }">
-                <div class="flex items-center justify-between">
+                <div class="flex items-center justify-between gap-2">
                   <UButton
                     :label="t('tasks.detail.delete.cancel')"
                     color="neutral"

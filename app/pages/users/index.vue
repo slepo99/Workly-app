@@ -1,6 +1,8 @@
 <template>
   <UPage>
-    <div class="flex items-center justify-between gap-2">
+    <div
+      class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between"
+    >
       <div>
         <h1 class="text-2xl font-semibold">{{ t("users.page.title") }}</h1>
 
@@ -8,6 +10,7 @@
           {{ t("users.page.subtitle") }}
         </p>
       </div>
+
       <UInput
         v-model="usersStore.search"
         icon="i-lucide-search"

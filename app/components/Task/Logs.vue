@@ -1,6 +1,8 @@
 <template>
   <div class="relative">
-    <span class="text-lg font-semibold">{{ t("tasks.detail.activity.heading") }}</span>
+    <span class="text-lg font-semibold">{{
+      t("tasks.detail.activity.heading")
+    }}</span>
     <UCard
       ref="activityCard"
       class="max-h-[500px] overflow-y-auto activity-scroll mt-4 card-shadow"
@@ -72,7 +74,9 @@ function getActivityMessage(activity: TaskActivityModel) {
       const statusKey =
         params[key] === "in_progress" ? "inProgress" : params[key];
 
-      if (["cancelled", "completed", "inProgress", "pending"].includes(statusKey)) {
+      if (
+        ["cancelled", "completed", "inProgress", "pending"].includes(statusKey)
+      ) {
         params[key] = t(`tasks.statuses.${statusKey}`);
       }
     }

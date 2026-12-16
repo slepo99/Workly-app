@@ -18,10 +18,16 @@ export function formatTaskLogMessage(log: TaskLogModel) {
       };
 
     case "status":
-      return { messageKey: "tasks.detail.activity.status", messageParams: values };
+      return {
+        messageKey: "tasks.detail.activity.status",
+        messageParams: values,
+      };
 
     case "title":
-      return { messageKey: "tasks.detail.activity.titleChanged", messageParams: values };
+      return {
+        messageKey: "tasks.detail.activity.titleChanged",
+        messageParams: values,
+      };
 
     case "startDate":
       return {

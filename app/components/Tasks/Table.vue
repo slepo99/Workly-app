@@ -16,7 +16,9 @@
       }"
     >
       <template #empty>
-        <div class="py-6 text-center text-muted">{{ t("tasks.table.empty") }}</div>
+        <div class="py-6 text-center text-muted">
+          {{ t("tasks.table.empty") }}
+        </div>
       </template>
     </UTable>
   </div>

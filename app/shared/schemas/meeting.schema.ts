@@ -11,7 +11,9 @@ type MeetingValidationKey =
   | "meetings.validation.invalidDate"
   | "meetings.validation.endBeforeStart";
 
-export function createMeetingFormSchema(t: (key: MeetingValidationKey) => string) {
+export function createMeetingFormSchema(
+  t: (key: MeetingValidationKey) => string,
+) {
   return z
     .object({
       projectId: z.uuid(t("meetings.validation.projectRequired")),
@@ -19,7 +21,9 @@ export function createMeetingFormSchema(t: (key: MeetingValidationKey) => string
         .string()
         .min(1, t("meetings.validation.titleRequired"))
         .max(150, t("meetings.validation.titleTooLong")),
-      description: z.string().max(1000, t("meetings.validation.descriptionTooLong")),
+      description: z
+        .string()
+        .max(1000, t("meetings.validation.descriptionTooLong")),
       meetingUrl: z
         .string()
         .min(1, t("meetings.validation.urlRequired"))
@@ -35,4 +39,6 @@ export function createMeetingFormSchema(t: (key: MeetingValidationKey) => string
     });
 }
 
-export type MeetingFormData = z.infer<ReturnType<typeof createMeetingFormSchema>>;
+export type MeetingFormData = z.infer<
+  ReturnType<typeof createMeetingFormSchema>
+>;

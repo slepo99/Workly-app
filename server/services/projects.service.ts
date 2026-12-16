@@ -235,12 +235,7 @@ export async function updateProjectById(
   const [oldProject] = await db
     .select()
     .from(projects)
-    .where(
-      and(
-        eq(projects.id, id),
-        getProjectAccessCondition(userId, role),
-      ),
-    );
+    .where(and(eq(projects.id, id), getProjectAccessCondition(userId, role)));
 
   if (!oldProject) {
     return undefined;
@@ -252,12 +247,7 @@ export async function updateProjectById(
       ...data,
       updatedAt: new Date(),
     })
-    .where(
-      and(
-        eq(projects.id, id),
-        getProjectAccessCondition(userId, role),
-      ),
-    )
+    .where(and(eq(projects.id, id), getProjectAccessCondition(userId, role)))
     .returning();
 
   if ("image" in data && oldProject.image && data.image !== oldProject.image) {
@@ -274,12 +264,7 @@ export async function deleteProjectById(
 ) {
   const [deletedProject] = await db
     .delete(projects)
-    .where(
-      and(
-        eq(projects.id, id),
-        getProjectAccessCondition(userId, role),
-      ),
-    )
+    .where(and(eq(projects.id, id), getProjectAccessCondition(userId, role)))
     .returning();
 
   if (!deletedProject) {
@@ -394,10 +379,7 @@ export async function getAvailableUsersByProjectId(
     .select()
     .from(projects)
     .where(
-      and(
-        eq(projects.id, projectId),
-        getProjectAccessCondition(userId, role),
-      ),
+      and(eq(projects.id, projectId), getProjectAccessCondition(userId, role)),
     );
 
   if (!currentProject) {

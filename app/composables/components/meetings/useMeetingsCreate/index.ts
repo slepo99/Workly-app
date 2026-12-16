@@ -1,6 +1,4 @@
-import type {
-  MeetingCreateeModel,
-} from "~/composables/api/useMeetingsApi/types";
+import type { MeetingCreateeModel } from "~/composables/api/useMeetingsApi/types";
 import { MEETING_STATUSES } from "~/constants/meetingStatuses";
 import { useMeetingsStore } from "~/stores/meetings";
 

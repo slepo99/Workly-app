@@ -13,7 +13,7 @@
             :src="user.avatar"
             :alt="user.name"
             class="size-full rounded-full border border-default object-cover"
-          >
+          />
 
           <UFileUpload
             v-else
@@ -39,12 +39,24 @@
       </div>
     </UFormField>
     <UFormField :label="t('users.detail.form.name')" name="name" required>
-      <UInput v-model="form.name" :placeholder="t('users.detail.form.name')" class="w-full" />
+      <UInput
+        v-model="form.name"
+        :placeholder="t('users.detail.form.name')"
+        class="w-full"
+      />
     </UFormField>
     <UFormField :label="t('users.detail.form.email')" name="email" required>
-      <UInput v-model="form.email" :placeholder="t('users.detail.form.email')" class="w-full" />
+      <UInput
+        v-model="form.email"
+        :placeholder="t('users.detail.form.email')"
+        class="w-full"
+      />
     </UFormField>
-    <UFormField :label="t('users.detail.form.position')" name="position" required>
+    <UFormField
+      :label="t('users.detail.form.position')"
+      name="position"
+      required
+    >
       <UInput
         v-model="form.position"
         :placeholder="t('users.detail.form.position')"

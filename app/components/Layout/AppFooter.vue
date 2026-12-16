@@ -6,7 +6,9 @@
     }"
   >
     <template #left>
-      <div class="flex flex-col gap-2 justify-center items-center lg:items-start">
+      <div
+        class="flex flex-col gap-2 justify-center items-center lg:items-start"
+      >
         <p class="text-muted text-sm text-center">
           {{ t("footer.copyright", { year: new Date().getFullYear() }) }}
         </p>

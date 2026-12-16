@@ -9,9 +9,5 @@ export default defineEventHandler(async (event) => {
   const body = await readBody(event);
   const data = parseRequestData(createTaskSchema, body);
 
-  return await createTask(
-    data,
-    currentUser.id,
-    currentUser.role as Role,
-  );
+  return await createTask(data, currentUser.id, currentUser.role as Role);
 });

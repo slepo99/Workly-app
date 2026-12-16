@@ -1,5 +1,9 @@
 <template>
-  <UModal v-model:open="isOpen" :title="t('users.detail.edit.title')" @enter="resetForm">
+  <UModal
+    v-model:open="isOpen"
+    :title="t('users.detail.edit.title')"
+    @enter="resetForm"
+  >
     <slot name="trigger" />
 
     <template #body>

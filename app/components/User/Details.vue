@@ -10,9 +10,15 @@
         <div class="flex w-full items-center justify-between gap-2">
           <div class="flex min-w-0 items-center gap-3 lg:gap-4">
             <UIcon class="shrink-0 text-xl lg:text-2xl" name="i-lucide-user" />
-            <span class="text-sm sm:text-base">{{ t("users.detail.role") }}</span>
+            <span class="text-sm sm:text-base">{{
+              t("users.detail.role")
+            }}</span>
           </div>
-          <span class="text-sm sm:text-base">{{ t(`users.roles.${user.role === 'superadmin' ? 'superadmin' : user.role}`) }}</span>
+          <span class="text-sm sm:text-base">{{
+            t(
+              `users.roles.${user.role === "superadmin" ? "superadmin" : user.role}`,
+            )
+          }}</span>
         </div>
 
         <USeparator />
@@ -20,7 +26,9 @@
         <div class="flex w-full items-center justify-between gap-2">
           <div class="flex min-w-0 items-center gap-3 lg:gap-4">
             <UIcon class="shrink-0 text-xl lg:text-2xl" name="i-lucide-mail" />
-            <span class="text-sm sm:text-base">{{ t("users.detail.email") }}</span>
+            <span class="text-sm sm:text-base">{{
+              t("users.detail.email")
+            }}</span>
           </div>
           <span class="break-all text-right text-sm sm:text-base">{{
             user.email
@@ -43,7 +51,9 @@
               class="shrink-0 text-xl lg:text-2xl"
               name="i-lucide-user-shield"
             />
-            <span class="text-sm sm:text-base">{{ t("users.detail.position") }}</span>
+            <span class="text-sm sm:text-base">{{
+              t("users.detail.position")
+            }}</span>
           </div>
           <span class="text-sm sm:text-base">{{
             user.position ? user.position : t("users.detail.noPosition")
@@ -58,7 +68,9 @@
               class="shrink-0 text-xl lg:text-2xl"
               name="i-lucide-calendar"
             />
-            <span class="text-sm sm:text-base">{{ t("users.detail.joinedAt") }}</span>
+            <span class="text-sm sm:text-base">{{
+              t("users.detail.joinedAt")
+            }}</span>
           </div>
           <span class="text-right text-sm sm:text-base">{{
             formatDate(user.createdAt)

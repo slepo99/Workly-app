@@ -10,11 +10,13 @@ export default defineEventHandler(async (event) => {
 
   const query = getQuery(event);
 
-  const { page, limit } = parseRequestData(z
-    .object({
+  const { page, limit } = parseRequestData(
+    z.object({
       page: z.coerce.number().int().positive().default(1),
       limit: z.coerce.number().int().positive().max(100).default(20),
-    }), query);
+    }),
+    query,
+  );
 
   const sortParam = typeof query.sort === "string" ? query.sort : "updatedAt";
 

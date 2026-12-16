@@ -6,7 +6,11 @@
     @submit="emit('createTask')"
   >
     <UFormField :label="t('tasks.form.title')" name="title" required>
-      <UInput v-model="form.title" :placeholder="t('tasks.form.titlePlaceholder')" class="w-full" />
+      <UInput
+        v-model="form.title"
+        :placeholder="t('tasks.form.titlePlaceholder')"
+        class="w-full"
+      />
     </UFormField>
 
     <UFormField :label="t('tasks.form.description')" name="description">

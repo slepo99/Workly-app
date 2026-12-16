@@ -4,13 +4,17 @@ import { eq, inArray, and, exists } from "drizzle-orm";
 import { type Role, ROLES } from "~~/server/constants/roles";
 import { getProjectAccessCondition } from "~~/server/policies/project.policy";
 
-export async function createProjectMembers(data: {
-  projectId: string;
-  members: {
-    userId: string;
-    role: string;
-  }[];
-}, userId: string, userRole: Role) {
+export async function createProjectMembers(
+  data: {
+    projectId: string;
+    members: {
+      userId: string;
+      role: string;
+    }[];
+  },
+  userId: string,
+  userRole: Role,
+) {
   const [project] = await db
     .select()
     .from(projects)

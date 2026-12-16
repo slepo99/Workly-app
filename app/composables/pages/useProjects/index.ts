@@ -1,7 +1,10 @@
 import { useProjectsStore } from "~/stores/projects";
 import { useAuthStore } from "~/stores/auth";
 import { useDebouncedFn } from "~/composables/useDebounce";
-import { PROJECT_STATUSES, type ProjectStatus } from "~/constants/projectStatuses";
+import {
+  PROJECT_STATUSES,
+  type ProjectStatus,
+} from "~/constants/projectStatuses";
 
 const DEFAULT_PAGE = 1;
 const VALID_STATUSES = new Set<string>(Object.values(PROJECT_STATUSES));
@@ -18,8 +21,10 @@ export function useProjects() {
 
   function getRouteState() {
     const rawPage = Number(route.query.page);
-    const page = Number.isInteger(rawPage) && rawPage > 0 ? rawPage : DEFAULT_PAGE;
-    const search = typeof route.query.search === "string" ? route.query.search : "";
+    const page =
+      Number.isInteger(rawPage) && rawPage > 0 ? rawPage : DEFAULT_PAGE;
+    const search =
+      typeof route.query.search === "string" ? route.query.search : "";
 
     const rawStatuses = Array.isArray(route.query.status)
       ? route.query.status
@@ -53,7 +58,10 @@ export function useProjects() {
     void router.replace({
       query: {
         ...route.query,
-        page: projectsStore.page === DEFAULT_PAGE ? undefined : String(projectsStore.page),
+        page:
+          projectsStore.page === DEFAULT_PAGE
+            ? undefined
+            : String(projectsStore.page),
         search: projectsStore.search || undefined,
         status: projectsStore.selectedStatus.length
           ? projectsStore.selectedStatus
@@ -65,7 +73,11 @@ export function useProjects() {
   applyRouteState();
 
   watch(
-    () => [projectsStore.page, projectsStore.search, [...projectsStore.selectedStatus]],
+    () => [
+      projectsStore.page,
+      projectsStore.search,
+      [...projectsStore.selectedStatus],
+    ],
     syncRouteState,
   );
 
@@ -83,8 +95,7 @@ export function useProjects() {
       applyRouteState(state);
 
       if (
-        previous !==
-        JSON.stringify([state.page, state.search, state.statuses])
+        previous !== JSON.stringify([state.page, state.search, state.statuses])
       ) {
         void load(state.page);
       }

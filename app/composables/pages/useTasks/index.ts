@@ -27,8 +27,10 @@ export function useTasks() {
 
   function getRouteState() {
     const rawPage = Number(route.query.page);
-    const page = Number.isInteger(rawPage) && rawPage > 0 ? rawPage : DEFAULT_PAGE;
-    const search = typeof route.query.search === "string" ? route.query.search : "";
+    const page =
+      Number.isInteger(rawPage) && rawPage > 0 ? rawPage : DEFAULT_PAGE;
+    const search =
+      typeof route.query.search === "string" ? route.query.search : "";
 
     const rawStatuses = Array.isArray(route.query.status)
       ? route.query.status
@@ -70,10 +72,14 @@ export function useTasks() {
     void router.replace({
       query: {
         ...route.query,
-        page: tasksStore.page === DEFAULT_PAGE ? undefined : String(tasksStore.page),
+        page:
+          tasksStore.page === DEFAULT_PAGE
+            ? undefined
+            : String(tasksStore.page),
         search: tasksStore.search || undefined,
         status: tasksStore.statuses.length ? tasksStore.statuses : undefined,
-        sort: tasksStore.sortBy === DEFAULT_SORT ? undefined : tasksStore.sortBy,
+        sort:
+          tasksStore.sortBy === DEFAULT_SORT ? undefined : tasksStore.sortBy,
       },
     });
   }
@@ -134,7 +140,9 @@ export function useTasks() {
   }
 
   async function firstLoadGroupedTasks() {
-    await callOnce("tasks", () => load(tasksStore.page), { mode: "navigation" });
+    await callOnce("tasks", () => load(tasksStore.page), {
+      mode: "navigation",
+    });
   }
 
   function onStatusSelectOpenChange(isOpen: boolean) {
