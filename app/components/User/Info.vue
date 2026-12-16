@@ -1,39 +1,39 @@
 <template>
-  <div
-    class="flex card-shadow flex flex-row justify-between gap-4 rounded-xl bg-elevated p-3 sm:p-4 lg:gap-6 lg:p-6"
-  >
-    <div class="flex items-start gap-4">
-      <UIAppImage :src="user.avatar" :alt="user.name" />
-      <span class="truncate text-base font-bold sm:text-xl">
-        {{ user.name }}
-      </span>
-    </div>
+<div
+  class="card-shadow flex flex-col gap-4 rounded-xl bg-elevated p-3 sm:flex-row sm:items-center sm:justify-between sm:p-4 lg:gap-6 lg:p-6"
+>
+  <div class="flex min-w-0 items-center gap-4">
+    <UIAppImage :src="user.avatar" :alt="user.name" class="shrink-0" />
+    <span class="truncate text-base font-bold sm:text-xl">
+      {{ user.name }}
+    </span>
+  </div>
 
-    <div class="flex items-start gap-4">
-      <UserEdit
-        v-if="isAdmin || authStore.user?.id === user.id"
-        :user="user"
-        @updated="emits('updated')"
-      >
-        <template #trigger>
-          <UButton
-            :label="t('users.detail.actions.edit')"
-            icon="i-lucide-edit-2"
-            color="secondary"
-            class="min-w-0 cursor-pointer justify-center"
-          />
-        </template>
-      </UserEdit>
-
-      <UDropdownMenu v-if="isAdmin" :items="dropDownMenuItems">
+  <div class="flex w-full items-center justify-between gap-4 sm:w-auto sm:justify-normal">
+    <UserEdit
+      v-if="isAdmin || authStore.user?.id === user.id"
+      :user="user"
+      @updated="emits('updated')"
+    >
+      <template #trigger>
         <UButton
-          icon="i-lucide-more-horizontal"
-          class="rounded-full hover:bg-accented"
+          :label="t('users.detail.actions.edit')"
+          icon="i-lucide-edit-2"
           color="secondary"
-          variant="ghost"
+          class="min-w-0 cursor-pointer justify-center"
         />
-      </UDropdownMenu>
-    </div>
+      </template>
+    </UserEdit>
+
+    <UDropdownMenu v-if="isAdmin" :items="dropDownMenuItems">
+      <UButton
+        icon="i-lucide-more-horizontal"
+        class="rounded-full hover:bg-accented"
+        color="secondary"
+        variant="ghost"
+      />
+    </UDropdownMenu>
+
     <UModal
       v-model:open="isUserRemoveModalOpen"
       :title="t('users.remove.title')"
@@ -60,6 +60,7 @@
       </template>
     </UModal>
   </div>
+</div>
 </template>
 
 <script setup lang="ts">
